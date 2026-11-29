@@ -2117,7 +2117,7 @@ async function showcaseBoot() {
   S.selected = [];
   await loadCatalog(); renderAll();
   makeGrain(); applyLang();
-  document.title = `${scText(SC.title)} · AE Universe Creation`;
+  document.title = SC.pageTitle ? scText(SC.pageTitle) : `${scText(SC.title)} · AE Universe Creation`;
   const gate = $('#startGate');
   $('#gateShow').textContent = scText(SC.title);
   const ge = $('#gateEdition'); ge.hidden = !SC.subtitle; ge.textContent = SC.subtitle ? scText(SC.subtitle) : '';

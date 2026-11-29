@@ -30,6 +30,7 @@ const FLOAT = (drift, color = 'painting', count = 140) => ({ id: 'depth', p: { d
 export const SHOWCASES = {
   eternal: {
     title: { zh: '盛明 · 永恆之光', en: 'Eternal · A Light Without End' },
+    pageTitle: { zh: 'AE耀盛展演', en: 'AE耀盛展演' }, // browser tab title for /showcase (Owner 2026-11-29)
     subtitle: { zh: 'AE Universe Creation · 13th Aurelia', en: 'AE Universe Creation · 13th Aurelia' },
     note: { zh: '外在沉靜，內在綻放', en: 'Outer Calm · Inner Bloom' },
     hang: 0.11, // works hang a little smaller, with room for the frame and its picture light
