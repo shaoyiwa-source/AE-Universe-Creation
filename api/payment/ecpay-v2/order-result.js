@@ -127,6 +127,28 @@ module.exports = async function handler(req, res) {
 
   const body = req.method === 'POST' ? parseRequestBody(req) : (req.query || {});
   const merchantTradeNo = String(body.MerchantTradeNo || body.merchant_trade_no || '');
+
+  const appMod = require('../../_app-unlock');
+  const appSku = appMod.skuFromAppTradeNo(merchantTradeNo);
+  if (appSku) {
+    const rec = appMod.getAppSku(appSku);
+    let st = null;
+    if (privateBlobReady()) { try { st = await readOrderState(merchantTradeNo); } catch (_) { st = null; } }
+    const paidOk = Boolean(st && st.paid_verified && st.sku === appSku);
+    const self = `/api/payment/ecpay-v2/order-result?merchant_trade_no=${encodeURIComponent(merchantTradeNo)}&lang=${lang}`;
+    if (!paidOk) {
+      return page(res, lang, 'Confirming payment', '確認付款中',
+        `<h1>${t(lang, 'Confirming your payment…', '正在確認付款…')}</h1><p>${t(lang, 'This usually takes a few seconds. This page refreshes by itself.', '通常幾秒內完成，本頁會自動重新整理。')}</p><p>${t(lang, 'Order', '訂單')}: ${escapeHtml(merchantTradeNo)}</p><p class="back"><a href="${self}">${t(lang, 'Refresh', '重新整理')}</a></p><script>setTimeout(function(){location.replace(${JSON.stringify(self)})},4000)</script>`);
+    }
+    const code = appMod.issueUnlockCode(require('./_lib').__unlockSecret(), merchantTradeNo);
+    const go = `${rec.app_url}?unlock=${encodeURIComponent(code)}`;
+    const testNote = st.environment === 'stage' ? `<p>${t(lang, 'Test environment (ECPay stage) — no real charge.', '測試環境（綠界 Stage）— 未實際扣款。')}</p>` : '';
+    return page(res, lang, 'Unlocked', '已解鎖',
+      `<h1>${t(lang, 'Thank you — your unlock code', '感謝購買 — 你的解鎖碼')}</h1><h2>${t(lang, rec.name_en, rec.name_zh)}</h2>
+<p style="font:600 20px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;word-break:break-all;-webkit-user-select:text;user-select:text;background:#1b1b1b;padding:14px 16px;border-radius:12px" id="code">${escapeHtml(code)}</p>
+<p><a class="dl" href="${escapeHtml(go)}">${t(lang, 'Open the app (unlocked)', '開啟 App（已解鎖）')}</a></p>
+<div class="howto"><ol><li>${t(lang, 'Screenshot or copy this code. It is your proof of purchase.', '請截圖或複製這組碼，它是你的購買憑證。')}</li><li>${t(lang, 'On another phone, open the app and enter the code, or use ae-universe-creation.vercel.app/unlock.', '換手機時，打開 App 輸入這組碼，或到官網 /unlock 兌換。')}</li><li>${t(lang, 'Order', '訂單')}: ${escapeHtml(merchantTradeNo)}</li></ol></div>${testNote}`);
+  }
   const skuHint = skuFromWallpaperTradeNo(merchantTradeNo) || String(body.CustomField1 || body.sku || '').toUpperCase();
   const record = getWallpaperSku(skuHint);
 

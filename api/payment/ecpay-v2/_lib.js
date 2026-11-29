@@ -459,6 +459,7 @@ function verifyDownloadToken(token) {
 }
 
 module.exports = {
+  __unlockSecret: hmacSecret,
   PROVIDER,
   STAGE_HOST,
   GET_TOKEN_URL,

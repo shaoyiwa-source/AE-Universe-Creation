@@ -60,6 +60,30 @@ module.exports = async function handler(req, res) {
   }
 
   const merchantTradeNo = String(body.MerchantTradeNo || '');
+
+  // AE app unlock orders (AEA..). Amount is checked against the stored order (owner price or stage test amount).
+  const appSku = require('../_app-unlock').skuFromAppTradeNo(merchantTradeNo);
+  if (appSku) {
+    if (!privateBlobReady()) return res.status(500).send('0|STORAGE');
+    try {
+      const stored = await readOrderState(merchantTradeNo);
+      const tradeAmt = Number.parseInt(String(body.TradeAmt || ''), 10);
+      const ok = stored && stored.sku === appSku && Number(stored.amount) === tradeAmt
+        && String(body.RtnCode) === '1' && String(body.SimulatePaid || '0') !== '1';
+      if (!ok) {
+        console.log('ECPay app ReturnURL not fulfilled', { merchantTradeNo, sku: appSku, rtnCode: body.RtnCode, tradeAmt });
+        return res.status(200).send('1|OK');
+      }
+      if (!stored.paid_verified) {
+        await writeOrderState({ ...stored, paid_verified: true, verified_at: Date.now(), provider_trade_no: body.TradeNo || null, rtn_msg: body.RtnMsg || null });
+      }
+      console.log('ECPay app ReturnURL paid', { merchantTradeNo, sku: appSku, idempotent: Boolean(stored.paid_verified) });
+      return res.status(200).send('1|OK');
+    } catch (error) {
+      console.error('ECPay app ReturnURL persist failed', error && error.code);
+      return res.status(500).send('0|STORAGE');
+    }
+  }
   const sku = skuFromWallpaperTradeNo(merchantTradeNo) || String(body.CustomField1 || '').toUpperCase();
   const record = getWallpaperSku(sku);
   if (!record || !record.fulfillment_enabled) {

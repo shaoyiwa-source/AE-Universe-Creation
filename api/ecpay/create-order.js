@@ -4,5 +4,6 @@
 module.exports = function dispatch(req,res) {
   const mode = req.query?.route;
   if (mode === 'auto') return require('../_buy')(req,res);
+  if (mode === 'catalog' || mode === 'app' || mode === 'redeem') return require('../_app-route')(req,res,mode);
   return require('./_create-order')(req,res);
 };

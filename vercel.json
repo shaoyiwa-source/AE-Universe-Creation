@@ -70,6 +70,10 @@
       "destination": "/checkout.html"
     },
     {
+      "source": "/unlock",
+      "destination": "/unlock.html"
+    },
+    {
       "source": "/cart",
       "destination": "/cart.html"
     },
