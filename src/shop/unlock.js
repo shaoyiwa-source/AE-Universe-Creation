@@ -3,7 +3,8 @@
   var f = document.getElementById('unlock-form'); if (!f) return;
   var inp = document.getElementById('unlock-code'), st = document.getElementById('unlock-status'),
       box = document.getElementById('unlock-open'), a = document.getElementById('unlock-link');
-  var zh = function () { return /^zh/i.test(document.documentElement.lang || 'zh'); };
+  var zh = function () { try { return localStorage.getItem('ae-language') === 'zh'; } catch (e) { return false; } };
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[data-language]')) setTimeout(function () { location.reload(); }, 60); });
   var tx = function (z, e) { return zh() ? z : e; };
   var q = new URLSearchParams(location.search).get('code'); if (q) inp.value = q;
   function go(ev) {

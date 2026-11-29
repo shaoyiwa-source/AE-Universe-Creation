@@ -3,7 +3,8 @@
 (function () {
   'use strict';
   var S = window.AE_SHOP; if (!S) return;
-  var zh = function () { return /^zh/i.test(document.documentElement.lang || 'zh'); };
+  var zh = function () { try { return localStorage.getItem('ae-language') === 'zh'; } catch (e) { return false; } };
+  document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[data-language]')) setTimeout(function () { location.reload(); }, 60); });
   var tx = function (z, e) { return zh() ? z : e; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var qs = new URLSearchParams(location.search);
