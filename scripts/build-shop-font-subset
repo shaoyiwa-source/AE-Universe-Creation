@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Rebuild the shop-page Noto Serif TC 500 subset.
+
+Collects every character used by Chinese shop titles:
+
+  - name_zh fields in src/shop-data.js
+  - data-zh on h1 and h2 in src/shop.html
+  - fixed labels (桌布, 商店, the overview heading, back-link arrow, AE)
+
+Then requests a weight-500 subset from the Google Fonts CSS API
+(text= parameter) so the file stays small and punctuation such as ←
+is included. fontTools checks that every required character is in
+the cmap before the file is written.
+
+This is not part of the Vercel build — the site is static. Run it
+locally when a Chinese product name or shop heading changes, then
+commit the updated woff2.
+
+Requires: Python 3, fonttools, brotli, and network access.
+  python3 -m pip install fonttools brotli
+
+Usage (from the repo root):
+  python3 scripts/build-shop-font-subset
+  python3 scripts/build-shop-font-subset --check
+  npm run build-shop-font-subset
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+try:
+    from fontTools.ttLib import TTFont
+except ImportError:
+    sys.exit("fontTools is required. Install with: python3 -m pip install fonttools brotli")
+
+REPO = Path(__file__).resolve().parents[1]
+SHOP_HTML = REPO / "src" / "shop.html"
+SHOP_DATA = REPO / "src" / "shop-data.js"
+OUT = REPO / "src" / "assets" / "fonts" / "noto-serif-tc-shop-500.woff2"
+GOOGLE_CSS = "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&display=swap&text="
+UA = (
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36"
+)
+
+# Labels that use, or may use, the shop serif. Includes 商店 even though
+# the eyebrow is currently the UI sans, so a later style change stays covered.
+FIXED_LABELS = (
+    "桌布",
+    "商店",
+    "把作品帶回家。",
+    "← 商店",
+    "AE",
+    " ",
+)
+
+NAME_ZH_RE = re.compile(r"""\bname_zh\s*:\s*(['"])(.*?)\1""", re.S)
+HEADING_ZH_RE = re.compile(
+    r"""<(h1|h2)\b[^>]*\bdata-zh\s*=\s*(['"])(.*?)\2""",
+    re.I | re.S,
+)
+CSS_URL_RE = re.compile(r"""url\((['"]?)(https://[^)'"]+)\1\)""")
+
+
+def collect_strings() -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    data = SHOP_DATA.read_text(encoding="utf-8")
+    for i, m in enumerate(NAME_ZH_RE.finditer(data), 1):
+        found.append((f"shop-data.js name_zh #{i}", m.group(2)))
+    html = SHOP_HTML.read_text(encoding="utf-8")
+    for m in HEADING_ZH_RE.finditer(html):
+        found.append((f"shop.html <{m.group(1).lower()}>", m.group(3)))
+    for label in FIXED_LABELS:
+        found.append(("fixed label", label))
+    return found
+
+
+def required_chars(strings: list[tuple[str, str]]) -> str:
+    seen: set[str] = set()
+    out: list[str] = []
+    for _, text in strings:
+        for ch in text:
+            if ch not in seen:
+                seen.add(ch)
+                out.append(ch)
+    return "".join(sorted(out, key=lambda c: (ord(c) < 32, ord(c))))
+
+
+def cmap_of(path: Path) -> set[int]:
+    font = TTFont(str(path))
+    codes: set[int] = set()
+    for table in font["cmap"].tables:
+        codes.update(table.cmap.keys())
+    font.close()
+    return codes
+
+
+def coverage(strings: list[tuple[str, str]], cmap: set[int]) -> list[tuple[str, str, list[str]]]:
+    missing_rows = []
+    for label, text in strings:
+        miss = [ch for ch in text if ord(ch) not in cmap]
+        if miss:
+            missing_rows.append((label, text, miss))
+    return missing_rows
+
+
+def download_subset(text: str, dest: Path) -> None:
+    url = GOOGLE_CSS + urllib.request.quote(text, safe="")
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        css = res.read().decode("utf-8")
+    urls = CSS_URL_RE.findall(css)
+    if not urls:
+        raise RuntimeError("Google Fonts CSS did not include a woff2 url.\n" + css[:500])
+    # One text= request should produce a single file; if not, fail loudly.
+    unique = []
+    for _, u in urls:
+        if u not in unique:
+            unique.append(u)
+    if len(unique) != 1:
+        raise RuntimeError(f"expected one woff2, got {len(unique)}:\n" + "\n".join(unique))
+    font_req = urllib.request.Request(unique[0], headers={"User-Agent": UA})
+    with urllib.request.urlopen(font_req, timeout=30) as res:
+        data = res.read()
+    if data[:4] != b"wOF2":
+        raise RuntimeError("downloaded file is not a woff2")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+
+
+def print_coverage(strings: list[tuple[str, str]], cmap: set[int], path: Path) -> int:
+    # Unique source strings for the report (fixed labels can repeat).
+    seen: set[tuple[str, str]] = set()
+    rows: list[tuple[str, str]] = []
+    for label, text in strings:
+        key = (label, text)
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(key)
+
+    missing = coverage(rows, cmap)
+    print(f"font: {path}")
+    print(f"size: {path.stat().st_size} bytes")
+    print(f"cmap: {len(cmap)} characters")
+    ok = 0
+    for label, text in rows:
+        miss = [ch for ch in text if ord(ch) not in cmap]
+        if miss:
+            codes = " ".join(f"U+{ord(ch):04X}" for ch in miss)
+            print(f"MISSING  {label}: {text!r}  -> {''.join(miss)} ({codes})")
+        else:
+            ok += 1
+            print(f"OK       {label}: {text}")
+    print(f"{ok}/{len(rows)} strings fully covered")
+    return 0 if not missing else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="only verify the existing woff2; do not download or write",
+    )
+    args = parser.parse_args(argv)
+
+    if not SHOP_HTML.is_file() or not SHOP_DATA.is_file():
+        print("Run this script from a checkout that contains src/shop.html and src/shop-data.js.", file=sys.stderr)
+        return 2
+
+    strings = collect_strings()
+    text = required_chars(strings)
+    print(f"required unique characters ({len(text)}): {text}")
+
+    if args.check:
+        if not OUT.is_file():
+            print(f"missing {OUT}", file=sys.stderr)
+            return 2
+        return print_coverage(strings, cmap_of(OUT), OUT)
+
+    tmp = OUT.with_suffix(".woff2.tmp")
+    try:
+        download_subset(text, tmp)
+        cmap = cmap_of(tmp)
+        status = print_coverage(strings, cmap, tmp)
+        if status != 0:
+            tmp.unlink(missing_ok=True)
+            print("subset is missing required characters; left the existing file in place.", file=sys.stderr)
+            return status
+        new = tmp.read_bytes()
+        old = OUT.read_bytes() if OUT.is_file() else b""
+        if new == old:
+            tmp.unlink()
+            print(f"unchanged: {OUT} ({len(new)} bytes)")
+            return 0
+        tmp.replace(OUT)
+        print(f"wrote {OUT} ({len(new)} bytes; previous {len(old)} bytes)")
+        return 0
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -56,4 +56,5 @@
 ## 3. 其他協作提醒
 
 - 官網的 VI、字型、深淺色切換（`ae-theme`）、中英文（`ae-language`）要一致；細節見 `RELEASE_GUARD.md`。
+- 商店頁中文標題用 Noto Serif TC 子集（`src/assets/fonts/`）。改了中文商品名稱或標題之後，在本地跑 `python3 scripts/build-shop-font-subset`（或 `npm run build-shop-font-subset`），再把更新的 woff2 一併提交。說明見 [`src/assets/fonts/README.md`](src/assets/fonts/README.md)。不要把這步接到 Vercel 建置。
 - `src/index.html` 是正式站首頁。改首頁前先和 Owner 確認有沒有人正在改。

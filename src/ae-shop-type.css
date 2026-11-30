@@ -6,7 +6,7 @@
   font-style:normal;
   font-weight:500;
   font-display:swap;
-  src:url("/assets/fonts/noto-serif-tc-shop-500.woff2") format("woff2");
+  src:url("/assets/fonts/noto-serif-tc-shop-500.woff2?v=2") format("woff2");
 }
 
 html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .page-heading h1,
