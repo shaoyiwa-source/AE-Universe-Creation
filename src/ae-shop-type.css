@@ -1,0 +1,48 @@
+/* Shop-only Traditional Chinese display type.
+   Scoped to this page so site-wide zh headings stay as they are.
+   Noto Serif TC 500, subset of shop heading glyphs (~13.6 KB). */
+@font-face{
+  font-family:"Noto Serif TC";
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+  src:url("/assets/fonts/noto-serif-tc-shop-500.woff2") format("woff2");
+}
+
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .page-heading h1,
+html[lang="zh-Hant"] body.ae-polish #shop-overview .page-heading h1,
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .sku h2,
+html[lang="zh-Hant"] body.ae-polish #shop-overview .xp-name{
+  font-family:"Noto Serif TC","Source Han Serif TC","Songti TC",serif;
+  font-weight:500;
+  font-synthesis:none;
+  letter-spacing:.1em;
+}
+
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .sku h2,
+html[lang="zh-Hant"] body.ae-polish #shop-overview .xp-name{
+  letter-spacing:.08em;
+}
+
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .page-heading h1,
+html[lang="zh-Hant"] body.ae-polish #shop-overview .page-heading h1{
+  line-height:1.3;
+}
+
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .page-heading .eyebrow,
+html[lang="zh-Hant"] body.ae-polish #shop-overview .page-heading .eyebrow,
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .shop-back{
+  letter-spacing:.3em;
+}
+
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .page-heading > p:not(.eyebrow),
+html[lang="zh-Hant"] body.ae-polish #shop-overview .page-heading > p:not(.eyebrow){
+  color:var(--muted);
+  line-height:1.65;
+}
+
+html[lang="zh-Hant"] body.ae-polish #shop-wallpapers .sku .desc,
+html[lang="zh-Hant"] body.ae-polish #shop-overview .xp-how{
+  color:var(--muted);
+  line-height:1.55;
+}

@@ -1,0 +1,3 @@
+Noto Serif TC (SIL Open Font License 1.1).
+Subset (weight 500) of glyphs used on the shop page headings.
+https://fonts.google.com/noto/specimen/Noto+Serif+TC
