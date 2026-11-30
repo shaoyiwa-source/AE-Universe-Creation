@@ -106,7 +106,7 @@ html[data-theme="light"] .hero .kicker{color:#21372a;background:rgba(252,248,239
 .home-product-body a,.ae-shop-link{border-bottom:1px solid #456149;padding-bottom:4px;font-size:13px;font-weight:600;line-height:1.4}
 .ae-shop-link{display:inline-block;margin-top:10px}
 .ae-exp-btn{display:inline-block;margin-top:34px;padding:15px 30px;border:1px solid #d8e0d48c;border-radius:999px;background:#ffffff0b;font-size:16px;letter-spacing:.04em;transition:background .2s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ae-exp-btn:hover{background:#ffffff1a}html[data-theme=light] .ae-exp-btn{background:#fffaf083;border-color:#7f8c784d;color:#1b3024}
-.ae-exp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;margin:33px 0 4px}
+.ae-exp-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:19px;margin:33px 0 4px}.ae-exp-card{grid-column:span 2}.ae-exp-card:nth-child(4){grid-column:2/span 2}.ae-exp-card:nth-child(5){grid-column:4/span 2}
 .ae-exp-card{min-width:0;display:flex;flex-direction:column;border:1px solid rgba(216,195,155,.22);background:#0B0A08;border-radius:21px;overflow:hidden;color:#f7f5ee;text-decoration:none;transition:border-color .2s ease,transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .ae-exp-card:hover,.ae-exp-card:focus-visible{border-color:rgba(216,195,155,.55);transform:translateY(-2px)}
 .ae-exp-card:focus-visible{outline:2px solid #D8C39B;outline-offset:3px}
@@ -127,8 +127,8 @@ html[data-theme=light] .ae-exp-media{background:#eeeae1}
 html[data-theme=light] .ae-exp-body small,html[data-theme=light] .ae-exp-go{color:#8a7349}
 html[data-theme=light] .ae-exp-body>span,html[data-theme=light] .ae-exp-body strong em{color:#475a4b}
 html[data-theme=light] .ae-exp-btn{color:#1b3024}
-@media(max-width:1100px){.ae-exp-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media(max-width:760px){.ae-exp-cards{grid-template-columns:1fr;gap:14px}.ae-exp-body{padding:16px}.ae-exp-body strong{font-size:28px}}
+@media(max-width:1100px){.ae-exp-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.ae-exp-card{grid-column:span 2}.ae-exp-card:nth-child(4){grid-column:span 2}.ae-exp-card:nth-child(5){grid-column:2/span 2}}
+@media(max-width:760px){.ae-exp-cards{grid-template-columns:1fr;gap:14px}.ae-exp-card,.ae-exp-card:nth-child(4),.ae-exp-card:nth-child(5){grid-column:auto}.ae-exp-body{padding:16px}.ae-exp-body strong{font-size:28px}}
 @media(max-width:360px){.ae-exp-body{padding:14px}.ae-exp-body strong{font-size:26px}.ae-exp-body>span{font-size:12px}}
 @media(min-width:850px){
 html body.ae-polish #experience .ae-exp-cards{grid-column:1/-1;grid-row:4;margin-top:48px;width:100%;min-width:0}
@@ -872,23 +872,23 @@ html[data-theme="light"] .hero-copy .ae-premium-thumb{border-color:#b59562;box-s
 <p data-i18n="activity_intro">Meet the art through colour, sound and light.</p>
 <div class="ae-exp-cards">
 <a class="ae-exp-card" href="/touch-moment">
-<span class="ae-exp-media"><img style="--pos:50% 68%" src="assets/experience-hires/ae-exp-08.webp" width="1400" height="2489" alt="Touch Moment: original AE painting" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-touch-43.webp" width="1400" height="1051" alt="Touch Moment: original AE painting" loading="eager" decoding="async"></span>
 <span class="ae-exp-body"><small data-i18n="activity_touch_kicker">20-SECOND INTERACTIVE ART</small><strong>觸動指尖<em>Touch Moment</em></strong><span data-i18n="activity_touch_body">Play for 20 seconds, tap the glowing symbols, and take home a phone wallpaper</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 <a class="ae-exp-card" href="/player/eternal-sun/">
-<span class="ae-exp-media"><img style="--pos:50% 42%" src="assets/eternal-sun-canonical-1110x1536.jpg" width="1110" height="1536" alt="Light Player: Eternal Sun original painting" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-player-43.webp" width="1110" height="833" alt="Light Player: Eternal Sun original painting" loading="eager" decoding="async"></span>
 <span class="ae-exp-body"><small data-i18n="activity_player_kicker">LIGHT &amp; SOUND GALLERY</small><strong>聲光藝廊<em>Light Player</em></strong><span data-i18n="activity_player_body">One tap turns on music and light, then touch the painting and the light answers you.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 <a class="ae-exp-card" href="/color-moment">
-<span class="ae-exp-media"><img style="--pos:50% 50%" src="assets/selected-works-v2/love-energy-field.webp" width="1536" height="1055" alt="Lightprint Card: original AE painting" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-lightprint-43.webp" width="1180" height="885" alt="Lightprint Card: original AE painting" loading="eager" decoding="async"></span>
 <span class="ae-exp-body"><small data-i18n="activity_lightprint_kicker">LIGHTPRINT CARD</small><strong>光紋心卡<em>Lightprint Card</em></strong><span data-i18n="activity_lightprint_body">One soft question, draw light with your finger, hold to seal, and keep your Soul / Lightprint Card.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 <a class="ae-exp-card" href="https://ae-kaleidoscope.vercel.app/" target="_blank" rel="noopener">
-<span class="ae-exp-media"><img style="--pos:50% 50%" src="assets/experience-hires/ae-exp-kaleidoscope-peak.webp" width="1080" height="810" alt="Kaleidoscope: play with light" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-kaleidoscope-peak.webp" width="1080" height="810" alt="Kaleidoscope: play with light" loading="eager" decoding="async"></span>
 <span class="ae-exp-body"><small data-i18n="activity_ks_kicker">FREE LIGHT TOY</small><strong>萬盛花筒<em>Kaleidoscope</em></strong><span data-i18n="activity_ks_body">Tilt, tap and play with light — free.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 <a class="ae-exp-card" href="/showcase">
-<span class="ae-exp-media"><img style="--pos:50% 50%" src="assets/selected-works-v2/marvellous-energy-world.webp" width="1536" height="1043" alt="Shinity: original AE painting" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-shinity-43.webp" width="1197" height="898" alt="Shinity: original AE painting" loading="eager" decoding="async"></span>
 <span class="ae-exp-body"><small data-i18n="activity_shine_kicker">IMMERSIVE EXHIBITION</small><strong>AE 耀盛<em>Shinity</em></strong><span data-i18n="activity_shine_body">One tap, then the finished show of light and sound.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 </div>
