@@ -175,6 +175,13 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = T(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   $('#langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
   $('#langToggle').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切換至中文');
+  const prod = document.getElementById('lwProduct');
+  if (prod) prod.innerHTML = lang === 'zh' ? '<span>耀盛展演</span>' : '<span>AE</span> Shinity';
+  if (SC) document.title = `${scText(SC.title)} · AE Universe Creation`;
+  else if (ED) document.title = `${(lang === 'zh' ? ED.title.zh || ED.title.en : ED.title.en || ED.title.zh) || 'AE Universe Creation'} · AE Universe Creation`;
+  else document.title = lang === 'zh'
+    ? '耀盛展演 · AE Shinity · AE Universe Creation'
+    : 'AE Shinity · 耀盛展演 · AE Universe Creation';
   renderMottos();
   renderAll(); renderSettings(); renderEdition();
 }
