@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Rebuild the homepage Noto Serif TC Google Fonts text= subset.
+
+Collects every typographic character that can render on the homepage in
+Noto Serif TC (zh i18n, hardcoded HTML, inline JS, and homepage UI scripts),
+drops glyphs that are not in the font's cmap (e.g. ✦), and rewrites the
+stylesheet <link> in src/index.html.
+
+Usage:
+  scripts/build-home-font-subset           # rewrite index.html
+  scripts/build-home-font-subset --check   # also fetch the served woff2 and
+                                           # assert every collected char is in cmap
+  scripts/build-home-font-subset --html PATH --report-only
+"""
+from __future__ import annotations
+
+import argparse
+import html as htmlmod
+import re
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import quote, unquote
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = ROOT / "src" / "index.html"
+HOME_JS = [
+    ROOT / "src" / "ae-home-light.js",
+    ROOT / "src" / "ae-home-opening.js",
+    ROOT / "src" / "ae-home-light-energy.js",
+    ROOT / "src" / "ae-home-beats.js",
+    ROOT / "src" / "ae-chime.js",
+    ROOT / "src" / "ae-version.js",
+]
+UA = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+)
+# Characters we always try to include when they appear (punctuation / symbols
+# used next to Chinese). Latin letters stay on Inter and are omitted.
+KEEP_IF_PRESENT = set(
+    "–—−‐-→↗⇄⇒◐◑♫✦、。《》「」『』・·•‧｜│／，：；？！（）【】「」—…　"
+)
+
+
+def is_subset_char(ch: str) -> bool:
+    o = ord(ch)
+    if 0x2E80 <= o <= 0x9FFF:  # CJK
+        return True
+    if 0x3400 <= o <= 0x4DBF:
+        return True
+    if 0xF900 <= o <= 0xFAFF:
+        return True
+    if 0xFF00 <= o <= 0xFFEF:  # fullwidth
+        return True
+    if 0x3000 <= o <= 0x303F:  # CJK punctuation
+        return True
+    if 0x2000 <= o <= 0x206F:  # general punctuation
+        return True
+    if 0x2190 <= o <= 0x21FF:  # arrows
+        return True
+    if 0x25A0 <= o <= 0x25FF:
+        return True
+    if 0x2600 <= o <= 0x27BF:  # misc symbols (✦ ♫)
+        return True
+    if ch in KEEP_IF_PRESENT:
+        return True
+    return False
+
+
+def unescape(s: str) -> str:
+    return htmlmod.unescape(s.replace("<br>", "").replace("<br/>", "").replace("<br />", ""))
+
+
+def extract_zh_dict(html: str) -> str:
+    # The homepage dict is `const dict={en:{...},zh:{...}}` — zh is the last key.
+    m = re.search(r"\bzh:\{", html)
+    if not m:
+        return ""
+    i = m.end() - 1
+    depth = 0
+    for j, ch in enumerate(html[i:], i):
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return html[m.end() : j]
+    return ""
+
+
+STRING_RE = re.compile(
+    r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
+)
+
+
+def strings_in(text: str) -> list[str]:
+    out = []
+    for m in STRING_RE.finditer(text):
+        raw = m.group(0)[1:-1]
+        out.append(unescape(bytes(raw, "utf-8").decode("unicode_escape") if "\\u" in raw else raw))
+    return out
+
+
+def collect_from_html(html: str) -> set[str]:
+    chars: set[str] = set()
+    zh = extract_zh_dict(html)
+    for s in strings_in(zh) if zh else []:
+        chars.update(c for c in s if is_subset_char(c))
+    # data-zh attributes (none today, but keep the collector complete)
+    for m in re.finditer(r'\bdata-zh="([^"]*)"', html):
+        chars.update(c for c in unescape(m.group(1)) if is_subset_char(c))
+    # Hardcoded text / attributes outside <script> and <style>
+    stripped = re.sub(r"<script\b[^>]*>.*?</script>", " ", html, flags=re.S | re.I)
+    stripped = re.sub(r"<style\b[^>]*>.*?</style>", " ", stripped, flags=re.S | re.I)
+    chars.update(c for c in unescape(stripped) if is_subset_char(c))
+    # Inline script string literals (aria labels, etc.) — include all scripts
+    for m in re.finditer(r"<script\b[^>]*>(.*?)</script>", html, flags=re.S | re.I):
+        # skip src-only empty
+        body = m.group(1)
+        for s in strings_in(body):
+            chars.update(c for c in s if is_subset_char(c))
+    return chars
+
+
+def collect_from_js(path: Path) -> set[str]:
+    if not path.exists():
+        return set()
+    text = path.read_text(encoding="utf-8", errors="replace")
+    # UI strings only (quoted), not comments — comments may contain CJK notes
+    chars: set[str] = set()
+    for s in strings_in(text):
+        chars.update(c for c in s if is_subset_char(c))
+    return chars
+
+
+def existing_subsets(html: str) -> set[str]:
+    found: set[str] = set()
+    for m in re.finditer(r"family=Noto\+Serif\+TC[^\"']+", html):
+        tm = re.search(r"text=([^&]+)", m.group(0))
+        if tm:
+            found |= set(unquote(tm.group(1)))
+    return found
+
+
+def fetch(url: str) -> bytes:
+    req = Request(url, headers={"User-Agent": UA})
+    with urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def cmap_from_woff2(data: bytes) -> set[str]:
+    from fontTools.ttLib import TTFont
+    import io
+
+    font = TTFont(io.BytesIO(data))
+    chars: set[str] = set()
+    for table in font["cmap"].tables:
+        for cp in table.cmap:
+            try:
+                chars.add(chr(cp))
+            except ValueError:
+                pass
+    return chars
+
+
+def served_cmap(text_param: str, weights: str = "400;500;600") -> set[str]:
+    css_url = (
+        "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@"
+        + weights
+        + "&display=swap&text="
+        + quote(text_param, safe="")
+    )
+    css = fetch(css_url).decode("utf-8")
+    urls = re.findall(r"url\((https://fonts\.gstatic\.com/[^)]+)\)", css)
+    if not urls:
+        raise SystemExit("Google Fonts CSS returned no woff2 URLs:\n" + css[:500])
+    chars: set[str] = set()
+    for u in dict.fromkeys(urls):  # unique, preserve order
+        chars |= cmap_from_woff2(fetch(u))
+    return chars, css, urls
+
+
+def build_text(chars: set[str]) -> str:
+    # Stable, compact: sort by codepoint
+    return "".join(sorted(chars, key=ord))
+
+
+def rewrite_index(html: str, text: str) -> str:
+    new_link = (
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600'
+        "&display=swap&text=" + quote(text, safe="") + '">'
+    )
+    pat_main = re.compile(
+        r'<link(?=[^>]*family=Noto\+Serif\+TC:wght@400;500;600)[^>]*>'
+    )
+    if not pat_main.search(html):
+        raise SystemExit("Could not find the main Noto Serif TC stylesheet link")
+    html = pat_main.sub(new_link, html, count=1)
+    pat_mini = re.compile(
+        r'<link(?=[^>]*family=Noto\+Serif\+TC:wght@500&)[^>]*>'
+    )
+    html = pat_mini.sub("", html)
+    return html
+
+
+def collect_all(html: str, include_js: bool = True) -> set[str]:
+    chars = collect_from_html(html)
+    if include_js:
+        for js in HOME_JS:
+            chars |= collect_from_js(js)
+    return chars
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--html", type=Path, default=INDEX)
+    ap.add_argument("--report-only", action="store_true")
+    ap.add_argument("--check", action="store_true", help="fetch served woff2 and verify cmap")
+    ap.add_argument("--write", action="store_true", default=None)
+    args = ap.parse_args()
+    html = args.html.read_text(encoding="utf-8")
+    before = existing_subsets(html)
+    wanted = collect_all(html, include_js=args.html.resolve() == INDEX.resolve())
+    # If --html is a foreign file (e.g. Production snapshot), still try sibling JS? skip.
+
+    print(f"existing text= unique: {len(before)}")
+    print(f"collected needed:      {len(wanted)}")
+    missing_now = sorted(wanted - before, key=ord)
+    extra_now = sorted(before - wanted, key=ord)
+    print(f"missing from current:  {len(missing_now)}  {''.join(missing_now)}")
+    print(f"in subset, unused:     {len(extra_now)}  {''.join(extra_now)}")
+
+    # Probe cmap: request the collected set (including ✦ if present) and drop
+    # anything Google does not actually put in the file.
+    text_probe = build_text(wanted)
+    cmap, css, urls = served_cmap(text_probe)
+    not_in_font = sorted(wanted - cmap, key=ord)
+    print(f"served woff2 files:    {len(urls)}")
+    print(f"served cmap size:      {len(cmap)}")
+    print(f"requested but absent from cmap (will drop): {len(not_in_font)}  {''.join(not_in_font)}")
+    final = wanted & cmap
+    text = build_text(final)
+    print(f"final subset size:     {len(final)}")
+
+    if args.report_only:
+        return 0
+
+    new_html = rewrite_index(html, text)
+    if new_html != html:
+        args.html.write_text(new_html, encoding="utf-8")
+        print(f"wrote {args.html}")
+    else:
+        print("index.html already up to date")
+
+    if args.check or True:
+        # Always re-fetch the rewritten text= to prove missing-count == 0
+        cmap2, css2, urls2 = served_cmap(text)
+        still = sorted(final - cmap2, key=ord)
+        print(f"verify cmap size:      {len(cmap2)} from {len(urls2)} file(s)")
+        print(f"final chars missing in served cmap: {len(still)}  {''.join(still)}")
+        if still:
+            return 1
+        print("PROOF missing-count = 0")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
