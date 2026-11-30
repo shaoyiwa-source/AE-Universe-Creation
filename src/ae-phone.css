@@ -193,10 +193,9 @@ html body.ae-polish #home-shop .home-product-grid .ae-phone-stage--hero{
   min-height:0;
   aspect-ratio:4 / 5;
   background:#0b0a08;
-  border:6px solid var(--ae-bg, #090b0a);
-  box-shadow:0 0 0 1px rgba(237,205,117,.5),inset 0 0 0 1px rgba(237,205,117,.28),0 26px 46px -28px rgba(0,0,0,.8);
-  outline:1px solid var(--ae-line, rgba(237,205,117,.22));
-  outline-offset:-12px;
+  border:0;
+  box-shadow:none;
+  outline:none;
 }
 html body.ae-polish #home-shop .home-product-grid .ae-phone-screen img{
   width:100%;
