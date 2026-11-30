@@ -117,6 +117,12 @@ html[data-theme=light] .ae-exp-card.ae-exp-lead .ae-exp-body>span{color:#475a4b}
 .ae-exp-card:focus-visible{outline:2px solid #D8C39B;outline-offset:3px}
 .ae-exp-media{position:relative;display:block;aspect-ratio:1/1;background:#0B0A08;overflow:hidden;flex:none}
 .ae-exp-media img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block;-webkit-user-drag:none}
+.ae-exp-media .ae-exp-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border:0;pointer-events:none;z-index:0}
+.ae-exp-media img{position:relative;z-index:0}
+.ae-exp-vid-wide{display:none}
+@media(min-width:851px){.ae-exp-card.ae-exp-lead .ae-exp-vid-11{display:none}.ae-exp-card.ae-exp-lead .ae-exp-vid-wide{display:block}}
+@media(prefers-reduced-motion:reduce){.ae-exp-vid{display:none!important}}
+
 .ae-exp-body{padding:19px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1;min-width:0}
 .ae-exp-body small{font-size:10px;letter-spacing:.16em;color:#D8C39B;font-weight:600;text-transform:uppercase}
 .ae-exp-body strong{font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;font-weight:500;font-size:clamp(26px,2.2vw,36px);line-height:1.15;max-width:100%}
@@ -877,16 +883,24 @@ html[data-theme="light"] .hero-copy .ae-premium-thumb{border-color:#b59562;box-s
 <p data-i18n="activity_intro">Meet the art through colour, sound and light.</p>
 <div class="ae-exp-cards">
 <a class="ae-exp-card ae-exp-lead" href="/player/eternal-sun/">
-<span class="ae-exp-media"><picture><source media="(min-width:851px)" srcset="assets/experience-hires/ae-exp-shengming-wide.webp" width="1110" height="740"><img src="assets/experience-hires/ae-exp-shengming-11.webp" width="1110" height="1110" alt="盛明聲光 Eternal Sun: original AE painting" loading="eager" decoding="async"></picture></span>
+<span class="ae-exp-media"><picture><source media="(min-width:851px)" srcset="assets/experience-hires/ae-exp-shengming-wide.webp" width="1110" height="740"><img src="assets/experience-hires/ae-exp-shengming-11.webp" width="1110" height="1110" alt="盛明聲光 Eternal Sun: original AE painting" loading="eager" decoding="async"></picture><video class="ae-exp-vid ae-exp-vid-11" muted loop playsinline autoplay preload="metadata" poster="assets/experience-hires/ae-exp-shengming-11-poster.webp" width="540" height="540" aria-hidden="true"><source src="assets/experience-hires/ae-exp-shengming-11.webm" type="video/webm"><source src="assets/experience-hires/ae-exp-shengming-11.mp4" type="video/mp4"></video><video class="ae-exp-vid ae-exp-vid-wide" muted loop playsinline autoplay preload="metadata" poster="assets/experience-hires/ae-exp-shengming-wide-poster.webp" width="720" height="480" aria-hidden="true"><source src="assets/experience-hires/ae-exp-shengming-wide.webm" type="video/webm"><source src="assets/experience-hires/ae-exp-shengming-wide.mp4" type="video/mp4"></video></span>
 <span class="ae-exp-body"><small data-i18n="activity_player_kicker">LIGHT &amp; SOUND</small><strong>盛明聲光<em>Eternal Sun</em></strong><span data-i18n="activity_player_body">One tap turns on music and light, then touch the painting and the light answers you.</span><em class="ae-exp-go" data-i18n="activity_player_go">Enter Eternal Sun →</em></span>
 </a>
 <a class="ae-exp-card" href="/showcase">
-<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-yaosheng-play-11.webp" width="1900" height="1900" alt="耀盛展演 AE Shinity: the exhibition playing with light" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-yaosheng-play-11-poster.webp" width="540" height="540" alt="耀盛展演 AE Shinity: the exhibition playing with light" loading="eager" decoding="async"><video class="ae-exp-vid" muted loop playsinline autoplay preload="metadata" poster="assets/experience-hires/ae-exp-yaosheng-play-11-poster.webp" width="540" height="540" aria-hidden="true"><source src="assets/experience-hires/ae-exp-yaosheng-play-11.webm" type="video/webm"><source src="assets/experience-hires/ae-exp-yaosheng-play-11.mp4" type="video/mp4"></video></span>
 <span class="ae-exp-body"><small data-i18n="activity_shine_kicker">IMMERSIVE EXHIBITION</small><strong>耀盛展演<em>AE Shinity</em></strong><span data-i18n="activity_shine_body">One tap, then the finished show of light and sound.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 <a class="ae-exp-card" href="https://ae-kaleidoscope.vercel.app/" target="_blank" rel="noopener">
-<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-kaleidoscope-11.webp" width="1080" height="1080" alt="萬盛花筒 Kaleidoscope: play with light" loading="eager" decoding="async"></span>
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-kaleidoscope-11.webp" width="1080" height="1080" alt="萬盛花筒 Kaleidoscope: play with light" loading="eager" decoding="async"><video class="ae-exp-vid" muted loop playsinline autoplay preload="metadata" poster="assets/experience-hires/ae-exp-kaleidoscope-11-poster.webp" width="540" height="540" aria-hidden="true"><source src="assets/experience-hires/ae-exp-kaleidoscope-11.webm" type="video/webm"><source src="assets/experience-hires/ae-exp-kaleidoscope-11.mp4" type="video/mp4"></video></span>
 <span class="ae-exp-body"><small data-i18n="activity_ks_kicker">FREE LIGHT TOY</small><strong>萬盛花筒<em>Kaleidoscope</em></strong><span data-i18n="activity_ks_body">Tilt, tap and play with light — free.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
+</a>
+<a class="ae-exp-card" href="/touch-moment">
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-touch-11-poster.webp" width="540" height="540" alt="觸動指尖 Touch Moment: play and take a wallpaper" loading="eager" decoding="async"><video class="ae-exp-vid" muted loop playsinline autoplay preload="metadata" poster="assets/experience-hires/ae-exp-touch-11-poster.webp" width="540" height="540" aria-hidden="true"><source src="assets/experience-hires/ae-exp-touch-11.webm" type="video/webm"><source src="assets/experience-hires/ae-exp-touch-11.mp4" type="video/mp4"></video></span>
+<span class="ae-exp-body"><small data-i18n="activity_touch_kicker">20-SECOND INTERACTIVE ART</small><strong>觸動指尖<em>Touch Moment</em></strong><span data-i18n="activity_touch_body">Play for 20 seconds, tap the glowing symbols, and take home a phone wallpaper</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
+</a>
+<a class="ae-exp-card" href="/color-moment">
+<span class="ae-exp-media"><img src="assets/experience-hires/ae-exp-lightprint-11-poster.webp" width="540" height="540" alt="光紋心卡 Lightprint Card: draw light and keep a card" loading="eager" decoding="async"><video class="ae-exp-vid" muted loop playsinline autoplay preload="metadata" poster="assets/experience-hires/ae-exp-lightprint-11-poster.webp" width="540" height="540" aria-hidden="true"><source src="assets/experience-hires/ae-exp-lightprint-11.webm" type="video/webm"><source src="assets/experience-hires/ae-exp-lightprint-11.mp4" type="video/mp4"></video></span>
+<span class="ae-exp-body"><small data-i18n="activity_lightprint_kicker">LIGHTPRINT CARD</small><strong>光紋心卡<em>Lightprint Card</em></strong><span data-i18n="activity_lightprint_body">One soft question, draw light with your finger, hold to seal, and keep your Soul / Lightprint Card.</span><em class="ae-exp-go" data-i18n="activity_go">Play →</em></span>
 </a>
 </div>
 <a class="ae-exp-btn" href="/experience" data-i18n="activity_btn">Step into the art experience →</a>
@@ -986,6 +1000,39 @@ root.classList.add('rv-on');})();
 <script src="/ae-home-opening.js?v=20261027-calm1"></script>
 <script src="/ae-version.js" defer></script>
 <script>document.addEventListener('submit',function(e){const f=e.target;if(!f.classList.contains('ae-buy'))return;const q=f.querySelector('input[name=lang]');q.value=/^zh/i.test(document.documentElement.lang)?'zh':'en';const a=f.querySelector('input[name=attempt]');if(!a.value&&typeof window.crypto?.randomUUID==='function')a.value=window.crypto.randomUUID();});</script>
+
+<script>
+(function(){
+  function setupExpVideos(){
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vids = document.querySelectorAll('.ae-exp-vid');
+    vids.forEach(function(v){
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline','');
+      v.setAttribute('webkit-playsinline','');
+      if (reduced) { try{v.pause()}catch(e){}; v.hidden = true; return; }
+      var tryPlay = function(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(ents){
+          ents.forEach(function(e){ if(e.isIntersecting) tryPlay(); else try{v.pause()}catch(err){}; });
+        }, {threshold:0.2}).observe(v);
+      } else { tryPlay(); }
+    });
+    document.addEventListener('visibilitychange', function(){
+      vids.forEach(function(v){
+        if (v.hidden) return;
+        if (document.hidden) { try{v.pause()}catch(e){} }
+        else if (!reduced) { var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupExpVideos);
+  else setupExpVideos();
+})();
+</script>
+
 </body>
 </html>
 
