@@ -88,13 +88,26 @@
     if (!grid) return;
     var cats = visibleCategories();
     var html = cats.map(function (cat, index) {
-      var pos = esc(cat.image_pos || '50% 50%');
       var href = esc(cat.href || ('/shop/' + cat.id));
+      var media;
+      if (cat.id === 'wallpapers') {
+        function p(n) {
+          var t = '/assets/wallwall/verdant-garden-' + n + '-t.jpg';
+          var l = '/assets/wallwall/verdant-garden-' + n + '-l.jpg';
+          return '<span class="ae-phone"><span class="ae-phone-shell"><span class="ae-phone-screen">' +
+            '<img src="' + t + '" srcset="' + t + ' 180w, ' + l + ' 563w" sizes="12vw" alt="" width="180" height="320" loading="eager" decoding="async" draggable="false">' +
+            '</span><span class="ae-phone-island" aria-hidden="true"></span></span></span>';
+        }
+        media = '<span class="xp-media ae-phone-stage ae-phone-stage--pack" role="img" aria-label="' + esc(cat.alt || 'Wallpapers') + '">' +
+          '<span class="ae-phone-pack"><span class="ae-phone-pack-row">' + p(1)+p(2)+p(3) + '</span>' +
+          '<span class="ae-phone-pack-row">' + p(4)+p(5) + '</span></span></span>';
+      } else {
+        var pos = esc(cat.image_pos || '50% 50%');
+        media = '<span class="xp-media"><img class="xp-shot" style="--pos:' + pos + '" src="' + esc(cat.image) + '" alt="' + esc(cat.alt || '') + '" loading="eager" decoding="async"></span>';
+      }
       return (
         '<a class="xp-card" id="shop-cat-' + esc(cat.id) + '" href="' + href + '">' +
-          '<span class="xp-media">' +
-            '<img class="xp-shot" style="--pos:' + pos + '" src="' + esc(cat.image) + '" alt="' + esc(cat.alt || '') + '" loading="eager" decoding="async">' +
-          '</span>' +
+          media +
           '<span class="xp-body">' +
             '<span class="xp-num">' + padNum(index + 1) + '</span>' +
             '<span class="xp-name" role="heading" aria-level="2" data-en="' + esc(cat.name_en) + '" data-zh="' + esc(cat.name_zh) + '">' + esc(cat.name_en) + '</span>' +

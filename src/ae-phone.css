@@ -1,0 +1,245 @@
+/* AE phone frame — matches the IG Reels mockup (reels.py build_phone_layers):
+   screen 620×1240 (1:2), bezel 12, outer radius 92, screen radius 80,
+   gold hairline, soft gold halo, Dynamic Island 150×44 at 22px into the screen.
+   Artwork files are not modified; this is a CSS/SVG-free CSS overlay. */
+.ae-phone{
+  --ae-phone-bezel:1.86%;
+  --ae-phone-radius:14.3%;
+  --ae-phone-gold:216,195,154;
+  --ae-phone-body:20,18,15;
+  --ae-phone-island:4,4,4;
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:644 / 1264;
+  flex:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ae-phone-shell{
+  position:absolute;
+  inset:0;
+  border-radius:var(--ae-phone-radius);
+  background:rgb(var(--ae-phone-body));
+  box-shadow:
+    0 0 0 1px rgba(var(--ae-phone-gold),.88),
+    0 18px 36px -16px rgba(0,0,0,.72),
+    0 0 28px -6px rgba(var(--ae-phone-gold),.28);
+  overflow:hidden;
+  pointer-events:none;
+}
+.ae-phone-screen{
+  position:absolute;
+  inset:var(--ae-phone-bezel);
+  border-radius:calc(var(--ae-phone-radius) - var(--ae-phone-bezel));
+  overflow:hidden;
+  background:#0b0a08;
+  box-shadow:inset 0 0 0 1px rgba(var(--ae-phone-gold),.25);
+  pointer-events:none;
+}
+.ae-phone-screen img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  min-width:0;
+  object-fit:cover;
+  object-position:center center;
+  display:block;
+  -webkit-user-drag:none;
+  user-select:none;
+  -webkit-user-select:none;
+  pointer-events:none;
+}
+.ae-phone,
+.ae-phone-shell,
+.ae-phone-screen,
+.ae-phone-pack,
+.ae-phone-pack-row,
+.ae-phone-stage,
+.sku-media,
+.sku-grid > .sku{
+  min-width:0;
+}
+.ae-phone-island{
+  position:absolute;
+  left:50%;
+  top:calc(var(--ae-phone-bezel) + 3.42%);
+  width:23.3%;
+  aspect-ratio:150 / 44;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:rgb(var(--ae-phone-island));
+  z-index:2;
+  pointer-events:none;
+}
+
+/* Stage around one or more phones — Reels-dark field, no horizontal overflow */
+.ae-phone-stage{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#0b0a08;
+  overflow:hidden;
+  min-width:0;
+  box-sizing:border-box;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+.ae-phone-stage--hero{
+  aspect-ratio:4 / 5;
+  padding:7% 14%;
+}
+.ae-phone-stage--hero .ae-phone{
+  width:auto;
+  height:100%;
+  max-width:100%;
+}
+
+/* 5-pack (3+2) and 3-pack rows */
+.ae-phone-stage--pack{
+  aspect-ratio:4 / 5;
+  padding:8% 7% 9%;
+  flex-direction:column;
+  gap:5.5%;
+}
+.ae-phone-pack{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5.5%;
+  width:100%;
+  height:100%;
+}
+.ae-phone-pack-row{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:3.6%;
+  width:100%;
+}
+.ae-phone-stage--pack .ae-phone{
+  width:30.5%;
+  height:auto;
+}
+.ae-phone-stage--pack .ae-phone-shell{
+  box-shadow:
+    0 0 0 1px rgba(var(--ae-phone-gold),.8),
+    0 8px 16px -8px rgba(0,0,0,.7),
+    0 0 12px -2px rgba(var(--ae-phone-gold),.2);
+}
+.ae-phone-stage--triple{
+  aspect-ratio:4 / 5;
+  padding:8% 12% 9%;
+}
+.ae-phone-stage--triple .ae-phone{
+  width:38%;
+  height:auto;
+}
+
+/* Shop overview category card (4/3 media) */
+.xp-media.ae-phone-stage--pack{
+  aspect-ratio:4 / 3;
+  padding:7% 14% 8%;
+  border-bottom:1px solid var(--line);
+}
+.xp-media.ae-phone-stage--pack .ae-phone{
+  width:18%;
+}
+
+/* Home product cards: phone replaces the old 4/5 cover photo */
+html body.ae-polish #home-shop .home-product-grid .ae-phone-stage--hero{
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:4 / 5;
+  background:#0b0a08;
+  border:6px solid var(--ae-bg, #090b0a);
+  box-shadow:0 0 0 1px rgba(237,205,117,.5),inset 0 0 0 1px rgba(237,205,117,.28),0 26px 46px -28px rgba(0,0,0,.8);
+  outline:1px solid var(--ae-line, rgba(237,205,117,.22));
+  outline-offset:-12px;
+}
+html body.ae-polish #home-shop .home-product-grid .ae-phone-screen img{
+  width:100%;
+  height:100%;
+  max-width:none;
+  min-height:0;
+  aspect-ratio:auto;
+  object-fit:cover;
+  border:0;
+  box-shadow:none;
+  outline:none;
+  background:none;
+}
+
+/* Collections wallpaper wall: five phones in a row */
+.ww-tiles{
+  gap:8px;
+  padding:4px 2px 12px;
+  overflow:visible;
+}
+.ww-tile.ae-phone,
+.ww-tile{
+  background:none;
+  border-radius:0;
+  overflow:visible;
+  aspect-ratio:644 / 1264;
+  width:100%;
+  height:auto;
+  cursor:zoom-in;
+}
+.ww-tile .ae-phone-shell,
+.ww-tile .ae-phone-screen,
+.ww-tile .ae-phone-island{pointer-events:none}
+.ww-tile .ae-phone-shell{
+  box-shadow:
+    0 0 0 1px rgba(var(--ae-phone-gold),.8),
+    0 8px 16px -8px rgba(0,0,0,.65),
+    0 0 10px -2px rgba(var(--ae-phone-gold),.18);
+}
+.ww-tile:hover .ae-phone-screen img,
+.ww-tile:focus-visible .ae-phone-screen img{transform:scale(1.04);filter:brightness(1.05)}
+.ww-tile:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:8px;
+}
+@media(prefers-reduced-motion:reduce){
+  .ww-tile:hover .ae-phone-screen img,
+  .ww-tile:focus-visible .ae-phone-screen img{transform:none;filter:none}
+}
+
+/* Gift / free HEART LAYERS previews */
+.ae-phone-row{
+  display:flex;
+  justify-content:center;
+  gap:3.5%;
+  width:100%;
+  min-width:0;
+}
+.ae-phone-row .ae-phone{width:22%;height:auto}
+
+@media(max-width:560px){
+  .ae-phone-stage--hero{padding:6% 16%}
+  .ae-phone-stage--pack{padding:7% 6% 8%}
+  .xp-media.ae-phone-stage--pack{padding:7% 8%}
+}
+
+/* Gift page: allow long-press to save the wallpaper */
+.ae-phone--saveable,
+.ae-phone--saveable .ae-phone-screen,
+.ae-phone--saveable .ae-phone-screen img{
+  pointer-events:auto;
+  -webkit-touch-callout:default;
+  -webkit-user-select:auto;
+  user-select:auto;
+}
+.gf-hero{margin:0;width:100%;max-width:340px;min-width:0}
+.gf-hero .ae-phone{width:100%}
+@media(max-width:700px){.gf-hero{max-width:280px;margin:0 auto}}
+.gf-thumbs.ae-phone-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 20px;width:100%;max-width:520px}
+.gf-thumbs.ae-phone-row .ae-phone{width:auto}
