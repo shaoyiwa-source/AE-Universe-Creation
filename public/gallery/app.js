@@ -702,6 +702,22 @@ function toggle(opt, on, onClick) {
 function renderSettings() {
   const modes = $('#modeCards'); modes.replaceChildren();
   let lastArena = '';
+  // the 9th mode, 展演 Showcase (Owner 12/01): a finished, choreographed show (永恆之光) — listening first, then the music
+  if (!LIC && !ED && !WORK) {
+    const h = document.createElement('p'); h.className = 'lw-arena'; h.dataset.arena = 'show';
+    h.innerHTML = '<b></b><small></small>';
+    h.querySelector('b').textContent = lang === 'zh' ? '展演作品' : 'Shows';
+    h.querySelector('small').textContent = lang === 'zh' ? '編好的完整演出，一次看見耀盛的全部本事' : 'A finished, choreographed show — everything AE Shinity can do, at once';
+    modes.appendChild(h);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'lw-mode'; b.dataset.mode = 'showcase'; b.setAttribute('aria-pressed', String(!!SHOW_ID));
+    b.innerHTML = '<b></b><i></i><small></small>';
+    b.querySelector('b').textContent = lang === 'zh' ? '永恆之光' : 'Eternal';
+    b.querySelector('i').textContent = lang === 'zh' ? 'Showcase' : '展演';
+    b.querySelector('small').textContent = lang === 'zh' ? '先對畫拍手、說話，畫會回應你；再進入主題曲聲光秀' : 'First clap and speak — the painting answers; then the theme-song light show';
+    b.addEventListener('click', () => { if (SHOW_ID) { closeSheet(); return; } const u = new URL(location.href); u.search = ''; u.searchParams.set('showcase', 'eternal'); location.href = u.href; });
+    modes.appendChild(b);
+  }
   for (const m of OPTIONS.modes) {
     if (LIC && !LIC.modes.includes(m.id)) continue; // a licence offers only the modes AE chose
     if (m.arena !== lastArena) {
@@ -712,12 +728,17 @@ function renderSettings() {
       modes.appendChild(h);
     }
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'lw-mode'; b.dataset.mode = m.id; b.setAttribute('aria-pressed', String(S.mode === m.id));
+    b.type = 'button'; b.className = 'lw-mode'; b.dataset.mode = m.id; b.setAttribute('aria-pressed', String(!SHOW_ID && S.mode === m.id));
     b.innerHTML = '<b></b><i></i><small></small>';
     b.querySelector('b').textContent = L(m);
     b.querySelector('i').textContent = lang === 'zh' ? m.en : m.zh;
     b.querySelector('small').textContent = lang === 'zh' ? m.dzh : m.den;
-    b.addEventListener('click', () => applyMode(m));
+    b.addEventListener('click', () => {
+      if (SHOW_ID && !WORK) { // leaving the show for one of the 8 player modes: back to the player with that mode
+        const u = new URL(location.href); u.searchParams.delete('showcase'); u.pathname = u.pathname.replace(/showcase\/?$/, 'gallery'); u.searchParams.set('mode', m.id); location.href = u.href; return;
+      }
+      applyMode(m);
+    });
     modes.appendChild(b);
   }
   const rs = $('#resetMode');
@@ -2111,6 +2132,7 @@ async function showcaseBoot() {
   try { SC = (window.__AE_SHOWCASES__ || (await import('./showcase.js')).SHOWCASES)[SHOW_ID] || null; } catch { SC = null; }
   if (!SC) { if (!WORK) location.replace(location.pathname); return; }
   document.documentElement.classList.add('licensed', 'showcase');
+  if (WORK) document.documentElement.classList.add('ae-work'); // a finished work plays with no settings at all
   packs.quiet = true; // only the soundtrack is heard: light effects never add their own sounds over it
   const st = SC.settings; // AE's settings, every time (a visitor's earlier changes never stay)
   for (const k of ['mode', 'transition', 'interval', 'music', 'volume', 'advance', 'intensity']) if (k in st) S[k] = st[k];
