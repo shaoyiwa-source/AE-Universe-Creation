@@ -1,4 +1,5 @@
 import { ETERNAL } from './beats-eternal.js';
+import { asset } from './work.js';
 // AE Shinity — generative healing soundscapes + touch chimes (Web Audio, no external files)
 // Everything is tuned to C major pentatonic so music and touch chimes are always consonant.
 
@@ -488,7 +489,7 @@ export class Sound {
   // 盛明電音 — the homepage show's own track (Aurelia Techno Eternal, 148 BPM). It opens at the homepage's cue
   // (mid-build, the drop arrives within seconds), then loops; lights follow its measured beat timeline.
   _eternal() {
-    this.setCustom(ETERNAL_URL);
+    this.setCustom(asset(ETERNAL_URL));
     this._custom();
     const el = this.customEl; if (!el) return;
     const cue = () => { try { if (el.currentTime < 1) el.currentTime = ETERNAL.cue || 0; } catch { /* ignore */ } };
@@ -501,7 +502,7 @@ export class Sound {
   unlockEternal() {
     if (!this.ensure()) return;
     if (!this.customEl) { this.customEl = new Audio(); this.customEl.loop = true; if (!IOS) { try { this.customNode = this.ctx.createMediaElementSource(this.customEl); this.customNode.connect(this.master); } catch { /* element output */ } } }
-    const el = this.customEl, abs = new URL(ETERNAL_URL, location.href).href;
+    const el = this.customEl, abs = new URL(asset(ETERNAL_URL), location.href).href;
     if (el.src !== abs) el.src = abs;
     el.muted = true;
     const p = el.play(); if (p && p.then) p.then(() => { if (this.preset !== 'eternal') el.pause(); el.muted = false; }).catch(() => { el.muted = false; }); else el.muted = false;

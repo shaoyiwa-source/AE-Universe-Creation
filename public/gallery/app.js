@@ -1,4 +1,5 @@
 // AE Shinity — application controller (r3: cloud library + full exhibition features)
+import { WORK, asset } from './work.js';
 import { loadSettings, saveSettings, lsGet, lsSet } from './store.js';
 import { Sound } from './audio.js';
 import { FX } from './fx.js';
@@ -51,7 +52,7 @@ const LIC_ID = (() => { try { const v = new URLSearchParams(location.search).get
 let LIC = null;
 // showcase (/gallery?showcase=<name>): AE's finished show for one client or a demo — opens straight into the
 // performance, no settings, no studio, no buttons; the programme lives in gallery/showcase.js
-const SHOW_ID = (() => { try { const v = new URLSearchParams(location.search).get('showcase') || (/^\/showcase\/?$/.test(location.pathname) ? 'eternal' : ''); return !ED && !LIC_ID && /^[a-z0-9-]{1,30}$/.test(v || '') ? v : null; } catch { return null; } })();
+const SHOW_ID = (() => { try { const v = (WORK && WORK.showcase) || new URLSearchParams(location.search).get('showcase') || (/^\/showcase\/?$/.test(location.pathname) ? 'eternal' : ''); return !ED && !LIC_ID && /^[a-z0-9-]{1,30}$/.test(v || '') ? v : null; } catch { return null; } })();
 let SC = null;
 const SKEY = ED ? 'ae-lumina-ed-' + ED.id : SHOW_ID ? 'ae-lumina-showcase-' + SHOW_ID : 'ae-lumina-settings';
 const S = loadSettings(DEFAULTS, SKEY);
@@ -104,7 +105,7 @@ async function api(action, { method = 'GET', body, query = {}, raw, type } = {})
   return data;
 }
 const normWork = (w, i) => ({
-  ...w, no: w.no || i + 1, type: w.type || 'image', thumb: w.thumb || (w.type === 'video' ? '' : w.src),
+  ...w, src: asset(w.src), no: w.no || i + 1, type: w.type || 'image', thumb: asset(w.thumb || (w.type === 'video' ? '' : w.src)),
   title: typeof w.title === 'object' && w.title ? w.title : { en: w.title || '', zh: '' },
   statement: w.statement || { en: '', zh: '' },
 });
@@ -380,7 +381,7 @@ function setStudio(on, newToken) {
   document.querySelectorAll('[data-studio]').forEach(el => { el.hidden = !on; });
 }
 async function enterStudio() {
-  if (ED) return; // editions never contain the studio
+  if (ED || WORK) return; // editions never contain the studio
   const pw = window.prompt(T('studioPrompt'));
   if (!pw) return;
   try {
@@ -393,7 +394,7 @@ async function enterStudio() {
   }
 }
 (() => {
-  if (ED || LIC_ID) return;
+  if (ED || LIC_ID || WORK) return;
   const mark = $('.lw-wordmark');
   let timer = null, fired = false;
   const cancel = () => { clearTimeout(timer); timer = null; mark.classList.remove('pressing'); };
@@ -2107,8 +2108,8 @@ $('#licPrint').addEventListener('click', () => {
 let scFired = new Set(), scLastT = 0;
 const scText = (o) => (o ? (lang === 'zh' ? (o.zh || o.en) : (o.en || o.zh)) : '') || '';
 async function showcaseBoot() {
-  try { SC = (await import('./showcase.js')).SHOWCASES[SHOW_ID] || null; } catch { SC = null; }
-  if (!SC) { location.replace(location.pathname); return; }
+  try { SC = (window.__AE_SHOWCASES__ || (await import('./showcase.js')).SHOWCASES)[SHOW_ID] || null; } catch { SC = null; }
+  if (!SC) { if (!WORK) location.replace(location.pathname); return; }
   document.documentElement.classList.add('licensed', 'showcase');
   packs.quiet = true; // only the soundtrack is heard: light effects never add their own sounds over it
   const st = SC.settings; // AE's settings, every time (a visitor's earlier changes never stay)
@@ -2218,7 +2219,7 @@ function debugPanel() {
   const q = new URLSearchParams(location.search);
   if (q.get('debug') === '1') setTimeout(debugPanel, 0);
   if (q.get('lang') === 'en' || q.get('lang') === 'zh') lang = q.get('lang');
-  setStudio(studio && !LIC_ID);
+  setStudio(studio && !LIC_ID && !WORK);
   if (LIC_ID) { makeGrain(); applyLang(); await licenceBoot(); exposeHooks(); return; }
   if (SHOW_ID) { await showcaseBoot(); exposeHooks(); return; }
   await loadCatalog();

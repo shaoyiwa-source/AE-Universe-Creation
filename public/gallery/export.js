@@ -1,6 +1,6 @@
 // AE Shinity — export an exhibition as a single, self-contained player file (客戶版 / NFT 版).
 // Studio-only: loaded with import() from app.js. The output needs no server and makes no network requests.
-const MODULES = ['store', 'beats-eternal', 'audio', 'fx', 'transitions', 'i18n', 'recorder', 'listen', 'alive', 'pack-wind', 'pack-light', 'pack-ribbons', 'pack-fly', 'pack-flip', 'pack-zoom', 'pack-curtain', 'pack-laser', 'pack-led', 'pack-depth', 'pack-frame', 'pack-cam-approach', 'pack-cam-tour', 'pack-cam-orbit', 'pack-cam-documentary', 'pack-cam-gaze', 'pack-glow', 'pack-coins', 'pack-sweep', 'packs', 'app']; // dependency order
+const MODULES = ['work', 'store', 'beats-eternal', 'audio', 'fx', 'transitions', 'i18n', 'recorder', 'listen', 'alive', 'pack-wind', 'pack-light', 'pack-ribbons', 'pack-fly', 'pack-flip', 'pack-zoom', 'pack-curtain', 'pack-laser', 'pack-led', 'pack-depth', 'pack-frame', 'pack-cam-approach', 'pack-cam-tour', 'pack-cam-orbit', 'pack-cam-documentary', 'pack-cam-gaze', 'pack-glow', 'pack-coins', 'pack-sweep', 'packs', 'app']; // dependency order
 
 const timeout = (ms) => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 async function text(url, ms = 20000) { const r = await fetch(url, { cache: 'no-store', signal: timeout(ms) }); if (!r.ok) throw new Error(`${url} ${r.status}`); return r.text(); }
@@ -49,7 +49,9 @@ async function facesFrom(url, latinOnly) {
   }
   return faces.join('\n');
 }
-async function embedFonts() {
+async function embedFonts(base) {
+  // AE's own embedded fonts (tools/make-fonts.py): complete Chinese and Latin type with no internet
+  if (base) { try { return await text(new URL('assets/fonts/ae-embed.css', base), 20000); } catch { /* fall back to Google Fonts */ } }
   const out = [];
   // Cormorant Garamond + Cinzel (Latin) and only the motto glyphs of Noto Serif TC 300 (a few KB)
   for (const [url, latin] of [
@@ -86,7 +88,7 @@ export async function exportEdition(o) {
 
   step('brand');
   const logo = await encodeImage(new URL('assets/ae-three-rings-transparent.webp', base).href, 520, 0.92);
-  const fonts = await embedFonts();
+  const fonts = await embedFonts(base);
 
   const works = [];
   for (let i = 0; i < o.works.length; i++) {
