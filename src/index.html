@@ -149,23 +149,27 @@ html[data-theme="light"] .hero .kicker{padding:0;background:none;border:0;color:
 html[data-theme="light"] .ae-art-version{color:#21372a;text-shadow:0 1px 2px rgba(255,255,255,.5)}
 </style><link rel="stylesheet" href="/ae-surface-polish.css">
 <link rel="stylesheet" href="/ae-phone.css?v=8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&text=%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%BD%9C%E5%85%89%E5%85%A5%E5%85%AB%E5%8B%95%E5%8E%9F%E5%9C%A8%E5%AE%98%E5%B1%95%E5%B9%85%E5%BD%A9%E5%BE%80%E5%BF%83%E6%85%A2%E6%92%AD%E6%94%BE%E6%98%8E%E6%AC%A1%E6%AD%A3%E6%AE%B5%E6%B5%81%E7%89%87%E7%9A%84%E7%9B%9B%E7%9C%8B%E7%B2%BE%E7%B6%B2%E7%B6%BB%E7%B7%9A%E8%8A%B1%E8%A6%BD%E9%80%B2&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&text=%E3%80%82%E4%B8%80%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%BD%9C%E4%BD%A0%E5%85%89%E5%85%A5%E5%85%AB%E5%85%B1%E5%89%B5%E5%8B%95%E5%8E%9F%E5%90%8C%E5%9C%88%E5%9C%A8%E5%A4%A9%E5%A4%AA%E5%AE%83%E5%AE%98%E5%B1%95%E5%B9%85%E5%BD%A9%E5%BE%80%E5%BF%83%E6%85%A2%E6%88%90%E6%92%AD%E6%94%BE%E6%98%8E%E6%99%82%E6%AC%A1%E6%AD%A3%E6%AE%B5%E6%AF%8F%E6%B5%81%E7%82%BA%E7%89%87%E7%9A%84%E7%9B%9B%E7%9C%8B%E7%B2%BE%E7%B6%B2%E7%B6%BB%E7%B7%9A%E8%89%B2%E8%8A%B1%E8%A3%A1%E8%A6%BD%E9%80%B2%E9%96%8B%E9%99%BD%E9%A1%86%E9%A1%98%EF%BC%8C&display=swap">
 <link rel="preload" as="image" href="/exhibition/art/eternal-sun-m.webp">
 <link rel="modulepreload" href="/modules/exhibition-highlight/index.js">
 <style id="ae-exhibit-hero">
 .axh{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#0b0a08;color:#ede6d8;isolation:isolate}
 .axh-stage{position:absolute;inset:0}
 .axh-stage canvas{display:block;width:100%;height:100%}
-.axh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,8,.6) 0,rgba(11,10,8,0) 90px,rgba(11,10,8,0) 50%,rgba(11,10,8,.72) 66%,rgba(11,10,8,.94) 100%)}
+.axh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,8,.6) 0,rgba(11,10,8,0) 90px,rgba(11,10,8,0) 42%,rgba(11,10,8,.8) 57%,rgba(11,10,8,.95) 100%)}
 .axh-top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) clamp(16px,4vw,48px) 0}
 .axh-top img{display:block;width:62px;height:42px;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
 .axh-menu{font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#f4efe6;background:rgba(11,10,8,.35);border:1px solid rgba(216,195,155,.35);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
 .axh-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center}
-.axh-now{margin:0 0 12px;min-height:1.4em;font:400 13px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:rgba(237,230,216,.7);transition:opacity .6s ease}
-.axh-now.fade{opacity:0}
-.axh-now .z{font-family:"Noto Serif TC",serif;font-weight:300;letter-spacing:.2em;margin-right:.6em;color:#f4efe6}
-.axh-now .e{font-style:italic;color:#f4efe6}
-.axh-now .c{margin-left:.8em;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8c39b}
+.axh-now{position:relative;margin:0 0 14px;padding-bottom:12px;min-height:5.2em;transition:none}
+.axh-now::after{content:"";position:absolute;left:50%;bottom:0;width:26px;height:1px;margin-left:-13px;background:rgba(216,195,155,.55)}
+.axh-now p{margin:0;text-shadow:0 1px 10px rgba(11,10,8,.85),0 0 2px rgba(11,10,8,.6)}
+.axh-now .t{font:400 13px/1.5 "Cormorant Garamond",Georgia,serif;color:#f4efe6}
+.axh-now .z{font-family:"Noto Serif TC",serif;font-weight:400;font-size:15px;letter-spacing:.2em;margin-right:.5em}
+.axh-now .e{font-style:italic;font-size:15px;letter-spacing:.03em}
+.axh-now .c{margin-top:3px;font:400 10.5px/1.5 "Cormorant Garamond","Noto Serif TC",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#d8c39b}
+.axh-now .l{margin-top:5px;font:300 12.5px/1.6 "Noto Serif TC",serif;letter-spacing:.08em;color:rgba(237,230,216,.78)}
+.axh-now .le{display:none;font:italic 400 13px/1.5 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;color:rgba(237,230,216,.58)}
 .axh-kicker{margin:0 0 12px;font:500 11px/1.5 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:#d8c39b}
 .axh-kicker span{font-family:"Noto Serif TC",serif;font-weight:400;letter-spacing:.3em}
 .axh-title{margin:0 0 10px;font-weight:300}
@@ -183,6 +187,9 @@ html[data-theme="light"] .ae-art-version{color:#21372a;text-shadow:0 1px 2px rgb
  .axh-copy{left:max(44px,5vw);right:auto;top:0;bottom:0;width:clamp(300px,30vw,450px);display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0}
  .axh-title .zh{margin-right:0}
  .axh-actions{justify-content:flex-start}
+ .axh-now{order:9;margin:34px 0 0;padding:14px 0 0;min-height:0}
+ .axh-now::after{left:0;top:0;bottom:auto;margin:0}
+ .axh-now .z{font-size:19px}.axh-now .e{font-size:18px}.axh-now .c{font-size:11px}.axh-now .l{font-size:13.5px}.axh-now .le{display:block;margin-top:2px}
  .axh-scrim{background:linear-gradient(180deg,rgba(11,10,8,.55) 0,rgba(11,10,8,0) 110px),linear-gradient(90deg,rgba(11,10,8,.94) 0,rgba(11,10,8,.82) calc(max(44px,5vw) + clamp(300px,30vw,450px) - 40px),rgba(11,10,8,0) calc(max(44px,5vw) + clamp(300px,30vw,450px) + 60px))}
 }
 @media (max-height:620px) and (max-aspect-ratio:21/20){.axh-sub{display:none}}
@@ -828,7 +835,7 @@ html[data-theme="light"] .hero-copy .ae-premium-thumb{border-color:#b59562;box-s
 <div class="axh-scrim" aria-hidden="true"></div>
 <div class="axh-top"><a href="/" aria-label="AE Universe Creation — home"><img src="assets/ae-three-rings-transparent.webp" alt="AE Universe Creation"></a><button type="button" class="axh-menu" id="axhMenu" aria-controls="siteMenu">MENU</button></div>
 <div class="axh-copy" id="axhCopy">
-<p class="axh-now" id="axhNow" aria-hidden="true"><span class="z"></span><span class="e"></span><span class="c"></span></p>
+<div class="axh-now" id="axhNow" aria-hidden="true" style="opacity:0"><p class="t"><span class="z"></span><span class="e"></span></p><p class="c"></p><p class="l"></p><p class="le"></p></div>
 <p class="axh-kicker">AE ONLINE EXHIBITION · VOL. 1 · <span>線上展覽</span></p>
 <h2 class="axh-title"><span class="zh">光的流動</span><span class="en">Flow of Light</span></h2>
 <p class="axh-sub">八幅原作，一次慢慢看。<span>Eight original works, seen slowly.</span></p>
@@ -994,6 +1001,11 @@ root.classList.add('rv-on');})();
 <script type="module" id="ae-exhibit-hero-js">
 import { createHighlight } from '/modules/exhibition-highlight/index.js';
 const sec = document.getElementById('exhibition-hero'), copy = document.getElementById('axhCopy'), now = document.getElementById('axhNow');
+// verified copy from /exhibition/works.js
+const INFO = {
+  'eternal-sun': { credit: 'Aurelia × Elion · 共同創作', line: '願它成為你每一天的太陽', lineEn: 'May it be the sun of your every day.' },
+  'flower-heart-bloom': { credit: '13th Aurelia', line: '三顆心在流動的色圈裡，同時綻開。', lineEn: 'Three hearts, blooming together inside flowing rings of colour.' }
+};
 const land = (W, H) => W / H >= 1.05 && W >= 700;
 const hl = createHighlight(document.getElementById('axhCanvas'), {
   artBase: '/exhibition/art/',
@@ -1002,9 +1014,13 @@ const hl = createHighlight(document.getElementById('axhCanvas'), {
     if (land(W, H)) { const x = r.right - s.left + 28; return { x, y: 70, w: W - x - Math.max(28, W * .035), h: H - 70 - 36 }; }
     return { x: 14, y: 64, w: W - 28, h: Math.max(160, top - 64 - 8) };
   },
-  onShot(i, w) {
-    now.classList.add('fade');
-    setTimeout(() => { now.querySelector('.z').textContent = w.zh; now.querySelector('.e').textContent = w.en; now.querySelector('.c').textContent = w.credit; now.classList.remove('fade'); }, now.textContent.trim() ? 600 : 0);
+  onCaption(id, w, o) {
+    if (now.dataset.id !== id) {
+      const d = INFO[id] || {}; now.dataset.id = id;
+      now.querySelector('.z').textContent = w.zh; now.querySelector('.e').textContent = w.en;
+      now.querySelector('.c').textContent = d.credit || ''; now.querySelector('.l').textContent = d.line || ''; now.querySelector('.le').textContent = d.lineEn || '';
+    }
+    now.style.opacity = o.toFixed(3);
   }
 });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => hl.relayout());

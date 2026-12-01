@@ -137,11 +137,23 @@ export function createHighlight(canvas, opts) {
     // close-ups: when the painting fills the whole screen, wall, frame and mat are hidden; skip them
     const covers = dx <= 0 && dy <= 0 && dx + dw >= canvas.width && dy + dh >= canvas.height;
     if (!covers) {
-      // wall
+      // wall: the same painting, enlarged, softly blurred and darkened, so wide screens are never hollow.
+      // It is a backdrop only (pre-blurred tiny copy); the framed painting itself is always drawn sharp.
       const lx = (X + pw / 2) * D, ly = (Y - ph * .12) * D, lr = Math.max(pw, ph) * 1.25 * D;
-      let gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
-      gr.addColorStop(0, '#312e2a'); gr.addColorStop(.45, '#1a1712'); gr.addColorStop(1, '#0c0a08');   // opaque: one fill paints the whole wall
-      ctx.fillStyle = gr; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      let gr;
+      if (I.bd) {
+        const cw = canvas.width, ch = canvas.height, bw = I.bd.width, bh = I.bd.height;
+        const sc = Math.max(cw / bw, ch / bh) * (1.12 + (z - 1) * .05);
+        const bx = cw / 2 - bw * sc / 2 + (A.x * D - cw / 2) * .08, by = ch / 2 - bh * sc / 2 + (A.y * D - ch / 2) * .08;
+        ctx.drawImage(I.bd, bx, by, bw * sc, bh * sc);
+        gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);   // soft light above the frame (darkening is baked into the backdrop)
+        gr.addColorStop(0, 'rgba(244,236,220,.09)'); gr.addColorStop(.5, 'rgba(216,195,155,.03)'); gr.addColorStop(1, 'rgba(244,236,220,0)');
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, cw, ch);
+      } else {
+        gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
+        gr.addColorStop(0, '#312e2a'); gr.addColorStop(.45, '#1a1712'); gr.addColorStop(1, '#0c0a08');   // opaque: one fill paints the whole wall
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
       // frame with soft drop shadow
       const fx = (X - m - e) * D, fy = (Y - m - e) * D, fw = (pw + 2 * (m + e)) * D, fh = (ph + 2 * (m + e)) * D;
       // soft drop shadow: a pre-blurred sprite, scaled (cheap on every device)
@@ -177,6 +189,24 @@ export function createHighlight(canvas, opts) {
     ctx.globalAlpha = 1;
     return ratio;
   }
+  function makeBackdrop(im) {
+    // ~96 px wide, blurred copy: stepwise halving (works everywhere), plus a canvas blur where supported
+    let src = im, w = im.naturalWidth, h = im.naturalHeight;
+    while (w > 192) {
+      const c = document.createElement('canvas'); w = Math.round(w / 2); h = Math.round(h / 2);
+      c.width = w; c.height = h; const k = c.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(src, 0, 0, w, h); src = c;
+    }
+    const out = document.createElement('canvas'); out.width = Math.round(w / 2); out.height = Math.round(h / 2);
+    const o = out.getContext('2d');
+    if ('filter' in o) { o.filter = 'blur(3px) saturate(1.1)'; o.drawImage(src, -6, -6, out.width + 12, out.height + 12); }
+    else o.drawImage(src, 0, 0, out.width, out.height);
+    o.filter = 'none';
+    o.fillStyle = 'rgba(11,10,8,.56)'; o.fillRect(0, 0, out.width, out.height);          // ink-black dim
+    const v = o.createRadialGradient(out.width / 2, out.height / 2, Math.min(out.width, out.height) * .2, out.width / 2, out.height / 2, Math.max(out.width, out.height) * .75);
+    v.addColorStop(0, 'rgba(11,10,8,0)'); v.addColorStop(1, 'rgba(11,10,8,.5)');
+    o.fillStyle = v; o.fillRect(0, 0, out.width, out.height);
+    return out;
+  }
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (!active) return;
@@ -207,6 +237,21 @@ export function createHighlight(canvas, opts) {
       }
     }
     if (appear < 1) { appear = Math.min(1, appear + 1 / 60); ctx.globalAlpha = 1 - smooth(appear); ctx.fillStyle = '#0b0a08'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1; }
+    if (opts.onCaption) {
+      let ci = lead, op = 1;
+      if (reduce) {
+        const a = clamp(((t % 10) - 7.5) / 2.5, 0, 1), cur = Math.floor(t / 10) % 2;
+        if (a > 0) { ci = a < .5 ? cur : 1 - cur; op = a < .5 ? 1 - smooth(a * 2) : smooth(a * 2 - 1); }
+        ci = ci === 0 ? 0 : 1;
+      } else {
+        for (let i = 1; i < reel.shots.length; i++) {
+          const s = reel.shots[i], a = (t - s.t0) / F;
+          if (a >= 0 && a <= 1 && reel.shots[i - 1].work !== s.work) { ci = a < .5 ? i - 1 : i; op = a < .5 ? 1 - smooth(a * 2) : smooth(a * 2 - 1); }
+        }
+      }
+      const w = reel.shots[ci].work;
+      opts.onCaption(w, works[w], op);
+    }
     if (lead !== lastShot) { lastShot = lead; if (opts.onShot) opts.onShot(lead, works[reel.shots[lead].work], reel.shots[lead].work); }
     if (started) {
       stats.frames++;
@@ -223,7 +268,7 @@ export function createHighlight(canvas, opts) {
   const loads = [];
   ids.forEach(function (id) {
     img[id] = { baseLong: geo[id].baseLong };
-    loads.push(loadImage(geo[id].baseSrc).then(function (im) { img[id].base = im; }));
+    loads.push(loadImage(geo[id].baseSrc).then(function (im) { img[id].base = im; if (im) img[id].bd = makeBackdrop(im); }));
     loads.push(loadImage(base + id + '-xl.webp').then(function (im) { img[id].xl = im; }));
   });
   raf = requestAnimationFrame(frame);
