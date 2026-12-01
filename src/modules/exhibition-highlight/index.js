@@ -133,31 +133,34 @@ export function createHighlight(canvas, opts) {
     const pw = g.pw * z, ph = g.ph * z, e = g.e * z, m = g.m * z;
     const X = A.x - p.u * pw, Y = A.y - p.v * ph;           // painting top-left, CSS px
     ctx.globalAlpha = alpha;
-    // wall
-    ctx.fillStyle = '#0c0a08'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    const lx = (X + pw / 2) * D, ly = (Y - ph * .12) * D, lr = Math.max(pw, ph) * 1.25 * D;
-    let gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
-    gr.addColorStop(0, 'rgba(244,236,220,.16)'); gr.addColorStop(.45, 'rgba(216,195,155,.07)'); gr.addColorStop(1, 'rgba(12,10,8,0)');
-    ctx.fillStyle = gr; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    // frame with soft drop shadow
-    const fx = (X - m - e) * D, fy = (Y - m - e) * D, fw = (pw + 2 * (m + e)) * D, fh = (ph + 2 * (m + e)) * D;
-    // soft drop shadow: a pre-blurred sprite, scaled (cheap on every device)
-    const sk = fw / 120, skh = fh / 120;
-    ctx.drawImage(shadow, fx - 50 * sk, fy - 50 * skh + fh * .035, 220 * sk, 220 * skh);
-    gr = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
-    gr.addColorStop(0, '#2d2822'); gr.addColorStop(.28, '#14120f'); gr.addColorStop(.46, '#3b3429');
-    gr.addColorStop(.62, '#17140f'); gr.addColorStop(.82, '#2e2921'); gr.addColorStop(1, '#121010');
-    ctx.fillStyle = gr; ctx.fillRect(fx, fy, fw, fh);
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = 'rgba(216,195,155,.5)'; ctx.lineWidth = Math.max(1, D * .9);
-    ctx.strokeRect(fx + .5, fy + .5, fw - 1, fh - 1);
-    // mat
-    const mx = (X - m) * D, my = (Y - m) * D, mw = (pw + 2 * m) * D, mh = (ph + 2 * m) * D;
-    gr = ctx.createLinearGradient(0, my, 0, my + mh);
-    gr.addColorStop(0, '#f6f2ea'); gr.addColorStop(1, '#ede6da');
-    ctx.fillStyle = gr; ctx.fillRect(mx, my, mw, mh);
-    // painting: the sharpest file that is loaded, never below 1 source px per device px when avoidable
     const dx = X * D, dy = Y * D, dw = pw * D, dh = ph * D, longDev = Math.max(dw, dh);
+    // close-ups: when the painting fills the whole screen, wall, frame and mat are hidden; skip them
+    const covers = dx <= 0 && dy <= 0 && dx + dw >= canvas.width && dy + dh >= canvas.height;
+    if (!covers) {
+      // wall
+      const lx = (X + pw / 2) * D, ly = (Y - ph * .12) * D, lr = Math.max(pw, ph) * 1.25 * D;
+      let gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
+      gr.addColorStop(0, '#312e2a'); gr.addColorStop(.45, '#1a1712'); gr.addColorStop(1, '#0c0a08');   // opaque: one fill paints the whole wall
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // frame with soft drop shadow
+      const fx = (X - m - e) * D, fy = (Y - m - e) * D, fw = (pw + 2 * (m + e)) * D, fh = (ph + 2 * (m + e)) * D;
+      // soft drop shadow: a pre-blurred sprite, scaled (cheap on every device)
+      const sk = fw / 120, skh = fh / 120;
+      ctx.drawImage(shadow, fx - 50 * sk, fy - 50 * skh + fh * .035, 220 * sk, 220 * skh);
+      gr = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
+      gr.addColorStop(0, '#2d2822'); gr.addColorStop(.28, '#14120f'); gr.addColorStop(.46, '#3b3429');
+      gr.addColorStop(.62, '#17140f'); gr.addColorStop(.82, '#2e2921'); gr.addColorStop(1, '#121010');
+      ctx.fillStyle = gr; ctx.fillRect(fx, fy, fw, fh);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = 'rgba(216,195,155,.5)'; ctx.lineWidth = Math.max(1, D * .9);
+      ctx.strokeRect(fx + .5, fy + .5, fw - 1, fh - 1);
+      // mat
+      const mx = (X - m) * D, my = (Y - m) * D, mw = (pw + 2 * m) * D, mh = (ph + 2 * m) * D;
+      gr = ctx.createLinearGradient(0, my, 0, my + mh);
+      gr.addColorStop(0, '#f6f2ea'); gr.addColorStop(1, '#ede6da');
+      ctx.fillStyle = gr; ctx.fillRect(mx, my, mw, mh);
+    }
+    // painting: the sharpest file that is loaded, never below 1 source px per device px when avoidable
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     let ratio = 0;
     if (I.base) {
