@@ -164,7 +164,15 @@ export class PackHost {
     // only the light over the work moves with it; the far layer (rays, veils, distant dust) stays in the room
     this.alive.front.style.transformOrigin = `${cx}px ${cy}px`; this.alive.front.style.transform = tf;
     if (c.neon) { c.neon.style.transformOrigin = '50% 50%'; c.neon.style.transform = tf; }
-    this.camPose = { s: +s.toFixed(3), tx: Math.round(tx), ty: Math.round(ty), rx: +(pose.rx || 0).toFixed(1), ry: +(pose.ry || 0).toFixed(1), max: +c.maxZoom.toFixed(2) };
+    // the room moves too (Owner 12/01: the painting must never seem to turn by itself — it hangs still, the camera moves).
+    // When the camera swings round, the far layer behind the work slides the other way (parallax), as it would through a
+    // real lens, so the eye reads the angle as our movement, not the painting's. Scaled just enough to hide its edges.
+    const ry = pose.ry || 0, rx = pose.rx || 0;
+    const bx = -ry * W * 0.0035, by = rx * H * 0.0035;
+    const bs = 1 + 2 * Math.max(Math.abs(bx) / W, Math.abs(by) / H) + (ry || rx ? 0.01 : 0);
+    this.alive.back.style.transformOrigin = '50% 50%';
+    this.alive.back.style.transform = (bx || by) ? `translate(${bx.toFixed(1)}px, ${by.toFixed(1)}px) scale(${bs.toFixed(4)})` : '';
+    this.camPose = { bx: Math.round(bx), s: +s.toFixed(3), tx: Math.round(tx), ty: Math.round(ty), rx: +(pose.rx || 0).toFixed(1), ry: +(pose.ry || 0).toFixed(1), max: +c.maxZoom.toFixed(2) };
   }
   resetCamera() {
     const c = this.cam;

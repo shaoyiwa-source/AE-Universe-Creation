@@ -79,9 +79,9 @@ export const SHOWCASES = {
         tr: { id: 'curtain', p: {} }, cam: { id: 'cam-gaze', p: {} } },
       // ---- first drop: a dark work in black lacquer — every laser, the frame's LEDs in full colour, light rushing at you ----
       { id: 'ae14', at: 61.2, fx: [BEAT_FRAME('black'), { id: 'led', p: DROP }, { id: 'laser', p: { colors: 'prism', sun: true, bolts: true, pools: true, beams: 8, power: 1 } }, FLOAT('toward', 'painting', 170)],
-        tr: { id: 'zoom', p: { glow: true, duration: 1.4 } }, cam: { id: 'cam-orbit', p: {} } },
+        tr: { id: 'zoom', p: { glow: true, duration: 1.4 } }, cam: { id: 'cam-orbit', p: { angle: 10, tilt: 4 } } },
       { id: 'ae22', at: 80, fx: [BEAT_FRAME('black'), { id: 'led', p: DANCE }, { id: 'laser', p: { colors: 'prism', bolts: true, beams: 5 } }, { id: 'wind', p: { strength: 0.6, color: 'painting' } }],
-        tr: { id: 'flip', p: {} }, cam: { id: 'cam-documentary', p: {} } },
+        tr: { id: 'fly', p: {} }, cam: { id: 'cam-documentary', p: { angle: 12 } } },
       // ---- a breath: a white float frame under its lamp, ribbons, light drifting away ----
       { id: 'sc-infinity-core-ribbons', at: 97, fx: [FRAME('white'), { id: 'ribbons', p: { count: 4, color: 'painting' } }, FLOAT('away', 'gold')],
         tr: { id: 'fly', p: {} }, cam: { id: 'cam-approach', p: {} } },
@@ -90,9 +90,9 @@ export const SHOWCASES = {
         tr: { id: 'curtain', p: {} }, cam: { id: 'cam-gaze', p: {} } },
       // ---- second drop ----
       { id: 'ae21', at: 125.7, fx: [BEAT_FRAME('black'), { id: 'led', p: DROP }, { id: 'laser', p: { colors: 'prism', sun: true, bolts: true, pools: true, beams: 8, power: 1 } }, FLOAT('toward', 'painting', 170)],
-        tr: { id: 'zoom', p: { glow: true, duration: 1.4 } }, cam: { id: 'cam-orbit', p: {} } },
+        tr: { id: 'zoom', p: { glow: true, duration: 1.4 } }, cam: { id: 'cam-orbit', p: { angle: 10, tilt: 4 } } },
       { id: 'ae13', at: 145, fx: [FRAME('gold', { halo: 'beat' }), { id: 'led', p: DANCE }, { id: 'laser', p: { colors: 'painting', bolts: true, beams: 4 } }],
-        tr: { id: 'flip', p: {} }, cam: { id: 'cam-documentary', p: {} } },
+        tr: { id: 'fly', p: {} }, cam: { id: 'cam-documentary', p: { angle: 12 } } },
       // ---- the close: Eternal Sunshine, gilded, in calm golden light, light breathing near and far ----
       { id: 'sc-eternal-sunshine', at: 161, fx: [FRAME('gold'), { id: 'light', p: { intensity: 0.55, tone: 'gold', rays: 7, sweep: true, every: 10 } }, FLOAT('breathe', 'gold')],
         tr: { id: 'fly', p: { depth: true } }, cam: { id: 'cam-gaze', p: {} } },

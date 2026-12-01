@@ -372,3 +372,8 @@ Owner 決定：手機遙控與聲音反應拆開，先做較容易的聲音反�
 - `tools/build-work.mjs <showcase>`：把 showcase（目前是 eternal）打包成一個 HTML 檔：畫作、主題曲、字型、程式全部在檔案裡（`window.__AE_WORK__`），零網路請求。新模組 `gallery/work.js`：作品檔裡的圖與音樂轉成同源 blob 網址（音訊分析、畫作取色都能用）。
 - 字型改為內建：`tools/make-fonts.py` 產生 `assets/fonts/ae-embed.css`（Cormorant Garamond、Cinzel、Noto Serif／Sans TC 只取播放器會用到的 699 個中文字，SIL OFL）。匯出典藏版也改用它，不再依賴 Google Fonts（以前在連不到 Google 的地方匯出會缺字型）。
 - 驗收：`file://` 直接開啟，電視 1920×1080 與 iPhone 13 各跑一次：品牌字型 3/3 載入、第一幕麥克風聆聽、第二幕主題曲播放並照編舞換畫、網路請求 0、錯誤 0。回歸：edition 23/23（原本字型那項失敗，現在通過）、showcase 13/13、gallery.smoke 120/123（3 項是本機沙盒連不到 Google Fonts，與本次修改無關）。
+
+## W1.1（2026-12-01 16:xx）— 畫不會自己轉，只有鏡頭動
+- Owner 走查：第二段（有音樂）「AI 感太強」——畫一開始是斜的、後來自己轉正，不合理；應該畫不動、鏡頭轉。
+- 改法：①鏡頭轉動時，畫後方的遠景層（光芒、薄紗、遠處光塵）往反方向滑動（視差），眼睛會讀成「我們在移動」，不是畫在轉（`packs.js cameraFrame`）。②永恆之光的角度收小：斜角紀錄 30°→12°、空拍環繞 22°→10°（俯角 10°→4°）。③兩處「翻轉」轉場（畫像卡片翻面）換成「四方飛入」（像鏡頭沿牆平移到下一幅）。
+- 驗收：showcase 13/13、edition 23/23；作品檔重建，鏡頭參數逐秒記錄確認遠景跟著動。
