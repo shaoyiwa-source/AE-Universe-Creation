@@ -8,6 +8,7 @@ export function asset(url) {
   const key = url.replace(/^(\.\/|\/)/, '');
   const data = WORK.assets && WORK.assets[key];
   if (!data) return url;
+  if (!data.startsWith('data:')) return data; // a split work (web version): the file sits beside the page
   if (!made.has(key)) {
     // a same-origin blob: URL (not data:) — Web Audio can then read the music, and canvas can read the paintings
     const [head, b64] = data.split(',');

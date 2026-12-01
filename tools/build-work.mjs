@@ -1,6 +1,7 @@
 // AE Shinity — build a finished work (作品) from a showcase: one self-contained HTML file that plays the show anywhere,
 // online or offline, with no settings, no studio and no network requests (paintings, music, fonts and program inside).
-// Usage: node tools/build-work.mjs <showcase-id> <out.html>      e.g. node tools/build-work.mjs eternal dist/eternal.html
+// Usage: node tools/build-work.mjs <showcase-id> <out.html> [--split]   e.g. node tools/build-work.mjs eternal dist/eternal.html
+// --split: the web version — paintings and music sit beside the page as files (for hosts that limit a page's size)
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -17,7 +18,10 @@ if (!SC) throw new Error(`no showcase "${id}" (have: ${Object.keys(SHOWCASES).jo
 
 const read = (p) => fs.readFileSync(path.join(pub, p), 'utf8');
 const MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', m4a: 'audio/mp4', mp3: 'audio/mpeg', mp4: 'video/mp4', webm: 'video/webm' };
-const dataURL = (p) => `data:${MIME[p.split('.').pop().toLowerCase()] || 'application/octet-stream'};base64,${fs.readFileSync(path.join(pub, p)).toString('base64')}`;
+const SPLIT = process.argv.includes('--split');
+const copied = [];
+const dataURL0 = (p) => `data:${MIME[p.split('.').pop().toLowerCase()] || 'application/octet-stream'};base64,${fs.readFileSync(path.join(pub, p)).toString('base64')}`;
+const dataURL = (p) => { if (!SPLIT) return dataURL0(p); copied.push(p); return 'w/' + path.basename(p); };
 
 // ---- the works this show plays: its own, plus the house collection it borrows (same table as app.js FALLBACK) ----
 const appSrc = read('gallery/app.js');
@@ -37,7 +41,7 @@ const bundle = bundleModules([...before, 'showcase'].map(name => ({ name, code: 
 
 const fonts = read('assets/fonts/ae-embed.css');
 const css = read('gallery/gallery.css');
-const logo = dataURL('assets/ae-three-rings-transparent.webp');
+const logo = dataURL0('assets/ae-three-rings-transparent.webp');
 const title = (SC.title.zh || SC.title.en).replace(/[<&]/g, '');
 const work = { v: 1, showcase: id, title: SC.title, builtAt: new Date().toISOString(), assets };
 const manifest = JSON.stringify(work).replace(/</g, '\\u003c');
@@ -54,4 +58,5 @@ const page = read('gallery.html')
 const leftovers = page.match(/(?:src|href)="(?!data:|#|https:\/\/ae-universe-creation)[^"]+"/g) || [];
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, page);
+for (const p of copied) { fs.mkdirSync(path.join(path.dirname(out), 'w'), { recursive: true }); fs.copyFileSync(path.join(pub, p), path.join(path.dirname(out), 'w', path.basename(p))); }
 console.log(`${path.relative(root, out)} · ${(fs.statSync(out).size / 1048576).toFixed(1)} MB · ${Object.keys(assets).length} embedded files${leftovers.length ? ' · external refs: ' + leftovers.join(' ') : ''}`);
