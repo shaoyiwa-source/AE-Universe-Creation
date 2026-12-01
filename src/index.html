@@ -149,6 +149,45 @@ html[data-theme="light"] .hero .kicker{padding:0;background:none;border:0;color:
 html[data-theme="light"] .ae-art-version{color:#21372a;text-shadow:0 1px 2px rgba(255,255,255,.5)}
 </style><link rel="stylesheet" href="/ae-surface-polish.css">
 <link rel="stylesheet" href="/ae-phone.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&text=%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%BD%9C%E5%85%89%E5%85%A5%E5%85%AB%E5%8B%95%E5%8E%9F%E5%9C%A8%E5%AE%98%E5%B1%95%E5%B9%85%E5%BD%A9%E5%BE%80%E5%BF%83%E6%85%A2%E6%92%AD%E6%94%BE%E6%98%8E%E6%AC%A1%E6%AD%A3%E6%AE%B5%E6%B5%81%E7%89%87%E7%9A%84%E7%9B%9B%E7%9C%8B%E7%B2%BE%E7%B6%B2%E7%B6%BB%E7%B7%9A%E8%8A%B1%E8%A6%BD%E9%80%B2&display=swap">
+<link rel="preload" as="image" href="/exhibition/art/eternal-sun-m.webp">
+<link rel="modulepreload" href="/modules/exhibition-highlight/index.js">
+<style id="ae-exhibit-hero">
+.axh{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#0b0a08;color:#ede6d8;isolation:isolate}
+.axh-stage{position:absolute;inset:0}
+.axh-stage canvas{display:block;width:100%;height:100%}
+.axh-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,8,.6) 0,rgba(11,10,8,0) 90px,rgba(11,10,8,0) 50%,rgba(11,10,8,.72) 66%,rgba(11,10,8,.94) 100%)}
+.axh-top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) clamp(16px,4vw,48px) 0}
+.axh-top img{display:block;width:62px;height:42px;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+.axh-menu{font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#f4efe6;background:rgba(11,10,8,.35);border:1px solid rgba(216,195,155,.35);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.axh-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.axh-now{margin:0 0 12px;min-height:1.4em;font:400 13px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:rgba(237,230,216,.7);transition:opacity .6s ease}
+.axh-now.fade{opacity:0}
+.axh-now .z{font-family:"Noto Serif TC",serif;font-weight:300;letter-spacing:.2em;margin-right:.6em;color:#f4efe6}
+.axh-now .e{font-style:italic;color:#f4efe6}
+.axh-now .c{margin-left:.8em;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8c39b}
+.axh-kicker{margin:0 0 12px;font:500 11px/1.5 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:#d8c39b}
+.axh-kicker span{font-family:"Noto Serif TC",serif;font-weight:400;letter-spacing:.3em}
+.axh-title{margin:0 0 10px;font-weight:300}
+.axh-title .zh{display:block;font:300 clamp(30px,7.4vw,46px)/1.2 "Noto Serif TC",serif;letter-spacing:.32em;margin-right:-.32em;color:#f4efe6}
+.axh-title .en{display:block;margin-top:8px;font:italic 400 clamp(18px,4.4vw,24px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:rgba(237,230,216,.66)}
+.axh-sub{margin:0 0 18px;font:300 14px/1.8 "Noto Serif TC",serif;letter-spacing:.1em;color:rgba(237,230,216,.66)}
+.axh-sub span{display:block;font:italic 400 14px/1.5 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.axh-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.axh-enter,.axh-down{display:inline-flex;align-items:baseline;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;text-decoration:none;font:400 15px/1.2 "Noto Serif TC",serif;letter-spacing:.2em;color:#f4efe6;border:1px solid rgba(216,195,155,.65);background:rgba(216,195,155,.07);transition:background .5s,border-color .5s}
+.axh-enter span,.axh-down span{font:italic 400 15px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.05em;color:#d8c39b}
+.axh-enter:hover,.axh-enter:focus-visible{background:rgba(216,195,155,.16);border-color:#d8c39b;outline:none}
+.axh-down{border-color:rgba(216,195,155,.22);background:transparent;color:rgba(237,230,216,.75);padding:14px 18px}
+.axh-down:hover,.axh-down:focus-visible{border-color:rgba(216,195,155,.6);outline:none}
+@media (min-aspect-ratio:21/20) and (min-width:700px){
+ .axh-copy{left:max(44px,5vw);right:auto;top:0;bottom:0;width:clamp(300px,30vw,450px);display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0}
+ .axh-title .zh{margin-right:0}
+ .axh-actions{justify-content:flex-start}
+ .axh-scrim{background:linear-gradient(180deg,rgba(11,10,8,.55) 0,rgba(11,10,8,0) 110px),linear-gradient(90deg,rgba(11,10,8,.94) 0,rgba(11,10,8,.82) calc(max(44px,5vw) + clamp(300px,30vw,450px) - 40px),rgba(11,10,8,0) calc(max(44px,5vw) + clamp(300px,30vw,450px) + 60px))}
+}
+@media (max-height:620px) and (max-aspect-ratio:21/20){.axh-sub{display:none}}
+</style>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&display=swap&text=%E2%80%93%E2%80%94%E2%86%92%E2%86%97%E2%87%84%E2%87%92%E2%97%90%E2%97%91%E2%99%AB%E2%9C%A6%E3%80%81%E3%80%82%E3%80%8A%E3%80%8B%E4%B8%80%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B8%96%E4%B8%A6%E4%B8%AD%E4%BA%8B%E4%BA%92%E4%BA%AE%E4%BA%BA%E4%BB%A5%E4%BC%B4%E4%BD%8D%E4%BD%9C%E4%BD%BF%E4%BE%86%E4%BE%9B%E5%80%8B%E5%80%91%E5%83%B9%E5%85%89%E5%85%A5%E5%85%A7%E5%86%8D%E5%88%86%E5%88%97%E5%88%BB%E5%89%8D%E5%89%B5%E5%8B%95%E5%8D%A1%E5%8E%9F%E5%8F%83%E5%8F%97%E5%8F%A5%E5%8F%AF%E5%90%91%E5%93%81%E5%94%AE%E5%95%86%E5%95%9F%E5%96%AE%E5%9B%9B%E5%9C%A8%E5%A4%B1%E5%A5%BD%E5%A7%8B%E5%AE%87%E5%AE%98%E5%AE%99%E5%AE%B9%E5%AF%A6%E5%B0%87%E5%B0%8F%E5%B0%91%E5%B1%95%E5%B7%B1%E5%B8%B8%E5%B9%85%E5%BA%97%E5%BB%8A%E5%BC%8F%E5%BD%A9%E5%BE%80%E5%BE%8C%E5%BE%9E%E5%BF%83%E6%84%9F%E6%85%8B%E6%88%90%E6%88%91%E6%88%96%E6%89%8B%E6%8E%A2%E6%8F%90%E6%92%AD%E6%93%8A%E6%94%B6%E6%94%BE%E6%95%85%E6%95%97%E6%95%B8%E6%96%87%E6%96%B9%E6%96%BC%E6%97%A5%E6%98%8E%E6%98%AF%E6%99%82%E6%9B%B4%E6%9C%89%E6%9C%AA%E6%9C%AC%E6%9D%9F%E6%9E%9C%E6%9F%A5%E6%A0%BC%E6%A5%B7%E6%A8%82%E6%A8%A1%E6%AC%A1%E6%AC%A3%E6%AC%BE%E6%B4%BB%E6%B8%9B%E6%BA%90%E6%BA%96%E6%BA%AB%E6%BD%A4%E7%82%BA%E7%84%A1%E7%84%B6%E7%89%88%E7%89%8C%E7%8E%A9%E7%8F%BE%E7%94%9F%E7%94%A8%E7%95%8C%E7%95%AB%E7%99%BC%E7%9A%84%E7%9B%9B%E7%9B%AE%E7%9C%8B%E7%A7%92%E7%A8%AE%E7%AB%99%E7%AC%A6%E7%B2%BE%E7%B3%BB%E7%B4%A2%E7%B5%90%E7%B6%B2%E7%B7%9A%E7%B9%AA%E7%BE%8E%E8%81%B2%E8%83%BD%E8%87%AA%E8%88%87%E8%89%B2%E8%97%8F%E8%97%9D%E8%99%9F%E8%A1%8C%E8%A1%93%E8%A3%A1%E8%A6%BD%E8%A9%A6%E8%AA%8D%E8%AA%9E%E8%AA%B0%E8%AB%8B%E8%AD%98%E8%AE%93%E8%B2%A9%E8%B2%B7%E8%B3%9E%E8%B3%BC%E8%B5%B0%E8%B5%B7%E8%BC%89%E9%80%8F%E9%80%99%E9%80%A0%E9%80%A3%E9%80%B2%E9%81%8E%E9%81%B8%E9%83%A8%E9%96%8B%E9%97%9C%E9%99%90%E9%99%AA%E9%9A%9B%E9%9B%86%E9%9D%88%E9%9D%A2%E9%9F%B3%E9%A0%81%E9%A1%AF%E9%A6%96%E9%A9%97%E9%AB%94%E9%AD%82%E9%BB%9E%EF%BC%8C%EF%BD%9C">
 <style id="ae-font-a">/* Font option A 典雅明體 — EN: Cormorant Garamond headings + Inter body; ZH: Noto Serif TC headings and body */
 :root{--fs-display:"Cormorant Garamond","Noto Serif TC",Georgia,serif;--fs-ui:Inter,"Noto Serif TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif}
@@ -784,6 +823,18 @@ html[data-theme="light"] .hero-copy .ae-premium-thumb{border-color:#b59562;box-s
 </head>
 <body class="ae-polish">
 <main>
+<section class="axh" id="exhibition-hero" aria-label="AE 線上展覽 · 光的流動 Flow of Light">
+<div class="axh-stage" role="img" aria-label="線上展覽精彩片段：盛明 Eternal Sun 與 心花綻放 Flower Heart Bloom，畫掛在牆上，鏡頭慢慢推近、拉遠。"><canvas id="axhCanvas"></canvas></div>
+<div class="axh-scrim" aria-hidden="true"></div>
+<div class="axh-top"><a href="/" aria-label="AE Universe Creation — home"><img src="assets/ae-three-rings-transparent.webp" alt="AE Universe Creation"></a><button type="button" class="axh-menu" id="axhMenu" aria-controls="siteMenu">MENU</button></div>
+<div class="axh-copy" id="axhCopy">
+<p class="axh-now" id="axhNow" aria-hidden="true"><span class="z"></span><span class="e"></span><span class="c"></span></p>
+<p class="axh-kicker">AE ONLINE EXHIBITION · VOL. 1 · <span>線上展覽</span></p>
+<h2 class="axh-title"><span class="zh">光的流動</span><span class="en">Flow of Light</span></h2>
+<p class="axh-sub">八幅原作，一次慢慢看。<span>Eight original works, seen slowly.</span></p>
+<div class="axh-actions"><a class="axh-enter" href="/exhibition">進入線上展覽 <span>Enter</span></a><a class="axh-down" href="#top">往下看官網 <span>↓</span></a></div>
+</div>
+</section>
 <section class="hero" id="top" aria-label="AE Universe Creation homepage hero">
 <div class="hero-grid" aria-hidden="true"></div>
 <canvas id="ae-home-light" aria-hidden="true"></canvas>
@@ -938,8 +989,30 @@ root.classList.add('rv-on');})();
 <script src="/ae-home-light-energy.js?v=20261018-laser1"></script>
 <script src="/ae-home-beats.js?v=20261018-laser1"></script>
 <script src="/ae-chime.js?v=20261019-gal4"></script>
-<script src="/ae-home-light.js?v=20261119-nav1"></script>
+<script src="/ae-home-light.js?v=20261201-exh1"></script>
 <script src="/ae-home-opening.js?v=20261027-calm1"></script>
+<script type="module" id="ae-exhibit-hero-js">
+import { createHighlight } from '/modules/exhibition-highlight/index.js';
+const sec = document.getElementById('exhibition-hero'), copy = document.getElementById('axhCopy'), now = document.getElementById('axhNow');
+const land = (W, H) => W / H >= 1.05 && W >= 700;
+const hl = createHighlight(document.getElementById('axhCanvas'), {
+  artBase: '/exhibition/art/',
+  viewRect(W, H) {
+    const r = copy.getBoundingClientRect(), s = sec.getBoundingClientRect(), top = r.top - s.top;
+    if (land(W, H)) { const x = r.right - s.left + 28; return { x, y: 70, w: W - x - Math.max(28, W * .035), h: H - 70 - 36 }; }
+    return { x: 14, y: 64, w: W - 28, h: Math.max(160, top - 64 - 8) };
+  },
+  onShot(i, w) {
+    now.classList.add('fade');
+    setTimeout(() => { now.querySelector('.z').textContent = w.zh; now.querySelector('.e').textContent = w.en; now.querySelector('.c').textContent = w.credit; now.classList.remove('fade'); }, now.textContent.trim() ? 600 : 0);
+  }
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => hl.relayout());
+// draw only while the first screen is on view
+new IntersectionObserver(e => hl.setActive(e[0].isIntersecting), { threshold: 0.02 }).observe(sec);
+document.getElementById('axhMenu').addEventListener('click', () => { const m = document.getElementById('menuButton'); if (m) m.click(); });
+window.__aeHL = hl;
+</script>
 <script src="/ae-version.js" defer></script>
 <script>document.addEventListener('submit',function(e){const f=e.target;if(!f.classList.contains('ae-buy'))return;const q=f.querySelector('input[name=lang]');q.value=/^zh/i.test(document.documentElement.lang)?'zh':'en';const a=f.querySelector('input[name=attempt]');if(!a.value&&typeof window.crypto?.randomUUID==='function')a.value=window.crypto.randomUUID();});</script>
 </body>

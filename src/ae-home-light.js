@@ -74,7 +74,7 @@
     let shift=-.52*paintWidth;try{const m=new DOMMatrixReadOnly(pseudo.transform==='none'?undefined:pseudo.transform);if(isFinite(m.m41))shift=m.m41;}catch(e){}
     const left=(Number.parseFloat(pseudo.left)||width/2)+shift,top=isFinite(paintTop)?paintTop:0;
     const visible=Number.parseFloat(getComputedStyle(hero).getPropertyValue('--art-visible'))||1;
-    let paintBottom=Math.min(height,innerHeight-(r.top+scrollY),top+paintWidth*1536/1110*visible);
+    const pre=document.getElementById('exhibition-hero'),fold=innerHeight-Math.max(0,r.top+scrollY-(pre?pre.offsetHeight:0));let paintBottom=Math.min(height,fold,top+paintWidth*1536/1110*visible);
     if(paintWidth>0&&isFinite(left)){artX0=Math.max(0,left);artW=Math.max(1,Math.min(width,left+paintWidth)-artX0);}else{artX0=0;artW=width;paintBottom=height;}
     // Hero text below the painting (phones) still caps the light area, as before.
     const copyOverlaps=copy.right>artX0+4&&copy.left<artX0+artW-4;

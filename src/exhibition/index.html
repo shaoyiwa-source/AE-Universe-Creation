@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>光的流動 Flow of Light · AE 線上展 Vol.1</title>
+<meta name="description" content="AE Universe Creation 線上展 Vol.1：八幅原作，慢慢看。">
+<meta name="theme-color" content="#0B0A08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230B0A08%27/%3E%3Crect x=%277%27 y=%275%27 width=%2718%27 height=%2722%27 fill=%27none%27 stroke=%27%23D8C39B%27 stroke-width=%271.5%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+TC:wght@300;400&display=swap">
+<link rel="stylesheet" href="/exhibition/style.css">
+<link rel="preload" as="image" href="/exhibition/art/eternal-sun-m.webp">
+<link rel="preload" as="image" href="/exhibition/art/eternal-sun-xl.webp">
+<link rel="modulepreload" href="/modules/exhibition-highlight/index.js">
+</head>
+<body>
+<div id="wall" aria-hidden="true"><div class="spot"></div><canvas id="dust"></canvas></div>
+
+<header class="brand">AE Universe Creation</header>
+<button id="sound" class="chip" type="button" aria-pressed="false"><span class="dot"></span><span class="lbl">聲音 關</span></button>
+
+<section id="intro" class="on" aria-label="展覽入口">
+  <div class="hl" role="img" aria-label="精彩片段：盛明 Eternal Sun 與 心花綻放 Flower Heart Bloom，畫靜靜掛在牆上，鏡頭慢慢推近、拉遠。"><canvas id="hl"></canvas></div>
+  <div class="hl-scrim" aria-hidden="true"></div>
+  <div class="intro-in">
+    <p id="hlcap" class="hlcap" aria-hidden="true"><span class="z"></span><span class="e"></span><span class="c"></span></p>
+    <p class="kicker">AE ONLINE EXHIBITION · VOL. 1</p>
+    <h1><span class="zh">光的流動</span><span class="en">Flow of Light</span></h1>
+    <p class="sub">八幅原作，一次慢慢看。</p>
+    <button id="enter" class="enter" type="button">進入展覽 <span>Enter</span></button>
+    <p class="hint">左右滑動、方向鍵或箭頭切換</p>
+  </div>
+</section>
+
+<main id="room" aria-live="polite">
+  <div id="stage">
+    <figure class="piece" id="pieceA"><div class="float"><div class="frame"><div class="mat"><img alt="" decoding="async" draggable="false"></div></div></div></figure>
+    <figure class="piece" id="pieceB"><div class="float"><div class="frame"><div class="mat"><img alt="" decoding="async" draggable="false"></div></div></div></figure>
+  </div>
+  <div id="caption">
+    <p class="num"><span id="ci">01</span><i></i><span id="cn">08</span></p>
+    <h2 id="ct"></h2>
+    <p id="cc" class="credit"></p>
+    <p id="cl" class="line"></p>
+    <p id="cle" class="line-en"></p>
+  </div>
+  <button class="nav prev" id="prev" type="button" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav next" id="next" type="button" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="dots" role="tablist" aria-label="作品"></div>
+</main>
+
+<section id="outro" aria-label="展覽結尾">
+  <div class="intro-in">
+    <p class="kicker">THANK YOU FOR VISITING</p>
+    <h1><span class="zh">謝謝你來看展</span><span class="en">Until the next light</span></h1>
+    <p class="sub">畫作皆為 AE Universe Creation 原作，頁面上的光影只在畫框之外流動。</p>
+    <div class="row">
+      <button id="again" class="enter ghost" type="button">從頭再看 <span>Again</span></button>
+      <a id="home" class="enter ghost" href="https://ae-universe-creation.vercel.app/" target="_blank" rel="noopener">AE 官網 <span>Website</span></a>
+    </div>
+  </div>
+</section>
+
+<audio id="bed" src="/exhibition/audio/dream-2-ambience.m4a" loop preload="none"></audio>
+<script src="/exhibition/works.js"></script>
+<script src="/exhibition/app.js"></script>
+<script type="module">
+import { createHighlight } from '/modules/exhibition-highlight/index.js';
+const intro = document.getElementById('intro'), inn = intro.querySelector('.intro-in'), cap = document.getElementById('hlcap');
+const land = (W, H) => W / H >= 1.05 && W >= 700;
+const hl = createHighlight(document.getElementById('hl'), {
+  artBase: '/exhibition/art/',
+  viewRect(W, H) {
+    const r = inn.getBoundingClientRect();
+    if (land(W, H)) { const x = r.right + 28; return { x, y: 60, w: W - x - Math.max(28, W * .035), h: H - 60 - 36 }; }
+    return { x: 14, y: 50, w: W - 28, h: Math.max(160, r.top - 50 - 8) };
+  },
+  onShot(i, w) {
+    cap.classList.add('fade');
+    setTimeout(() => {
+      cap.querySelector('.z').textContent = w.zh; cap.querySelector('.e').textContent = w.en; cap.querySelector('.c').textContent = w.credit;
+      cap.classList.remove('fade');
+    }, cap.textContent ? 600 : 0);
+  }
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => hl.relayout());
+new MutationObserver(() => {
+  if (intro.classList.contains('on')) hl.setActive(true);
+  else setTimeout(() => { if (!intro.classList.contains('on')) hl.setActive(false); }, 1400);
+}).observe(intro, { attributes: true, attributeFilter: ['class'] });
+if (!intro.classList.contains('on')) hl.setActive(false);
+window.__aeHL = hl;
+</script>
+</body>
+</html>
