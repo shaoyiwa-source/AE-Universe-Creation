@@ -37,11 +37,28 @@ export class FX {
     this.auroraCv = document.createElement('canvas');
     this.auroraCtx = this.auroraCv.getContext('2d');
     this._loop = this._loop.bind(this);
+    this.targetFps = 60;
+    this.maxDpr = this.maxDpr || 2;
+    this._paused = false;
+    this.lastFrameMs = 0;
+  }
+
+  // pause the rAF loop without clearing the canvas (tab hidden / screen off)
+  pause() {
+    this._paused = true;
+    this.running = false;
+  }
+  resume() {
+    if (this.running && !this._paused) return;
+    this._paused = false;
+    this.running = true;
+    this.last = performance.now();
+    requestAnimationFrame(this._loop);
   }
 
   resize(W, H) {
     this.W = W; this.H = H;
-    let dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr || 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr || 1.5, 2);
     dpr = Math.min(dpr, Math.sqrt(2.6e6 / Math.max(1, W * H)));
     this.dpr = Math.max(0.5, dpr);
     this.cv.width = Math.round(W * this.dpr);
@@ -58,7 +75,8 @@ export class FX {
   setInteract(i) { this.interact = { ...i }; if (!i.seeds) this.seeds.length = 0; }
 
   start() {
-    if (this.running) return;
+    if (this.running && !this._paused) return;
+    this._paused = false;
     this.running = true;
     this.last = performance.now();
     requestAnimationFrame(this._loop);
@@ -258,11 +276,18 @@ export class FX {
 
   // ---- main loop ----
   _loop(now) {
-    if (!this.running) return;
+    if (!this.running || this._paused) return;
+    const minMs = 1000 / Math.max(24, Math.min(60, this.targetFps || 60));
+    if (this.last && now - this.last < minMs * 0.92) {
+      requestAnimationFrame(this._loop);
+      return;
+    }
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now; this.t += dt;
+    const t0 = performance.now();
     try { this._update(dt); this._draw(); } catch (e) { console.error(e); }
     if (this.onFrame) this.onFrame(dt, this.t);
+    this.lastFrameMs = performance.now() - t0;
     requestAnimationFrame(this._loop);
   }
 

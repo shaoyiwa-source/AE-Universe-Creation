@@ -130,7 +130,7 @@ export class PackHost {
   }
   // how close the camera may come without showing pixels: never beyond the photo's own resolution (+20%)
   maxZoomFor(media, r) {
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
     const nw = media && media.naturalWidth || 0;
     if (!nw || !r || !r.w) return 1;
     return Math.max(1, Math.min(3, (nw / (r.w * dpr)) * 1.2));
@@ -195,7 +195,7 @@ export class PackHost {
     }
     // the screen-fixed layer is cleared every frame and sized like the light layers
     if (this._ov) {
-      const { c, x } = this._ov, W = this.alive.W, H = this.alive.H, dpr = Math.min(this.alive.maxDpr || 1, window.devicePixelRatio || 1);
+      const { c, x } = this._ov, W = this.alive.W, H = this.alive.H, dpr = Math.min(this.alive.maxDpr || 1, window.devicePixelRatio || 1, 2);
       const w = Math.round(W * dpr), h = Math.round(H * dpr);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       x.setTransform(dpr, 0, 0, dpr, 0, 0); if (this._ovUsed) x.clearRect(0, 0, W, H); this._ovUsed = false;

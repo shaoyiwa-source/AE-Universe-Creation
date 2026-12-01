@@ -32,8 +32,9 @@ export default {
       frame(dt, k) {
         t += dt;
         const W = host.W, H = host.H; if (!W) return;
-        while (motes.length < p.count) motes.push(spawn({}, false));
-        if (motes.length > p.count) motes.length = p.count;
+        const want = Math.max(8, Math.round((p.count || 0) * (host.alive && host.alive.quality != null ? host.alive.quality : 1)));
+        while (motes.length < want) motes.push(spawn({}, false));
+        if (motes.length > want) motes.length = want;
         // the music: each beat gives the drift a gentle push and the light a lift
         let lift = 0;
         if (p.music) {

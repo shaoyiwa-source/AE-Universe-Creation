@@ -883,6 +883,10 @@ const slides = [$('#slideA'), $('#slideB')];
 const ambs = [$('#ambA'), $('#ambB')];
 const neon = $('#neon');
 const fx = new FX($('#fx'), { reduced });
+const AE_MOBILE = window.matchMedia('(pointer: coarse), (max-width: 900px)').matches;
+fx.maxDpr = AE_MOBILE ? 1.5 : 2;
+fx.targetFps = 60;
+
 const alive = new Alive(); // R10: the painting itself comes alive and answers touch
 const packs = new PackHost(alive); // R10 God mode: effect packages drawn on the same light layers
 // the beat for beat-driven light: our music's kick; with our music off but the microphone on, the room's own music;
@@ -1582,18 +1586,40 @@ async function setListen(on) {
 }
 
 // ---------- R8: automatic lighter quality on slow devices (old TVs, tablets) ----------
-let lowPower = false, fpsAcc = 0, fpsFrames = 0, slowWins = 0, lastFps = 0;
+let lowPower = false, fpsAcc = 0, fpsFrames = 0, slowWins = 0, lastFps = 0, qualityTier = 2, fastWins = 0;
+function applyQuality(tier) {
+  tier = Math.max(0, Math.min(2, tier));
+  if (tier === qualityTier) return;
+  qualityTier = tier;
+  lowPower = tier === 0;
+  fx.targetFps = tier >= 2 ? 60 : 30;
+  fx.maxDpr = tier === 0 ? 0.75 : (AE_MOBILE ? 1.5 : (tier === 1 ? 1.5 : 2));
+  player.classList.toggle('lowpower', tier === 0);
+  player.classList.toggle('ae-lite', tier <= 1);
+  layout(); applyLive();
+  if (tier === 0) toast(T('lowPower'));
+}
 function trackFps(dt) {
-  if (lowPower || !playing || !shown) return;
+  if (!playing || !shown) return;
   fpsAcc += dt; fpsFrames++;
-  if (fpsAcc < 2) return;
+  if (fpsAcc < 1) return;
   const f = fpsFrames / fpsAcc; fpsAcc = 0; fpsFrames = 0; lastFps = Math.round(f);
-  if (f < 30) { if (++slowWins >= 2) enterLowPower(); } else slowWins = 0;
+  const frameMs = fx.lastFrameMs || 0;
+  // Use delivered fps AND paint cost. A 30 fps cap can still sit at 15 fps if the GPU is the bottleneck
+  // (CSS filters / canvas), which frameMs in JS would miss.
+  const tooSlow = (qualityTier === 2 && f < 45) || (qualityTier === 1 && f < 22) || frameMs > 40;
+  const canRise = qualityTier < 2 && frameMs < 12 && f >= (qualityTier === 0 ? 26 : 28);
+  if (tooSlow) {
+    fastWins = 0;
+    if (++slowWins >= 2) applyQuality(qualityTier - 1);
+  } else if (canRise) {
+    slowWins = 0;
+    if (++fastWins >= 3) applyQuality(qualityTier + 1);
+  } else {
+    slowWins = 0; fastWins = 0;
+  }
 }
-function enterLowPower() {
-  lowPower = true; fx.maxDpr = 0.75; player.classList.add('lowpower');
-  layout(); applyLive(); toast(T('lowPower'));
-}
+function enterLowPower() { applyQuality(0); }
 
 // never let the player (or its stage) be scrolled by focus or scrollIntoView
 for (const el of [player, stage]) el.addEventListener('scroll', () => { if (el.scrollTop || el.scrollLeft) { el.scrollTop = 0; el.scrollLeft = 0; } });
@@ -1661,12 +1687,14 @@ const liveEffects = () => ({ ...S.effects, lasers: false }); // lasers are the p
 function applyLive() {
   fx.tempo = modeOf(S.mode).set.tempo || 1;
   const lvl = Math.max(1, Math.min(5, S.intensity || 3));
-  fx.density = INTENSITY_DENSITY[lvl - 1] * (lowPower ? 0.6 : 1);
+  const qMul = lowPower ? 0.6 : (qualityTier <= 1 ? 0.8 : 1);
+  fx.density = INTENSITY_DENSITY[lvl - 1] * qMul;
   $('#fx').style.opacity = INTENSITY_ALPHA[lvl - 1];
   fx.setEffects(liveEffects());
   fx.setInteract(S.interact);
   alive.gain = [0.6, 0.8, 1, 1.2, 1.4][lvl - 1];
-  alive.maxDpr = lowPower ? 0.6 : 1; alive.quality = lowPower ? 0.5 : 1;
+  alive.maxDpr = lowPower ? 0.6 : 1;
+  alive.quality = lowPower ? 0.5 : (qualityTier <= 1 ? 0.75 : 1);
   alive.enabled = !!S.interact.alive;
   alive.rich = !!modeOf(S.mode).set.rich;
   syncTray();
@@ -1844,6 +1872,7 @@ function releaseWake() { try { wakeLock?.release(); } catch { /* ignore */ } wak
 let trackPausedByLeave = false;
 function leavePage() {
   sound.suspend();
+  fx.pause();
   const t = sound.customEl; if (t && !t.paused) { t.pause(); trackPausedByLeave = true; }
 }
 function returnToPage() {
@@ -1851,6 +1880,7 @@ function returnToPage() {
   const t = sound.customEl;
   if (trackPausedByLeave && t && playing && !player.classList.contains('muted')) t.play().catch(() => {});
   trackPausedByLeave = false;
+  if (!player.hidden) fx.resume();
 }
 document.addEventListener('visibilitychange', () => {
   if (player.hidden) return;
