@@ -9,6 +9,10 @@
       "destination": "/today.html"
     },
     {
+      "source": "/products",
+      "destination": "/products.html"
+    },
+    {
       "source": "/experience",
       "destination": "/experience-portal.html"
     },
