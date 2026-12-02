@@ -8,7 +8,7 @@ style_at = portal.index('<style id="ae-experience-portal">')
 common_head = portal[head_start+6:style_at]
 common_head = re.sub(r'<meta name="ae-version"[^>]*>', '<meta name="ae-version" content="v2476.90-products">', common_head)
 common_head = re.sub(r'<title>.*?</title>', '<title>新品與試玩｜Products · AE Universe Creation</title>', common_head)
-common_head = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="AE Universe Creation：正在販售的數位作品、現在就能免費玩的光與聲體驗，以及 12/4 即將推出的新作。">', common_head)
+common_head = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="AE Universe Creation：正在販售的數位作品、現在就能免費玩的光與聲體驗，以及即將上市、現在就能先試玩的三款新作。">', common_head)
 body_start = portal.index('<body')
 main_at = portal.index('<main id="main">')
 header = portal[body_start:main_at]
@@ -26,14 +26,14 @@ def media(m):
     if kind == 'video':
         _, src, poster, alt = m
         return (f'<div class="pd-media" role="img" aria-label="{html.escape(alt)}">'
-                f'<img class="pd-poster" src="{poster}" alt="" width="720" height="900" loading="lazy" decoding="async">'
+                f'<img class="pd-poster" src="{poster}" alt="" width="1080" height="1350" loading="lazy" decoding="async">'
                 f'<video class="pd-video" muted loop playsinline preload="none" data-src="{src}" poster="{poster}" aria-hidden="true"></video>'
                 f'<span class="pd-live" aria-hidden="true">{t("實際畫面","Real footage")}</span></div>')
     if kind == 'fade':
         _, a, b, alt = m
         return (f'<div class="pd-media pd-fade" role="img" aria-label="{html.escape(alt)}">'
-                f'<img src="{a}" alt="" width="720" height="900" loading="lazy" decoding="async">'
-                f'<img class="pd-fade-b" src="{b}" alt="" width="720" height="900" loading="lazy" decoding="async">'
+                f'<img src="{a}" alt="" width="1080" height="1350" loading="lazy" decoding="async">'
+                f'<img class="pd-fade-b" src="{b}" alt="" width="1080" height="1350" loading="lazy" decoding="async">'
                 f'<span class="pd-live" aria-hidden="true">{t("實際畫面","Real screens")}</span></div>')
     if kind == 'phones':
         _, imgs, alt = m
@@ -42,8 +42,8 @@ def media(m):
 
 def card(p):
     status = p['status']
-    badge = {'sale': ('正在販售', 'On sale now'), 'free': ('免費試玩', 'Free to play'), 'soon': ('即將推出 · 12/4', 'Coming Fri 12/4')}[status]
-    if status == 'soon':
+    badge = {'sale': ('正在販售', 'On sale now'), 'free': ('免費試玩', 'Free to play'), 'soon': ('即將上市', 'Coming soon')}[status]
+    if status == 'soon' and not p.get('href'):
         cta = f'<span class="pd-cta pd-cta-soon" aria-disabled="true">{t(p["cta_zh"], p["cta_en"])}</span>'
         wrap_open, wrap_close = '<article class="pd-card pd-soon" id="%s">' % p['id'], '</article>'
     else:
@@ -92,17 +92,16 @@ FREE = [
 SOON = [
   dict(id='p-wansheng', status='soon', name='萬盛花筒', name_en='AE Kaleidoscope',
        zh='用手指轉動的光之萬花筒。一動，花就變了；一路解開九階光之旅。', en='A kaleidoscope of light you turn with your finger. Move, and the flower changes, across a nine-stage journey of light.',
-       cta_zh='12/4（五）推出', cta_en='Launching Fri 12/4',
+       href='https://ae-kaleidoscope.vercel.app/', cta_zh='先試玩', cta_en='Try it now',
        media=('video', '/assets/launch/wansheng.mp4', '/assets/launch/wansheng.webp', '萬盛花筒實際遊戲畫面')),
   dict(id='p-yisheng', status='soon', name='藝盛光廊', name_en='AE Yisheng · your own exhibition',
        zh='你的畫，值得一場展覽。放入作品，就能開一間自己的線上展間，分享給朋友。', en='Your art deserves an exhibition. Add your works, open your own online gallery and share it.',
-       cta_zh='12/4（五）推出', cta_en='Launching Fri 12/4',
+       href='https://ae-shoot.vercel.app/', cta_zh='先試玩', cta_en='Try it now',
        media=('fade', '/assets/launch/shoot-a.webp', '/assets/launch/shoot-b.webp', '藝盛光廊實際畫面')),
-  dict(id='p-orb', status='soon', name='盛明光球', name_en='Eternal Sun crystal orb',
+  dict(id='p-orb', status='soon', name='盛明晶球', name_en='Eternal Sun Globe',
        zh='把《盛明》放進一顆水晶球。唱歌、傾斜、輕點，光會回應你，是一款療癒小遊戲。', en='Eternal Sun inside a crystal orb. Sing, tilt or tap and the light answers. A small, soothing game.',
-       note_zh='名稱暫定', note_en='Working title',
-       cta_zh='12/4（五）推出', cta_en='Launching Fri 12/4',
-       media=('fade', '/assets/launch/orb-a.webp', '/assets/launch/orb-b.webp', '盛明光球實際畫面')),
+       href='https://ae-eternal-sun.vercel.app/', cta_zh='先試玩', cta_en='Try it now',
+       media=('fade', '/assets/launch/orb-a.webp', '/assets/launch/orb-b.webp', '盛明晶球實際畫面')),
 ]
 
 def section(sid, kicker_zh, kicker_en, title_zh, title_en, lead_zh, lead_en, items):
@@ -197,7 +196,7 @@ hero = ('<div class="wrap pd-hero">' + t('AE UNIVERSE CREATION', 'AE UNIVERSE CR
         '<ul class="pd-jump">'
         f'<li><a href="#on-sale"><span class="pd-dot pd-dot-sale" aria-hidden="true"></span>{t("正在販售","On sale now")}</a></li>'
         f'<li><a href="#play-free"><span class="pd-dot pd-dot-free" aria-hidden="true"></span>{t("免費試玩","Free to play")}</a></li>'
-        f'<li><a href="#coming-soon"><span class="pd-dot pd-dot-soon" aria-hidden="true"></span>{t("即將推出 · 12/4（五）","Coming Fri 12/4")}</a></li>'
+        f'<li><a href="#coming-soon"><span class="pd-dot pd-dot-soon" aria-hidden="true"></span>{t("即將上市","Coming soon")}</a></li>'
         '</ul></div>')
 
 main = ('<main id="main" class="pd-main">' + hero +
@@ -205,8 +204,8 @@ main = ('<main id="main" class="pd-main">' + hero +
           '現在就能買的數位作品。', 'Digital works you can buy today.', SALE) +
   section('play-free', 'PLAY FOR FREE', 'PLAY FOR FREE', '現在就能玩', 'Play now, free',
           '不用註冊、不用付費，打開就能玩。', 'No sign-up, no payment. Open and play.', FREE) +
-  section('coming-soon', 'COMING FRI 12/4', 'COMING FRI 12/4', '即將推出 · 12/4（五）', 'Coming Friday 12/4',
-          '三款新作正在做最後的收尾，下面是目前的實際畫面。', 'Three new works are getting their final touches. These are real screens from the current builds.', SOON) +
+  section('coming-soon', 'COMING SOON', 'COMING SOON', '即將上市', 'Coming soon',
+          '三款新作即將上市。現在就能先打開試玩，下面是實際畫面。', 'Three new works are about to launch. You can already open and try them; these are real screens.', SOON) +
   '<div class="wrap pd-foot">' + t('想先收到上線通知？加入 LINE 好友 @804pbgev，新作推出時第一個告訴你。',
       'Want to hear when they launch? Add us on LINE (@804pbgev) and we will tell you first.', 'p') + '</div></main>')
 
