@@ -109,13 +109,18 @@
   }
   function schedule(){if(!frame&&lights&&!document.hidden&&viewable&&(playing||spots.length||musicSpots.length||bolts.length||glows.length||coins.length||sweeps.length||needsStatic||(focus&&focus.until>performance.now())))frame=requestAnimationFrame(draw);}
   function clear(){ctx.clearRect(0,0,width,height);hero.dataset.audioEnergy='0';}
-  function launchDepth(x,y,now,seed){
+  function launchDepth(x,y,now,seed,fromTap){
     if(reduced.matches)return;
-    const number=playing?(musicFrame.stage==='drop'?6:2):6;
+    // fromTap: Owner 12/3 09:06 台北 — a finger on the 亮圈 must always send many
+    // multi-colored lasers inward (「這個我會在意」; do not drop this in later versions).
+    // Music-beat calls keep the cheaper 2/6 + 180ms path so phones stay cool.
+    const number=fromTap?6:(playing?(musicFrame.stage==='drop'?6:2):6);
+    const life=fromTap||!playing?650:180;
+    const stagger=fromTap||!playing?12:0;
     for(let i=0;i<number;i++){
       const edge=i%3,ox=edge===0?artX0-artW*.12:edge===1?artX0+artW*1.12:artX0+artW*(.1+((i+seed)%5)*.2),oy=edge===2?-30:artBottom*(.1+((i+seed)%5)*.16);
       const target=x===null?destination(i,seed,now):{x,y};
-      bolts.push({ox,oy,x:target.x,y:target.y,born:now+(playing?0:i*12),life:playing?180:650,musical:playing,color:laserColors[i]});
+      bolts.push({ox,oy,x:target.x,y:target.y,born:now+i*stagger,life,musical:playing&&!fromTap,color:laserColors[i]});
     }
     if(bolts.length>36)bolts.splice(0,bolts.length-36);
   }
@@ -243,16 +248,22 @@
     if(event.target.closest('a,button,.ae-light-dock,.ae-fx-dock')||document.getElementById('siteMenu').classList.contains('open'))return;
     const rect=hero.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
     if(y<0||y>=artBottom||x<artX0||x>artX0+artW)return;
-    // Tap sound (restored 2026-10-19): with 聲光 on the music-synced thump plays; with 聲光 off a soft
-    // synthesized chime still answers the finger (off only stops music + lasers; touch light & sound stay).
-    if(tapSound&&audioContext)percussion(x);else if(window.aeChime&&wantSound())window.aeChime.tap((x-artX0)/Math.max(artW,1));
+    // Owner 12/3 09:06 台北: tapping the 亮圈 must play the crisp chime and shoot
+    // many multi-colored lasers inward. He said「這個我會在意」— do not remove this
+    // in future versions (regression: 8637f3d 10/18 21:51 台北 C2 polish stopped
+    // focus+launchDepth while 聲光 was on; d41693e 10/19 13:26 台北 then played
+    // the chime only when 聲光 was off, so the usual autoplay path had neither).
+    // Audio starts only after a user gesture (aeChime.unlock / iOS). Rapid taps
+    // are rate-limited in aeChime (50ms) and bolts/bursts are capped below.
+    if(window.aeChime){window.aeChime.unlock();window.aeChime.tap((x-artX0)/Math.max(artW,1));}
+    else if(tapSound&&audioContext)percussion(x);
     if(!lights)return;
-    // Owner 2026-10-18: with sound & light on, a tap no longer steers/locks the music lasers to a focus point;
-    // the tap draws the same ring + gold burst at the finger as when it is off (the thump still plays above).
-    if(!playing){focus={x,y,until:performance.now()+2400};hero.dataset.focusX=x.toFixed(1);hero.dataset.focusY=y.toFixed(1);hero.dataset.focusBorn=performance.now().toFixed(1);launchDepth(x,y,performance.now(),Number(hero.dataset.touchCount)||1);}
+    focus={x,y,until:performance.now()+2400};hero.dataset.focusX=x.toFixed(1);hero.dataset.focusY=y.toFixed(1);hero.dataset.focusBorn=performance.now().toFixed(1);
+    launchDepth(x,y,performance.now(),Number(hero.dataset.touchCount)||1,true);
     schedule();
     const burst=document.createElement('span');burst.className='ae-gold-burst';burst.setAttribute('aria-hidden','true');burst.style.left=x+'px';burst.style.top=y+'px';
     hero.appendChild(burst);setTimeout(()=>burst.remove(),reduced.matches?240:1650);
+    const bursts=hero.querySelectorAll('.ae-gold-burst');if(bursts.length>8)for(let i=0;i<bursts.length-8;i++)bursts[i].remove();
   },{passive:true});
   let lastTrail=0;hero.addEventListener('pointermove',event=>{if(!playing&&event.pointerType==='mouse'&&performance.now()-lastTrail>80){lastTrail=performance.now();touch(event);}},{passive:true});
   function stopMusicVisuals(){energy=0;rhythm.reset();musicSpots=[];bolts=[];musicFrame={stage:'groove',dropPulse:0,buildProgress:0};hero.dataset.musicStage='paused';hero.dataset.beatPulse='0';hero.dataset.dropPulse='0';needsStatic=true;clear();schedule();}
