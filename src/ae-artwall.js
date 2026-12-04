@@ -209,6 +209,37 @@ new MutationObserver(()=>{render(false);if(lb.open)fill();ownerUI();demoUI()}).o
 (async()=>{
   const [o,x,g]=await Promise.all([WORKS_URL,NEW_URL,GROUPS_URL].map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));
   originals=Array.isArray(o)?o:[];extra=Array.isArray(x)?x:[];groupsCfg=g&&Array.isArray(g.groups)?g:null;
+  // 作品管理頁 (preview-only): the API returns an override only on Preview deployments; Production always gets active:false.
+  try{
+    const r=await fetch('/api/artwall?selected=1&t='+Date.now(),{cache:'no-store'});
+    if(r.ok){
+      const j=await r.json();
+      if(j&&j.preview&&j.active&&j.doc&&Array.isArray(j.doc.works)){
+        const vis=j.doc.works.filter(w=>w&&!w.removed);
+        originals=vis;
+        if(groupsCfg&&Array.isArray(groupsCfg.groups)){
+          // keep each Selected Work on its current wall unless its (new) image no longer fits that wall's tile ratio
+          const gs=groupsCfg.groups;
+          const val=rr=>{const m=/^\s*(\d+(?:\.\d+)?)\s*[:\/x]\s*(\d+(?:\.\d+)?)/.exec(String(rr||''));return m?Math.log(+m[1]/+m[2]):0};
+          const selIds=new Set(j.doc.works.map(w=>w.id));
+          const home={};
+          for(const gg of gs)for(const id of (gg.works||[]))if(selIds.has(id))home[id]=gg;
+          for(const gg of gs)gg.works=(gg.works||[]).filter(id=>!selIds.has(id));
+          for(const w of vis){
+            const a=Math.log((w.w||1)/(w.h||1));
+            let best=home[w.id]||null;
+            if(!best||Math.abs(val(best.ratio)-a)>0.2){
+              let bd=1e9;best=null;
+              for(const gg of gs){if(gg.id==='added')continue;const dd=Math.abs(val(gg.ratio)-a);if(dd<bd){bd=dd;best=gg}}
+            }
+            if(!best)continue;
+            const k=best.works.findIndex(id=>!selIds.has(id));
+            if(k<0)best.works.push(w.id);else best.works.splice(k,0,w.id);
+          }
+        }
+      }
+    }
+  }catch(e){}
   if(proposed){try{const p=await (await fetch(PROPOSED_URL)).json();const by=new Map(originals.map(o=>[o.id,o]));const re=p.ids.map(id=>by.get(id)).filter(Boolean);if(re.length===originals.length)originals=re}catch(e){}}
   demoUI();build();render(false);await loadAdded();build();render(false);
   if(!demoN){const k=getKey();if(k){const j=await whoami(k);owner=!!(j&&j.owner);if(!owner)setKey('')}

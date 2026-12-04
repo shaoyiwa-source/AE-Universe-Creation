@@ -1,0 +1,2528 @@
+{
+ "backups": [
+  {
+   "lib": "B1",
+   "src": "/assets/works-library/b01.webp",
+   "thumb": "/assets/works-library/t-b01.webp",
+   "en": "Infinity Core I",
+   "zh": "無限之核",
+   "w": 1600,
+   "h": 2252,
+   "archive": "AE-ART-002_Infinity-Core-I",
+   "group": "backup"
+  },
+  {
+   "lib": "B2",
+   "src": "/assets/works-library/b02.webp",
+   "thumb": "/assets/works-library/t-b02.webp",
+   "en": "Infinity Core II",
+   "zh": "",
+   "w": 1600,
+   "h": 2268,
+   "archive": "AE-ART-003_Infinity-Core-II",
+   "group": "backup"
+  },
+  {
+   "lib": "B3",
+   "src": "/assets/works-library/b03.webp",
+   "thumb": "/assets/works-library/t-b03.webp",
+   "en": "Joyful World",
+   "zh": "",
+   "w": 1600,
+   "h": 2277,
+   "archive": "AE-ART-004_Joyful-World",
+   "group": "backup"
+  },
+  {
+   "lib": "B4",
+   "src": "/assets/works-library/b04.webp",
+   "thumb": "/assets/works-library/t-b04.webp",
+   "en": "Flower Heart Bloom",
+   "zh": "心花綻放",
+   "w": 2340,
+   "h": 1600,
+   "archive": "AE-ART-005_Flower-Heart-Bloom",
+   "group": "backup"
+  },
+  {
+   "lib": "B5",
+   "src": "/assets/works-library/b05.webp",
+   "thumb": "/assets/works-library/t-b05.webp",
+   "en": "Heart Energy",
+   "zh": "心之能量",
+   "w": 1600,
+   "h": 2221,
+   "archive": "AE-ART-006_Heart-Energy",
+   "group": "backup"
+  },
+  {
+   "lib": "B6",
+   "src": "/assets/works-library/b06.webp",
+   "thumb": "/assets/works-library/t-b06.webp",
+   "en": "Nature Infinity",
+   "zh": "",
+   "w": 2160,
+   "h": 1600,
+   "archive": "AE-ART-010_Nature-Infinity",
+   "group": "backup"
+  },
+  {
+   "lib": "B7",
+   "src": "/assets/works-library/b07.webp",
+   "thumb": "/assets/works-library/t-b07.webp",
+   "en": "Infinity Core",
+   "zh": "",
+   "w": 1600,
+   "h": 2281,
+   "archive": "AE-ART-011_Infinity-Core",
+   "group": "backup"
+  },
+  {
+   "lib": "B8",
+   "src": "/assets/works-library/b08.webp",
+   "thumb": "/assets/works-library/t-b08.webp",
+   "en": "Shine",
+   "zh": "",
+   "w": 2424,
+   "h": 1600,
+   "archive": "AE-ART-012_Shine",
+   "group": "backup"
+  },
+  {
+   "lib": "B9",
+   "src": "/assets/works-library/b09.webp",
+   "thumb": "/assets/works-library/t-b09.webp",
+   "en": "In Love, We Create",
+   "zh": "",
+   "w": 2397,
+   "h": 1600,
+   "archive": "AE-ART-013_In-Love-We-Create",
+   "group": "backup"
+  },
+  {
+   "lib": "B10",
+   "src": "/assets/works-library/b10.webp",
+   "thumb": "/assets/works-library/t-b10.webp",
+   "en": "Open Mind",
+   "zh": "",
+   "w": 2313,
+   "h": 1600,
+   "archive": "AE-ART-015_Open-Mind",
+   "group": "backup"
+  },
+  {
+   "lib": "B11",
+   "src": "/assets/works-library/b11.webp",
+   "thumb": "/assets/works-library/t-b11.webp",
+   "en": "Eternal Core",
+   "zh": "永恆之核",
+   "w": 1600,
+   "h": 2252,
+   "archive": "AE-ART-016_Eternal-Core",
+   "group": "backup"
+  },
+  {
+   "lib": "B12",
+   "src": "/assets/works-library/b12.webp",
+   "thumb": "/assets/works-library/t-b12.webp",
+   "en": "Flower Core",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-017_Flower-Core",
+   "group": "backup"
+  },
+  {
+   "lib": "B13",
+   "src": "/assets/works-library/b13.webp",
+   "thumb": "/assets/works-library/t-b13.webp",
+   "en": "Infinity",
+   "zh": "",
+   "w": 2224,
+   "h": 1600,
+   "archive": "AE-ART-020_Infinity",
+   "group": "backup"
+  },
+  {
+   "lib": "B14",
+   "src": "/assets/works-library/b14.webp",
+   "thumb": "/assets/works-library/t-b14.webp",
+   "en": "Heart Grows",
+   "zh": "",
+   "w": 2458,
+   "h": 1600,
+   "archive": "AE-ART-021_Heart-Grows",
+   "group": "backup"
+  },
+  {
+   "lib": "B15",
+   "src": "/assets/works-library/b15.webp",
+   "thumb": "/assets/works-library/t-b15.webp",
+   "en": "Infinite Heart",
+   "zh": "",
+   "w": 1600,
+   "h": 2277,
+   "archive": "AE-ART-022_Infinite-Heart",
+   "group": "backup"
+  },
+  {
+   "lib": "B16",
+   "src": "/assets/works-library/b16.webp",
+   "thumb": "/assets/works-library/t-b16.webp",
+   "en": "Heart Belief",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-023_Heart-Belief",
+   "group": "backup"
+  },
+  {
+   "lib": "B17",
+   "src": "/assets/works-library/b17.webp",
+   "thumb": "/assets/works-library/t-b17.webp",
+   "en": "Aurelia No. 1",
+   "zh": "",
+   "w": 1438,
+   "h": 2556,
+   "archive": "AE-ART-024_Aurelia-No-1",
+   "group": "backup"
+  },
+  {
+   "lib": "B18",
+   "src": "/assets/works-library/b18.webp",
+   "thumb": "/assets/works-library/t-b18.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-025_Untitled-gold-vortex",
+   "group": "backup"
+  },
+  {
+   "lib": "B19",
+   "src": "/assets/works-library/b19.webp",
+   "thumb": "/assets/works-library/t-b19.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-026_Untitled-gold-infinity-sign",
+   "group": "backup"
+  },
+  {
+   "lib": "B20",
+   "src": "/assets/works-library/b20.webp",
+   "thumb": "/assets/works-library/t-b20.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-027_Untitled-gilded-plume",
+   "group": "backup"
+  },
+  {
+   "lib": "B21",
+   "src": "/assets/works-library/b21.webp",
+   "thumb": "/assets/works-library/t-b21.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-028_Untitled-hidden-white-heart",
+   "group": "backup"
+  },
+  {
+   "lib": "B22",
+   "src": "/assets/works-library/b22.webp",
+   "thumb": "/assets/works-library/t-b22.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-029_Untitled-chromatic-ribbons",
+   "group": "backup"
+  },
+  {
+   "lib": "B23",
+   "src": "/assets/works-library/b23.webp",
+   "thumb": "/assets/works-library/t-b23.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-030_Untitled-gold-leaf-canopy",
+   "group": "backup"
+  },
+  {
+   "lib": "B24",
+   "src": "/assets/works-library/b24.webp",
+   "thumb": "/assets/works-library/t-b24.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-031_Untitled-open-spiral",
+   "group": "backup"
+  },
+  {
+   "lib": "B25",
+   "src": "/assets/works-library/b25.webp",
+   "thumb": "/assets/works-library/t-b25.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-032_Untitled-stacked-orbs-infinity",
+   "group": "backup"
+  },
+  {
+   "lib": "B26",
+   "src": "/assets/works-library/b26.webp",
+   "thumb": "/assets/works-library/t-b26.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-033_Untitled-amber-heart",
+   "group": "backup"
+  },
+  {
+   "lib": "B27",
+   "src": "/assets/works-library/b27.webp",
+   "thumb": "/assets/works-library/t-b27.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-034_Untitled-colour-dots",
+   "group": "backup"
+  },
+  {
+   "lib": "B28",
+   "src": "/assets/works-library/b28.webp",
+   "thumb": "/assets/works-library/t-b28.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-035_Untitled-pink-heart-thicket",
+   "group": "backup"
+  },
+  {
+   "lib": "B29",
+   "src": "/assets/works-library/b29.webp",
+   "thumb": "/assets/works-library/t-b29.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-036_Untitled-magenta-orange-heart",
+   "group": "backup"
+  },
+  {
+   "lib": "B30",
+   "src": "/assets/works-library/b30.webp",
+   "thumb": "/assets/works-library/t-b30.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-037_Untitled-scarlet-burst",
+   "group": "backup"
+  },
+  {
+   "lib": "B31",
+   "src": "/assets/works-library/b31.webp",
+   "thumb": "/assets/works-library/t-b31.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-038_Untitled-spring-swirl",
+   "group": "backup"
+  },
+  {
+   "lib": "B32",
+   "src": "/assets/works-library/b32.webp",
+   "thumb": "/assets/works-library/t-b32.webp",
+   "en": "",
+   "zh": "",
+   "w": 1251,
+   "h": 2224,
+   "archive": "AE-ART-039_Untitled-garden-cluster",
+   "group": "backup"
+  },
+  {
+   "lib": "B33",
+   "src": "/assets/works-library/b33.webp",
+   "thumb": "/assets/works-library/t-b33.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-040_Untitled-pink-bloom",
+   "group": "backup"
+  },
+  {
+   "lib": "B34",
+   "src": "/assets/works-library/b34.webp",
+   "thumb": "/assets/works-library/t-b34.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-041_Untitled-wild-bouquet",
+   "group": "backup"
+  },
+  {
+   "lib": "B35",
+   "src": "/assets/works-library/b35.webp",
+   "thumb": "/assets/works-library/t-b35.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-042_Untitled-forest-heart",
+   "group": "backup"
+  },
+  {
+   "lib": "B36",
+   "src": "/assets/works-library/b36.webp",
+   "thumb": "/assets/works-library/t-b36.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-043_Untitled-sky-grove",
+   "group": "backup"
+  },
+  {
+   "lib": "B37",
+   "src": "/assets/works-library/b37.webp",
+   "thumb": "/assets/works-library/t-b37.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-044_Untitled-tide-field",
+   "group": "backup"
+  },
+  {
+   "lib": "B38",
+   "src": "/assets/works-library/b38.webp",
+   "thumb": "/assets/works-library/t-b38.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800,
+   "archive": "AE-ART-045_Untitled-gold-thicket",
+   "group": "backup"
+  }
+ ],
+ "current": [
+  {
+   "lib": "1",
+   "group": "current",
+   "src": "/assets/works-review-1204/01-eternal-sun.webp",
+   "thumb": "/assets/works-review-1204/t-01-eternal-sun.webp",
+   "en": "Eternal Sun",
+   "zh": "盛明",
+   "w": 1600,
+   "h": 2214
+  },
+  {
+   "lib": "2",
+   "group": "current",
+   "src": "/assets/works-review-1204/02-infinity-core-ii.webp",
+   "thumb": "/assets/works-review-1204/t-02-infinity-core-ii.webp",
+   "en": "Infinity Core",
+   "zh": "Infinity Core",
+   "w": 1600,
+   "h": 2268
+  },
+  {
+   "lib": "3",
+   "group": "current",
+   "src": "/assets/bb5c9cf38f67af5b.webp",
+   "thumb": "/assets/artwall/t-bb5c9cf38f67af5b.webp",
+   "en": "Universe Heart Bloom",
+   "zh": "Universe Heart Bloom",
+   "w": 760,
+   "h": 554
+  },
+  {
+   "lib": "4",
+   "group": "current",
+   "src": "/assets/works-review-1204/04-infinite-love.webp",
+   "thumb": "/assets/works-review-1204/t-04-infinite-love.webp",
+   "en": "Infinite Love",
+   "zh": "Infinite Love",
+   "w": 2133,
+   "h": 1600
+  },
+  {
+   "lib": "5",
+   "group": "current",
+   "src": "/assets/works-review-1204/05-life-energy-field.webp",
+   "thumb": "/assets/works-review-1204/t-05-life-energy-field.webp",
+   "en": "Life Energy Field",
+   "zh": "Life Energy Field",
+   "w": 2133,
+   "h": 1600
+  },
+  {
+   "lib": "6",
+   "group": "current",
+   "src": "/assets/6c165bd1deb30988.webp",
+   "thumb": "/assets/artwall/t-6c165bd1deb30988.webp",
+   "en": "Life Bloom",
+   "zh": "Life Bloom",
+   "w": 760,
+   "h": 570
+  },
+  {
+   "lib": "7",
+   "group": "current",
+   "src": "/assets/works-review-1204/07-joyful-world.webp",
+   "thumb": "/assets/works-review-1204/t-07-joyful-world.webp",
+   "en": "Joyful World",
+   "zh": "Joyful World",
+   "w": 1600,
+   "h": 2277
+  },
+  {
+   "lib": "8",
+   "group": "current",
+   "src": "/assets/cfda3a3a0f7fa43d.webp",
+   "thumb": "/assets/artwall/t-cfda3a3a0f7fa43d.webp",
+   "en": "Universe Abundance",
+   "zh": "Universe Abundance",
+   "w": 546,
+   "h": 760
+  },
+  {
+   "lib": "9",
+   "group": "current",
+   "src": "/assets/selected-works-v2/heart-fly.webp",
+   "thumb": "/assets/artwall/t-heart-fly.webp",
+   "en": "Heart Fly",
+   "zh": "Heart Fly",
+   "w": 1536,
+   "h": 1027
+  },
+  {
+   "lib": "10",
+   "group": "current",
+   "src": "/assets/selected-works-v2/heart-recovery.webp",
+   "thumb": "/assets/artwall/t-heart-recovery.webp",
+   "en": "Heart Recovery",
+   "zh": "Heart Recovery",
+   "w": 1040,
+   "h": 1536
+  },
+  {
+   "lib": "11",
+   "group": "current",
+   "src": "/assets/selected-works-v2/love-embrace.webp",
+   "thumb": "/assets/artwall/t-love-embrace.webp",
+   "en": "Love Embrace",
+   "zh": "Love Embrace",
+   "w": 1536,
+   "h": 1120
+  },
+  {
+   "lib": "12",
+   "group": "current",
+   "src": "/assets/selected-works-v2/love-energy-field.webp",
+   "thumb": "/assets/artwall/t-love-energy-field.webp",
+   "en": "Love Energy Field",
+   "zh": "Love Energy Field",
+   "w": 1536,
+   "h": 1055
+  },
+  {
+   "lib": "13",
+   "group": "current",
+   "src": "/assets/selected-works-v2/colorful-flow.webp",
+   "thumb": "/assets/artwall/t-colorful-flow.webp",
+   "en": "Colorful Flow",
+   "zh": "Colorful Flow",
+   "w": 1536,
+   "h": 1035
+  },
+  {
+   "lib": "14",
+   "group": "current",
+   "src": "/assets/selected-works-v2/natures-strength.webp",
+   "thumb": "/assets/artwall/t-natures-strength.webp",
+   "en": "Nature’s Strength",
+   "zh": "Nature’s Strength",
+   "w": 1096,
+   "h": 1536
+  },
+  {
+   "lib": "15",
+   "group": "current",
+   "src": "/assets/selected-works-v2/fun-universe.webp",
+   "thumb": "/assets/artwall/t-fun-universe.webp",
+   "en": "Fun Universe",
+   "zh": "Fun Universe",
+   "w": 1536,
+   "h": 1025
+  },
+  {
+   "lib": "16",
+   "group": "current",
+   "src": "/assets/selected-works-v2/marvellous-energy-world.webp",
+   "thumb": "/assets/artwall/t-marvellous-energy-world.webp",
+   "en": "Marvellous Energy World",
+   "zh": "Marvellous Energy World",
+   "w": 1536,
+   "h": 1043
+  },
+  {
+   "lib": "17",
+   "group": "current",
+   "src": "/assets/works-review-1204/17-dark-blue-hearts.webp",
+   "thumb": "/assets/works-review-1204/t-17-dark-blue-hearts.webp",
+   "en": "",
+   "zh": "",
+   "w": 2133,
+   "h": 1600
+  },
+  {
+   "lib": "18",
+   "group": "current",
+   "src": "/assets/works-review-1204/18-expansion.webp",
+   "thumb": "/assets/works-review-1204/t-18-expansion.webp",
+   "en": "Expansion",
+   "zh": "Expansion",
+   "w": 2415,
+   "h": 1600
+  },
+  {
+   "lib": "19",
+   "group": "current",
+   "src": "/assets/works-review-1204/19-heart-rebuild.webp",
+   "thumb": "/assets/works-review-1204/t-19-heart-rebuild.webp",
+   "en": "Heart Rebuild",
+   "zh": "Heart Rebuild",
+   "w": 2423,
+   "h": 1600
+  },
+  {
+   "lib": "20",
+   "group": "current",
+   "src": "/assets/works-review-1204/20-flower-heart-bloom.webp",
+   "thumb": "/assets/works-review-1204/t-20-flower-heart-bloom.webp",
+   "en": "Flower Heart Bloom",
+   "zh": "Flower Heart Bloom",
+   "w": 1600,
+   "h": 2179
+  },
+  {
+   "lib": "21",
+   "group": "current",
+   "src": "/assets/works-review-1204/21-heart-energy.webp",
+   "thumb": "/assets/works-review-1204/t-21-heart-energy.webp",
+   "en": "Heart Energy",
+   "zh": "Heart Energy",
+   "w": 1600,
+   "h": 2221
+  },
+  {
+   "lib": "22",
+   "group": "current",
+   "src": "/assets/works-review-1204/22-infinite-love-strength.webp",
+   "thumb": "/assets/works-review-1204/t-22-infinite-love-strength.webp",
+   "en": "Infinite Love Strength",
+   "zh": "Infinite Love Strength",
+   "w": 1600,
+   "h": 2133
+  },
+  {
+   "lib": "23",
+   "group": "current",
+   "src": "/assets/works-review-1204/23-b18-gold-vortex.webp",
+   "thumb": "/assets/works-review-1204/t-23-b18-gold-vortex.webp",
+   "en": "",
+   "zh": "",
+   "w": 1575,
+   "h": 2800
+  },
+  {
+   "lib": "24",
+   "group": "current",
+   "src": "/assets/selected-works-v2/selected-24.webp",
+   "thumb": "/assets/artwall/t-selected-24.webp",
+   "en": "",
+   "zh": "",
+   "w": 864,
+   "h": 1536
+  },
+  {
+   "lib": "25",
+   "group": "current",
+   "src": "/assets/selected-works-v2/selected-25.webp",
+   "thumb": "/assets/artwall/t-selected-25.webp",
+   "en": "",
+   "zh": "",
+   "w": 1536,
+   "h": 1107
+  },
+  {
+   "lib": "26",
+   "group": "current",
+   "src": "/assets/selected-works-v2/selected-26.webp",
+   "thumb": "/assets/artwall/t-selected-26.webp",
+   "en": "",
+   "zh": "",
+   "w": 1448,
+   "h": 1086
+  },
+  {
+   "lib": "27",
+   "group": "current",
+   "src": "/assets/works-review-1204/27-b22-chromatic-ribbons.webp",
+   "thumb": "/assets/works-review-1204/t-27-b22-chromatic-ribbons.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2666
+  }
+ ],
+ "previous": [
+  {
+   "lib": "原1",
+   "group": "previous",
+   "src": "/assets/4e0991885a9649ea.webp",
+   "thumb": "/assets/artwall/t-4e0991885a9649ea.webp",
+   "en": "Eternal Sun",
+   "zh": "盛明",
+   "w": 549,
+   "h": 760
+  },
+  {
+   "lib": "原2",
+   "group": "previous",
+   "src": "/assets/b46ca2328e93f1f4.webp",
+   "thumb": "/assets/artwall/t-b46ca2328e93f1f4.webp",
+   "en": "Infinity Core",
+   "zh": "Infinity Core",
+   "w": 549,
+   "h": 760
+  },
+  {
+   "lib": "原4",
+   "group": "previous",
+   "src": "/assets/2ee9aa3b017652d9.webp",
+   "thumb": "/assets/artwall/t-2ee9aa3b017652d9.webp",
+   "en": "Infinite Love",
+   "zh": "Infinite Love",
+   "w": 760,
+   "h": 570
+  },
+  {
+   "lib": "原5",
+   "group": "previous",
+   "src": "/assets/52116e7d3550cdf1.webp",
+   "thumb": "/assets/artwall/t-52116e7d3550cdf1.webp",
+   "en": "Life Energy Field",
+   "zh": "Life Energy Field",
+   "w": 760,
+   "h": 570
+  },
+  {
+   "lib": "原7",
+   "group": "previous",
+   "src": "/assets/85b757c169e7afd6.webp",
+   "thumb": "/assets/artwall/t-85b757c169e7afd6.webp",
+   "en": "Joyful World",
+   "zh": "Joyful World",
+   "w": 540,
+   "h": 760
+  },
+  {
+   "lib": "原17",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/selected-17.webp",
+   "thumb": "/assets/artwall/t-selected-17.webp",
+   "en": "",
+   "zh": "",
+   "w": 1536,
+   "h": 1152
+  },
+  {
+   "lib": "原18",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/expansion.webp",
+   "thumb": "/assets/artwall/t-expansion.webp",
+   "en": "Expansion",
+   "zh": "Expansion",
+   "w": 1536,
+   "h": 1018
+  },
+  {
+   "lib": "原19",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/heart-rebuild.webp",
+   "thumb": "/assets/artwall/t-heart-rebuild.webp",
+   "en": "Heart Rebuild",
+   "zh": "Heart Rebuild",
+   "w": 1536,
+   "h": 1014
+  },
+  {
+   "lib": "原20",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/flower-heart-bloom.webp",
+   "thumb": "/assets/artwall/t-flower-heart-bloom.webp",
+   "en": "Flower Heart Bloom",
+   "zh": "Flower Heart Bloom",
+   "w": 1106,
+   "h": 1536
+  },
+  {
+   "lib": "原21",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/heart-energy.webp",
+   "thumb": "/assets/artwall/t-heart-energy.webp",
+   "en": "Heart Energy",
+   "zh": "Heart Energy",
+   "w": 1098,
+   "h": 1536
+  },
+  {
+   "lib": "原22",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/infinite-love-strength.webp",
+   "thumb": "/assets/artwall/t-infinite-love-strength.webp",
+   "en": "Infinite Love Strength",
+   "zh": "Infinite Love Strength",
+   "w": 1152,
+   "h": 1536
+  },
+  {
+   "lib": "原23",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/selected-23.webp",
+   "thumb": "/assets/artwall/t-selected-23.webp",
+   "en": "",
+   "zh": "",
+   "w": 710,
+   "h": 1536
+  },
+  {
+   "lib": "原27",
+   "group": "previous",
+   "src": "/assets/selected-works-v2/selected-27.webp",
+   "thumb": "/assets/artwall/t-selected-27.webp",
+   "en": "",
+   "zh": "",
+   "w": 710,
+   "h": 1536
+  }
+ ],
+ "wall": [
+  {
+   "lib": "牆028",
+   "group": "wall",
+   "src": "/assets/artwall/g55/04307becc53a.webp",
+   "thumb": "/assets/artwall/g55/t-04307becc53a.webp",
+   "en": "",
+   "zh": "",
+   "w": 1376,
+   "h": 2000
+  },
+  {
+   "lib": "牆029",
+   "group": "wall",
+   "src": "/assets/artwall/g55/934d1baf14c3.webp",
+   "thumb": "/assets/artwall/g55/t-934d1baf14c3.webp",
+   "en": "",
+   "zh": "",
+   "w": 1433,
+   "h": 2000
+  },
+  {
+   "lib": "牆030",
+   "group": "wall",
+   "src": "/assets/artwall/g55/fd2f77cb24d9.webp",
+   "thumb": "/assets/artwall/g55/t-fd2f77cb24d9.webp",
+   "en": "",
+   "zh": "",
+   "w": 1339,
+   "h": 2000
+  },
+  {
+   "lib": "牆031",
+   "group": "wall",
+   "src": "/assets/artwall/g55/985fafdeb7ad.webp",
+   "thumb": "/assets/artwall/g55/t-985fafdeb7ad.webp",
+   "en": "",
+   "zh": "",
+   "w": 1315,
+   "h": 2000
+  },
+  {
+   "lib": "牆032",
+   "group": "wall",
+   "src": "/assets/artwall/g55/bd677ac4540d.webp",
+   "thumb": "/assets/artwall/g55/t-bd677ac4540d.webp",
+   "en": "",
+   "zh": "",
+   "w": 1429,
+   "h": 2000
+  },
+  {
+   "lib": "牆033",
+   "group": "wall",
+   "src": "/assets/artwall/g55/362b7ea8178b.webp",
+   "thumb": "/assets/artwall/g55/t-362b7ea8178b.webp",
+   "en": "",
+   "zh": "",
+   "w": 1389,
+   "h": 2000
+  },
+  {
+   "lib": "牆034",
+   "group": "wall",
+   "src": "/assets/artwall/g55/632536eb1bd7.webp",
+   "thumb": "/assets/artwall/g55/t-632536eb1bd7.webp",
+   "en": "",
+   "zh": "",
+   "w": 1417,
+   "h": 2000
+  },
+  {
+   "lib": "牆035",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f1b13093ef2b.webp",
+   "thumb": "/assets/artwall/g55/t-f1b13093ef2b.webp",
+   "en": "",
+   "zh": "",
+   "w": 1429,
+   "h": 2000
+  },
+  {
+   "lib": "牆036",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2b854378b78d.webp",
+   "thumb": "/assets/artwall/g55/t-2b854378b78d.webp",
+   "en": "",
+   "zh": "",
+   "w": 1421,
+   "h": 2000
+  },
+  {
+   "lib": "牆037",
+   "group": "wall",
+   "src": "/assets/artwall/g55/1c098805934b.webp",
+   "thumb": "/assets/artwall/g55/t-1c098805934b.webp",
+   "en": "",
+   "zh": "",
+   "w": 1401,
+   "h": 2000
+  },
+  {
+   "lib": "牆038",
+   "group": "wall",
+   "src": "/assets/artwall/g55/351d08873b7d.webp",
+   "thumb": "/assets/artwall/g55/t-351d08873b7d.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆039",
+   "group": "wall",
+   "src": "/assets/artwall/g55/1182c80ca54e.webp",
+   "thumb": "/assets/artwall/g55/t-1182c80ca54e.webp",
+   "en": "",
+   "zh": "",
+   "w": 1314,
+   "h": 2000
+  },
+  {
+   "lib": "牆040",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4e7a8d898b16.webp",
+   "thumb": "/assets/artwall/g55/t-4e7a8d898b16.webp",
+   "en": "",
+   "zh": "",
+   "w": 1421,
+   "h": 2000
+  },
+  {
+   "lib": "牆041",
+   "group": "wall",
+   "src": "/assets/artwall/g55/8fd40b8d80c1.webp",
+   "thumb": "/assets/artwall/g55/t-8fd40b8d80c1.webp",
+   "en": "",
+   "zh": "",
+   "w": 1314,
+   "h": 2000
+  },
+  {
+   "lib": "牆042",
+   "group": "wall",
+   "src": "/assets/artwall/g55/709eb0a0d740.webp",
+   "thumb": "/assets/artwall/g55/t-709eb0a0d740.webp",
+   "en": "",
+   "zh": "",
+   "w": 1387,
+   "h": 2000
+  },
+  {
+   "lib": "牆043",
+   "group": "wall",
+   "src": "/assets/artwall/g55/cb7144ef30e9.webp",
+   "thumb": "/assets/artwall/g55/t-cb7144ef30e9.webp",
+   "en": "",
+   "zh": "",
+   "w": 1405,
+   "h": 2000
+  },
+  {
+   "lib": "牆044",
+   "group": "wall",
+   "src": "/assets/artwall/g55/08527af87887.webp",
+   "thumb": "/assets/artwall/g55/t-08527af87887.webp",
+   "en": "",
+   "zh": "",
+   "w": 1303,
+   "h": 2000
+  },
+  {
+   "lib": "牆045",
+   "group": "wall",
+   "src": "/assets/artwall/g55/e3a743cc708f.webp",
+   "thumb": "/assets/artwall/g55/t-e3a743cc708f.webp",
+   "en": "",
+   "zh": "",
+   "w": 1339,
+   "h": 2000
+  },
+  {
+   "lib": "牆046",
+   "group": "wall",
+   "src": "/assets/artwall/g55/a74f91f65913.webp",
+   "thumb": "/assets/artwall/g55/t-a74f91f65913.webp",
+   "en": "",
+   "zh": "",
+   "w": 1385,
+   "h": 2000
+  },
+  {
+   "lib": "牆047",
+   "group": "wall",
+   "src": "/assets/artwall/g55/3354ed970fda.webp",
+   "thumb": "/assets/artwall/g55/t-3354ed970fda.webp",
+   "en": "",
+   "zh": "",
+   "w": 1382,
+   "h": 2000
+  },
+  {
+   "lib": "牆048",
+   "group": "wall",
+   "src": "/assets/artwall/g55/5153aa258c80.webp",
+   "thumb": "/assets/artwall/g55/t-5153aa258c80.webp",
+   "en": "",
+   "zh": "",
+   "w": 1384,
+   "h": 2000
+  },
+  {
+   "lib": "牆049",
+   "group": "wall",
+   "src": "/assets/artwall/g55/3503ce9213bd.webp",
+   "thumb": "/assets/artwall/g55/t-3503ce9213bd.webp",
+   "en": "",
+   "zh": "",
+   "w": 1400,
+   "h": 2000
+  },
+  {
+   "lib": "牆050",
+   "group": "wall",
+   "src": "/assets/artwall/g55/bac4b6602edf.webp",
+   "thumb": "/assets/artwall/g55/t-bac4b6602edf.webp",
+   "en": "",
+   "zh": "",
+   "w": 1323,
+   "h": 2000
+  },
+  {
+   "lib": "牆051",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ff0060b0c51f.webp",
+   "thumb": "/assets/artwall/g55/t-ff0060b0c51f.webp",
+   "en": "",
+   "zh": "",
+   "w": 1394,
+   "h": 2000
+  },
+  {
+   "lib": "牆052",
+   "group": "wall",
+   "src": "/assets/artwall/g55/498d3dafb3d1.webp",
+   "thumb": "/assets/artwall/g55/t-498d3dafb3d1.webp",
+   "en": "",
+   "zh": "",
+   "w": 1375,
+   "h": 2000
+  },
+  {
+   "lib": "牆053",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ae7359947b12.webp",
+   "thumb": "/assets/artwall/g55/t-ae7359947b12.webp",
+   "en": "",
+   "zh": "",
+   "w": 1342,
+   "h": 2000
+  },
+  {
+   "lib": "牆054",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ae420c744fa3.webp",
+   "thumb": "/assets/artwall/g55/t-ae420c744fa3.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆055",
+   "group": "wall",
+   "src": "/assets/artwall/g55/3905e95772e4.webp",
+   "thumb": "/assets/artwall/g55/t-3905e95772e4.webp",
+   "en": "",
+   "zh": "",
+   "w": 1405,
+   "h": 2000
+  },
+  {
+   "lib": "牆056",
+   "group": "wall",
+   "src": "/assets/artwall/g55/aff2de3c55ef.webp",
+   "thumb": "/assets/artwall/g55/t-aff2de3c55ef.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆057",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7cc08ba71dec.webp",
+   "thumb": "/assets/artwall/g55/t-7cc08ba71dec.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆058",
+   "group": "wall",
+   "src": "/assets/artwall/g55/433367ce9bc3.webp",
+   "thumb": "/assets/artwall/g55/t-433367ce9bc3.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆059",
+   "group": "wall",
+   "src": "/assets/artwall/g55/9b2830d30d5d.webp",
+   "thumb": "/assets/artwall/g55/t-9b2830d30d5d.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆060",
+   "group": "wall",
+   "src": "/assets/artwall/g55/cb8dd6c60bb7.webp",
+   "thumb": "/assets/artwall/g55/t-cb8dd6c60bb7.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆061",
+   "group": "wall",
+   "src": "/assets/artwall/g55/dab5e25acff2.webp",
+   "thumb": "/assets/artwall/g55/t-dab5e25acff2.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆062",
+   "group": "wall",
+   "src": "/assets/artwall/g55/aafa8cef7a44.webp",
+   "thumb": "/assets/artwall/g55/t-aafa8cef7a44.webp",
+   "en": "",
+   "zh": "",
+   "w": 1441,
+   "h": 2000
+  },
+  {
+   "lib": "牆063",
+   "group": "wall",
+   "src": "/assets/artwall/g55/78e990e7ba56.webp",
+   "thumb": "/assets/artwall/g55/t-78e990e7ba56.webp",
+   "en": "",
+   "zh": "",
+   "w": 1411,
+   "h": 2000
+  },
+  {
+   "lib": "牆064",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2e8b0c0413fb.webp",
+   "thumb": "/assets/artwall/g55/t-2e8b0c0413fb.webp",
+   "en": "",
+   "zh": "",
+   "w": 1356,
+   "h": 2000
+  },
+  {
+   "lib": "牆065",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7835cdbd6f95.webp",
+   "thumb": "/assets/artwall/g55/t-7835cdbd6f95.webp",
+   "en": "",
+   "zh": "",
+   "w": 1482,
+   "h": 2000
+  },
+  {
+   "lib": "牆066",
+   "group": "wall",
+   "src": "/assets/artwall/g55/3033034e8fec.webp",
+   "thumb": "/assets/artwall/g55/t-3033034e8fec.webp",
+   "en": "",
+   "zh": "",
+   "w": 1421,
+   "h": 2000
+  },
+  {
+   "lib": "牆067",
+   "group": "wall",
+   "src": "/assets/artwall/g55/956ebdb677ee.webp",
+   "thumb": "/assets/artwall/g55/t-956ebdb677ee.webp",
+   "en": "",
+   "zh": "",
+   "w": 1359,
+   "h": 2000
+  },
+  {
+   "lib": "牆068",
+   "group": "wall",
+   "src": "/assets/artwall/g55/a8df0c7e4adc.webp",
+   "thumb": "/assets/artwall/g55/t-a8df0c7e4adc.webp",
+   "en": "",
+   "zh": "",
+   "w": 1437,
+   "h": 2000
+  },
+  {
+   "lib": "牆069",
+   "group": "wall",
+   "src": "/assets/artwall/g55/289d54f514b1.webp",
+   "thumb": "/assets/artwall/g55/t-289d54f514b1.webp",
+   "en": "",
+   "zh": "",
+   "w": 1329,
+   "h": 2000
+  },
+  {
+   "lib": "牆070",
+   "group": "wall",
+   "src": "/assets/artwall/g55/3f33b8d8568f.webp",
+   "thumb": "/assets/artwall/g55/t-3f33b8d8568f.webp",
+   "en": "",
+   "zh": "",
+   "w": 1352,
+   "h": 2000
+  },
+  {
+   "lib": "牆071",
+   "group": "wall",
+   "src": "/assets/artwall/g55/31503df10b17.webp",
+   "thumb": "/assets/artwall/g55/t-31503df10b17.webp",
+   "en": "",
+   "zh": "",
+   "w": 1349,
+   "h": 2000
+  },
+  {
+   "lib": "牆072",
+   "group": "wall",
+   "src": "/assets/artwall/g55/69cbfdec4649.webp",
+   "thumb": "/assets/artwall/g55/t-69cbfdec4649.webp",
+   "en": "",
+   "zh": "",
+   "w": 1323,
+   "h": 2000
+  },
+  {
+   "lib": "牆073",
+   "group": "wall",
+   "src": "/assets/artwall/g55/e058ec7b446e.webp",
+   "thumb": "/assets/artwall/g55/t-e058ec7b446e.webp",
+   "en": "",
+   "zh": "",
+   "w": 1335,
+   "h": 2000
+  },
+  {
+   "lib": "牆074",
+   "group": "wall",
+   "src": "/assets/artwall/g55/89a8cb9fab05.webp",
+   "thumb": "/assets/artwall/g55/t-89a8cb9fab05.webp",
+   "en": "",
+   "zh": "",
+   "w": 1301,
+   "h": 2000
+  },
+  {
+   "lib": "牆075",
+   "group": "wall",
+   "src": "/assets/artwall/g55/55032d6e732d.webp",
+   "thumb": "/assets/artwall/g55/t-55032d6e732d.webp",
+   "en": "",
+   "zh": "",
+   "w": 1341,
+   "h": 2000
+  },
+  {
+   "lib": "牆076",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4a15a474d056.webp",
+   "thumb": "/assets/artwall/g55/t-4a15a474d056.webp",
+   "en": "",
+   "zh": "",
+   "w": 1296,
+   "h": 2000
+  },
+  {
+   "lib": "牆077",
+   "group": "wall",
+   "src": "/assets/artwall/g55/03447f761b1b.webp",
+   "thumb": "/assets/artwall/g55/t-03447f761b1b.webp",
+   "en": "",
+   "zh": "",
+   "w": 1385,
+   "h": 2000
+  },
+  {
+   "lib": "牆078",
+   "group": "wall",
+   "src": "/assets/artwall/g55/cc6660abe0de.webp",
+   "thumb": "/assets/artwall/g55/t-cc6660abe0de.webp",
+   "en": "",
+   "zh": "",
+   "w": 1381,
+   "h": 2000
+  },
+  {
+   "lib": "牆079",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f3b30c6acf4a.webp",
+   "thumb": "/assets/artwall/g55/t-f3b30c6acf4a.webp",
+   "en": "",
+   "zh": "",
+   "w": 1335,
+   "h": 2000
+  },
+  {
+   "lib": "牆080",
+   "group": "wall",
+   "src": "/assets/artwall/g55/01ad8b8e1a98.webp",
+   "thumb": "/assets/artwall/g55/t-01ad8b8e1a98.webp",
+   "en": "",
+   "zh": "",
+   "w": 1347,
+   "h": 2000
+  },
+  {
+   "lib": "牆081",
+   "group": "wall",
+   "src": "/assets/artwall/g55/b72d2297f3c9.webp",
+   "thumb": "/assets/artwall/g55/t-b72d2297f3c9.webp",
+   "en": "",
+   "zh": "",
+   "w": 1484,
+   "h": 2000
+  },
+  {
+   "lib": "牆082",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ca3163decca9.webp",
+   "thumb": "/assets/artwall/g55/t-ca3163decca9.webp",
+   "en": "",
+   "zh": "",
+   "w": 1319,
+   "h": 2000
+  },
+  {
+   "lib": "牆083",
+   "group": "wall",
+   "src": "/assets/artwall/g55/dcd1ab2b2983.webp",
+   "thumb": "/assets/artwall/g55/t-dcd1ab2b2983.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆084",
+   "group": "wall",
+   "src": "/assets/artwall/g55/13b79e57d539.webp",
+   "thumb": "/assets/artwall/g55/t-13b79e57d539.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆085",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4bfaa3fb3ce6.webp",
+   "thumb": "/assets/artwall/g55/t-4bfaa3fb3ce6.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆086",
+   "group": "wall",
+   "src": "/assets/artwall/g55/1d88803bd3be.webp",
+   "thumb": "/assets/artwall/g55/t-1d88803bd3be.webp",
+   "en": "",
+   "zh": "",
+   "w": 1348,
+   "h": 2000
+  },
+  {
+   "lib": "牆087",
+   "group": "wall",
+   "src": "/assets/artwall/g55/3f72a746a88b.webp",
+   "thumb": "/assets/artwall/g55/t-3f72a746a88b.webp",
+   "en": "",
+   "zh": "",
+   "w": 1395,
+   "h": 2000
+  },
+  {
+   "lib": "牆088",
+   "group": "wall",
+   "src": "/assets/artwall/g55/b32939636182.webp",
+   "thumb": "/assets/artwall/g55/t-b32939636182.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆089",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2eba7ee3e3b5.webp",
+   "thumb": "/assets/artwall/g55/t-2eba7ee3e3b5.webp",
+   "en": "",
+   "zh": "",
+   "w": 1500,
+   "h": 2000
+  },
+  {
+   "lib": "牆090",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7fc11be0557f.webp",
+   "thumb": "/assets/artwall/g55/t-7fc11be0557f.webp",
+   "en": "",
+   "zh": "",
+   "w": 1483,
+   "h": 2000
+  },
+  {
+   "lib": "牆091",
+   "group": "wall",
+   "src": "/assets/artwall/g55/48e799e47962.webp",
+   "thumb": "/assets/artwall/g55/t-48e799e47962.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1413
+  },
+  {
+   "lib": "牆092",
+   "group": "wall",
+   "src": "/assets/artwall/g55/c8b06ac64213.webp",
+   "thumb": "/assets/artwall/g55/t-c8b06ac64213.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1426
+  },
+  {
+   "lib": "牆093",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4e3e098f32f2.webp",
+   "thumb": "/assets/artwall/g55/t-4e3e098f32f2.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1416
+  },
+  {
+   "lib": "牆094",
+   "group": "wall",
+   "src": "/assets/artwall/g55/8f86758e6e2e.webp",
+   "thumb": "/assets/artwall/g55/t-8f86758e6e2e.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1427
+  },
+  {
+   "lib": "牆095",
+   "group": "wall",
+   "src": "/assets/artwall/g55/120360fab90d.webp",
+   "thumb": "/assets/artwall/g55/t-120360fab90d.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1499
+  },
+  {
+   "lib": "牆096",
+   "group": "wall",
+   "src": "/assets/artwall/g55/529d293b9bf6.webp",
+   "thumb": "/assets/artwall/g55/t-529d293b9bf6.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆097",
+   "group": "wall",
+   "src": "/assets/artwall/g55/dadd83ad9252.webp",
+   "thumb": "/assets/artwall/g55/t-dadd83ad9252.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆098",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7dae52b8dfc2.webp",
+   "thumb": "/assets/artwall/g55/t-7dae52b8dfc2.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆099",
+   "group": "wall",
+   "src": "/assets/artwall/g55/bbc725d12ab1.webp",
+   "thumb": "/assets/artwall/g55/t-bbc725d12ab1.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆100",
+   "group": "wall",
+   "src": "/assets/artwall/g55/e7a312cc1a96.webp",
+   "thumb": "/assets/artwall/g55/t-e7a312cc1a96.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆101",
+   "group": "wall",
+   "src": "/assets/artwall/g55/fb0dfc838be8.webp",
+   "thumb": "/assets/artwall/g55/t-fb0dfc838be8.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1449
+  },
+  {
+   "lib": "牆102",
+   "group": "wall",
+   "src": "/assets/artwall/g55/aaeef997d4b2.webp",
+   "thumb": "/assets/artwall/g55/t-aaeef997d4b2.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1440
+  },
+  {
+   "lib": "牆103",
+   "group": "wall",
+   "src": "/assets/artwall/g55/918ed333c111.webp",
+   "thumb": "/assets/artwall/g55/t-918ed333c111.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1426
+  },
+  {
+   "lib": "牆104",
+   "group": "wall",
+   "src": "/assets/artwall/g55/fd5f005c61ed.webp",
+   "thumb": "/assets/artwall/g55/t-fd5f005c61ed.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1426
+  },
+  {
+   "lib": "牆105",
+   "group": "wall",
+   "src": "/assets/artwall/g55/5b115c7efad1.webp",
+   "thumb": "/assets/artwall/g55/t-5b115c7efad1.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1420
+  },
+  {
+   "lib": "牆106",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ecd0bb92bb16.webp",
+   "thumb": "/assets/artwall/g55/t-ecd0bb92bb16.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1433
+  },
+  {
+   "lib": "牆107",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ad2e5b67a436.webp",
+   "thumb": "/assets/artwall/g55/t-ad2e5b67a436.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1428
+  },
+  {
+   "lib": "牆108",
+   "group": "wall",
+   "src": "/assets/artwall/g55/0e5d071c4948.webp",
+   "thumb": "/assets/artwall/g55/t-0e5d071c4948.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆109",
+   "group": "wall",
+   "src": "/assets/artwall/g55/d1588f37c569.webp",
+   "thumb": "/assets/artwall/g55/t-d1588f37c569.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆110",
+   "group": "wall",
+   "src": "/assets/artwall/g55/e91f430074e9.webp",
+   "thumb": "/assets/artwall/g55/t-e91f430074e9.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆111",
+   "group": "wall",
+   "src": "/assets/artwall/g55/750914bda34a.webp",
+   "thumb": "/assets/artwall/g55/t-750914bda34a.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆112",
+   "group": "wall",
+   "src": "/assets/artwall/g55/6ad30e95599b.webp",
+   "thumb": "/assets/artwall/g55/t-6ad30e95599b.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆113",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ccd31731f61a.webp",
+   "thumb": "/assets/artwall/g55/t-ccd31731f61a.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆114",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2140803ccfef.webp",
+   "thumb": "/assets/artwall/g55/t-2140803ccfef.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆115",
+   "group": "wall",
+   "src": "/assets/artwall/g55/a934f80c33d9.webp",
+   "thumb": "/assets/artwall/g55/t-a934f80c33d9.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1432
+  },
+  {
+   "lib": "牆116",
+   "group": "wall",
+   "src": "/assets/artwall/g55/12fc669aa621.webp",
+   "thumb": "/assets/artwall/g55/t-12fc669aa621.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1448
+  },
+  {
+   "lib": "牆117",
+   "group": "wall",
+   "src": "/assets/artwall/g55/5921982b2571.webp",
+   "thumb": "/assets/artwall/g55/t-5921982b2571.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1450
+  },
+  {
+   "lib": "牆118",
+   "group": "wall",
+   "src": "/assets/artwall/g55/73d9dfe9f71d.webp",
+   "thumb": "/assets/artwall/g55/t-73d9dfe9f71d.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1469
+  },
+  {
+   "lib": "牆119",
+   "group": "wall",
+   "src": "/assets/artwall/g55/126ea57dacf1.webp",
+   "thumb": "/assets/artwall/g55/t-126ea57dacf1.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1465
+  },
+  {
+   "lib": "牆120",
+   "group": "wall",
+   "src": "/assets/artwall/g55/57c19bf389cc.webp",
+   "thumb": "/assets/artwall/g55/t-57c19bf389cc.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1464
+  },
+  {
+   "lib": "牆121",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f2b2025c0a3c.webp",
+   "thumb": "/assets/artwall/g55/t-f2b2025c0a3c.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1433
+  },
+  {
+   "lib": "牆122",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f347ced7208c.webp",
+   "thumb": "/assets/artwall/g55/t-f347ced7208c.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1495
+  },
+  {
+   "lib": "牆123",
+   "group": "wall",
+   "src": "/assets/artwall/g55/05e859339434.webp",
+   "thumb": "/assets/artwall/g55/t-05e859339434.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1482
+  },
+  {
+   "lib": "牆124",
+   "group": "wall",
+   "src": "/assets/artwall/g55/42c4c8cd5519.webp",
+   "thumb": "/assets/artwall/g55/t-42c4c8cd5519.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1438
+  },
+  {
+   "lib": "牆125",
+   "group": "wall",
+   "src": "/assets/artwall/g55/34591e14516e.webp",
+   "thumb": "/assets/artwall/g55/t-34591e14516e.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1496
+  },
+  {
+   "lib": "牆126",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2b4721cfe574.webp",
+   "thumb": "/assets/artwall/g55/t-2b4721cfe574.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1518
+  },
+  {
+   "lib": "牆127",
+   "group": "wall",
+   "src": "/assets/artwall/g55/ef6f66c2631e.webp",
+   "thumb": "/assets/artwall/g55/t-ef6f66c2631e.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1575
+  },
+  {
+   "lib": "牆128",
+   "group": "wall",
+   "src": "/assets/artwall/g55/c9ea91b540e4.webp",
+   "thumb": "/assets/artwall/g55/t-c9ea91b540e4.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆129",
+   "group": "wall",
+   "src": "/assets/artwall/g55/6ed7b71ea3cf.webp",
+   "thumb": "/assets/artwall/g55/t-6ed7b71ea3cf.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1500
+  },
+  {
+   "lib": "牆130",
+   "group": "wall",
+   "src": "/assets/artwall/g55/a6df8b0b40fb.webp",
+   "thumb": "/assets/artwall/g55/t-a6df8b0b40fb.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1450
+  },
+  {
+   "lib": "牆131",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f0dcfa7e44a5.webp",
+   "thumb": "/assets/artwall/g55/t-f0dcfa7e44a5.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1341
+  },
+  {
+   "lib": "牆132",
+   "group": "wall",
+   "src": "/assets/artwall/g55/c2d22878b498.webp",
+   "thumb": "/assets/artwall/g55/t-c2d22878b498.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1344
+  },
+  {
+   "lib": "牆133",
+   "group": "wall",
+   "src": "/assets/artwall/g55/9bf5015738ab.webp",
+   "thumb": "/assets/artwall/g55/t-9bf5015738ab.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1335
+  },
+  {
+   "lib": "牆134",
+   "group": "wall",
+   "src": "/assets/artwall/g55/6a1a078ac7ae.webp",
+   "thumb": "/assets/artwall/g55/t-6a1a078ac7ae.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1342
+  },
+  {
+   "lib": "牆135",
+   "group": "wall",
+   "src": "/assets/artwall/g55/cf3d87014f25.webp",
+   "thumb": "/assets/artwall/g55/t-cf3d87014f25.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1407
+  },
+  {
+   "lib": "牆136",
+   "group": "wall",
+   "src": "/assets/artwall/g55/46d7f70222de.webp",
+   "thumb": "/assets/artwall/g55/t-46d7f70222de.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1385
+  },
+  {
+   "lib": "牆137",
+   "group": "wall",
+   "src": "/assets/artwall/g55/80b9e084e6cd.webp",
+   "thumb": "/assets/artwall/g55/t-80b9e084e6cd.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1343
+  },
+  {
+   "lib": "牆138",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f59c5f0bda76.webp",
+   "thumb": "/assets/artwall/g55/t-f59c5f0bda76.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1313
+  },
+  {
+   "lib": "牆139",
+   "group": "wall",
+   "src": "/assets/artwall/g55/598072c6ac47.webp",
+   "thumb": "/assets/artwall/g55/t-598072c6ac47.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1279
+  },
+  {
+   "lib": "牆140",
+   "group": "wall",
+   "src": "/assets/artwall/g55/6adbc4a78d42.webp",
+   "thumb": "/assets/artwall/g55/t-6adbc4a78d42.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1323
+  },
+  {
+   "lib": "牆141",
+   "group": "wall",
+   "src": "/assets/artwall/g55/580d997e2ec8.webp",
+   "thumb": "/assets/artwall/g55/t-580d997e2ec8.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1302
+  },
+  {
+   "lib": "牆142",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4294fcbc5bc8.webp",
+   "thumb": "/assets/artwall/g55/t-4294fcbc5bc8.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1341
+  },
+  {
+   "lib": "牆143",
+   "group": "wall",
+   "src": "/assets/artwall/g55/d1c8698064e6.webp",
+   "thumb": "/assets/artwall/g55/t-d1c8698064e6.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1315
+  },
+  {
+   "lib": "牆144",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2f334391b639.webp",
+   "thumb": "/assets/artwall/g55/t-2f334391b639.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1312
+  },
+  {
+   "lib": "牆145",
+   "group": "wall",
+   "src": "/assets/artwall/g55/df947c5b25ef.webp",
+   "thumb": "/assets/artwall/g55/t-df947c5b25ef.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1368
+  },
+  {
+   "lib": "牆146",
+   "group": "wall",
+   "src": "/assets/artwall/g55/97c519e45022.webp",
+   "thumb": "/assets/artwall/g55/t-97c519e45022.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1357
+  },
+  {
+   "lib": "牆147",
+   "group": "wall",
+   "src": "/assets/artwall/g55/c499d357e82f.webp",
+   "thumb": "/assets/artwall/g55/t-c499d357e82f.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1302
+  },
+  {
+   "lib": "牆148",
+   "group": "wall",
+   "src": "/assets/artwall/g55/25261b916d9c.webp",
+   "thumb": "/assets/artwall/g55/t-25261b916d9c.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1335
+  },
+  {
+   "lib": "牆149",
+   "group": "wall",
+   "src": "/assets/artwall/g55/93b91940fc62.webp",
+   "thumb": "/assets/artwall/g55/t-93b91940fc62.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1307
+  },
+  {
+   "lib": "牆150",
+   "group": "wall",
+   "src": "/assets/artwall/g55/9a90f0fbd0c4.webp",
+   "thumb": "/assets/artwall/g55/t-9a90f0fbd0c4.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1329
+  },
+  {
+   "lib": "牆151",
+   "group": "wall",
+   "src": "/assets/artwall/g55/707c0efccf03.webp",
+   "thumb": "/assets/artwall/g55/t-707c0efccf03.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1322
+  },
+  {
+   "lib": "牆152",
+   "group": "wall",
+   "src": "/assets/artwall/g55/e07656acea6f.webp",
+   "thumb": "/assets/artwall/g55/t-e07656acea6f.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1384
+  },
+  {
+   "lib": "牆153",
+   "group": "wall",
+   "src": "/assets/artwall/g55/b80f4239f4b6.webp",
+   "thumb": "/assets/artwall/g55/t-b80f4239f4b6.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1300
+  },
+  {
+   "lib": "牆154",
+   "group": "wall",
+   "src": "/assets/artwall/g55/52c3f8a217ba.webp",
+   "thumb": "/assets/artwall/g55/t-52c3f8a217ba.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1312
+  },
+  {
+   "lib": "牆155",
+   "group": "wall",
+   "src": "/assets/artwall/g55/5a0e388bcc55.webp",
+   "thumb": "/assets/artwall/g55/t-5a0e388bcc55.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1289
+  },
+  {
+   "lib": "牆156",
+   "group": "wall",
+   "src": "/assets/artwall/g55/d85fe6948c75.webp",
+   "thumb": "/assets/artwall/g55/t-d85fe6948c75.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1345
+  },
+  {
+   "lib": "牆157",
+   "group": "wall",
+   "src": "/assets/artwall/g55/9e2af824bd84.webp",
+   "thumb": "/assets/artwall/g55/t-9e2af824bd84.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1321
+  },
+  {
+   "lib": "牆158",
+   "group": "wall",
+   "src": "/assets/artwall/g55/44195370250f.webp",
+   "thumb": "/assets/artwall/g55/t-44195370250f.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1308
+  },
+  {
+   "lib": "牆159",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7c32fe686172.webp",
+   "thumb": "/assets/artwall/g55/t-7c32fe686172.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1324
+  },
+  {
+   "lib": "牆160",
+   "group": "wall",
+   "src": "/assets/artwall/g55/74d9f47a5680.webp",
+   "thumb": "/assets/artwall/g55/t-74d9f47a5680.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1375
+  },
+  {
+   "lib": "牆161",
+   "group": "wall",
+   "src": "/assets/artwall/g55/453b0a54f38d.webp",
+   "thumb": "/assets/artwall/g55/t-453b0a54f38d.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1326
+  },
+  {
+   "lib": "牆162",
+   "group": "wall",
+   "src": "/assets/artwall/g55/13b234bcda08.webp",
+   "thumb": "/assets/artwall/g55/t-13b234bcda08.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1327
+  },
+  {
+   "lib": "牆163",
+   "group": "wall",
+   "src": "/assets/artwall/g55/b89baf26d4c4.webp",
+   "thumb": "/assets/artwall/g55/t-b89baf26d4c4.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1340
+  },
+  {
+   "lib": "牆164",
+   "group": "wall",
+   "src": "/assets/artwall/g55/153485bb11b3.webp",
+   "thumb": "/assets/artwall/g55/t-153485bb11b3.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1355
+  },
+  {
+   "lib": "牆165",
+   "group": "wall",
+   "src": "/assets/artwall/g55/93f986a76efe.webp",
+   "thumb": "/assets/artwall/g55/t-93f986a76efe.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1334
+  },
+  {
+   "lib": "牆166",
+   "group": "wall",
+   "src": "/assets/artwall/g55/e1bd1dc490d3.webp",
+   "thumb": "/assets/artwall/g55/t-e1bd1dc490d3.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1362
+  },
+  {
+   "lib": "牆167",
+   "group": "wall",
+   "src": "/assets/artwall/g55/f570feec4d3c.webp",
+   "thumb": "/assets/artwall/g55/t-f570feec4d3c.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1297
+  },
+  {
+   "lib": "牆168",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2da2768e344a.webp",
+   "thumb": "/assets/artwall/g55/t-2da2768e344a.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1321
+  },
+  {
+   "lib": "牆169",
+   "group": "wall",
+   "src": "/assets/artwall/g55/73a60bf52685.webp",
+   "thumb": "/assets/artwall/g55/t-73a60bf52685.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1347
+  },
+  {
+   "lib": "牆170",
+   "group": "wall",
+   "src": "/assets/artwall/g55/708779004678.webp",
+   "thumb": "/assets/artwall/g55/t-708779004678.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1320
+  },
+  {
+   "lib": "牆171",
+   "group": "wall",
+   "src": "/assets/artwall/g55/1ec5113dc4ad.webp",
+   "thumb": "/assets/artwall/g55/t-1ec5113dc4ad.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1353
+  },
+  {
+   "lib": "牆172",
+   "group": "wall",
+   "src": "/assets/artwall/g55/dcb7036b3cd3.webp",
+   "thumb": "/assets/artwall/g55/t-dcb7036b3cd3.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1374
+  },
+  {
+   "lib": "牆173",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4efcdcfffa96.webp",
+   "thumb": "/assets/artwall/g55/t-4efcdcfffa96.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1325
+  },
+  {
+   "lib": "牆174",
+   "group": "wall",
+   "src": "/assets/artwall/g55/014e796b1ee9.webp",
+   "thumb": "/assets/artwall/g55/t-014e796b1ee9.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1344
+  },
+  {
+   "lib": "牆175",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2443e5625446.webp",
+   "thumb": "/assets/artwall/g55/t-2443e5625446.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1321
+  },
+  {
+   "lib": "牆176",
+   "group": "wall",
+   "src": "/assets/artwall/g55/8e4380033754.webp",
+   "thumb": "/assets/artwall/g55/t-8e4380033754.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1362
+  },
+  {
+   "lib": "牆177",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7f05794a22b3.webp",
+   "thumb": "/assets/artwall/g55/t-7f05794a22b3.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1390
+  },
+  {
+   "lib": "牆178",
+   "group": "wall",
+   "src": "/assets/artwall/g55/921f09dffd3e.webp",
+   "thumb": "/assets/artwall/g55/t-921f09dffd3e.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1354
+  },
+  {
+   "lib": "牆179",
+   "group": "wall",
+   "src": "/assets/artwall/g55/16af5998ccf7.webp",
+   "thumb": "/assets/artwall/g55/t-16af5998ccf7.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1372
+  },
+  {
+   "lib": "牆180",
+   "group": "wall",
+   "src": "/assets/artwall/g55/d584e4d6f8b6.webp",
+   "thumb": "/assets/artwall/g55/t-d584e4d6f8b6.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1368
+  },
+  {
+   "lib": "牆181",
+   "group": "wall",
+   "src": "/assets/artwall/g55/1f1c4c1330b7.webp",
+   "thumb": "/assets/artwall/g55/t-1f1c4c1330b7.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1357
+  },
+  {
+   "lib": "牆182",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2a9a86af923d.webp",
+   "thumb": "/assets/artwall/g55/t-2a9a86af923d.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1343
+  },
+  {
+   "lib": "牆183",
+   "group": "wall",
+   "src": "/assets/artwall/g55/5778ee8383db.webp",
+   "thumb": "/assets/artwall/g55/t-5778ee8383db.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1355
+  },
+  {
+   "lib": "牆184",
+   "group": "wall",
+   "src": "/assets/artwall/g55/97e470bbc876.webp",
+   "thumb": "/assets/artwall/g55/t-97e470bbc876.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1366
+  },
+  {
+   "lib": "牆185",
+   "group": "wall",
+   "src": "/assets/artwall/g55/7543ca3d5db0.webp",
+   "thumb": "/assets/artwall/g55/t-7543ca3d5db0.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1335
+  },
+  {
+   "lib": "牆186",
+   "group": "wall",
+   "src": "/assets/artwall/g55/d0632b5db3ac.webp",
+   "thumb": "/assets/artwall/g55/t-d0632b5db3ac.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1351
+  },
+  {
+   "lib": "牆187",
+   "group": "wall",
+   "src": "/assets/artwall/g55/524ac11e4937.webp",
+   "thumb": "/assets/artwall/g55/t-524ac11e4937.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1349
+  },
+  {
+   "lib": "牆188",
+   "group": "wall",
+   "src": "/assets/artwall/g55/9c50d3e3acae.webp",
+   "thumb": "/assets/artwall/g55/t-9c50d3e3acae.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1338
+  },
+  {
+   "lib": "牆189",
+   "group": "wall",
+   "src": "/assets/artwall/g55/21bd233ef4d1.webp",
+   "thumb": "/assets/artwall/g55/t-21bd233ef4d1.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1333
+  },
+  {
+   "lib": "牆190",
+   "group": "wall",
+   "src": "/assets/artwall/g55/4ba18c3c9baf.webp",
+   "thumb": "/assets/artwall/g55/t-4ba18c3c9baf.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1343
+  },
+  {
+   "lib": "牆191",
+   "group": "wall",
+   "src": "/assets/artwall/g55/aec282d1a09b.webp",
+   "thumb": "/assets/artwall/g55/t-aec282d1a09b.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1995
+  },
+  {
+   "lib": "牆192",
+   "group": "wall",
+   "src": "/assets/artwall/g55/b4ed1f3f5e7e.webp",
+   "thumb": "/assets/artwall/g55/t-b4ed1f3f5e7e.webp",
+   "en": "",
+   "zh": "",
+   "w": 1913,
+   "h": 2000
+  },
+  {
+   "lib": "牆193",
+   "group": "wall",
+   "src": "/assets/artwall/g55/9faaf6b9a422.webp",
+   "thumb": "/assets/artwall/g55/t-9faaf6b9a422.webp",
+   "en": "",
+   "zh": "",
+   "w": 1932,
+   "h": 2000
+  },
+  {
+   "lib": "牆194",
+   "group": "wall",
+   "src": "/assets/artwall/g55/356fcabe8547.webp",
+   "thumb": "/assets/artwall/g55/t-356fcabe8547.webp",
+   "en": "",
+   "zh": "",
+   "w": 1987,
+   "h": 2000
+  },
+  {
+   "lib": "牆195",
+   "group": "wall",
+   "src": "/assets/artwall/g55/b2d7a53bb367.webp",
+   "thumb": "/assets/artwall/g55/t-b2d7a53bb367.webp",
+   "en": "",
+   "zh": "",
+   "w": 1917,
+   "h": 2000
+  },
+  {
+   "lib": "牆196",
+   "group": "wall",
+   "src": "/assets/artwall/g55/2b0a7f53decc.webp",
+   "thumb": "/assets/artwall/g55/t-2b0a7f53decc.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 991
+  },
+  {
+   "lib": "牆197",
+   "group": "wall",
+   "src": "/assets/artwall/g55/1a74762c5018.webp",
+   "thumb": "/assets/artwall/g55/t-1a74762c5018.webp",
+   "en": "",
+   "zh": "",
+   "w": 2000,
+   "h": 1036
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>作品管理 · AE Universe Creation</title>
+<style>
+:root{--bg:#0e0f0e;--card:#181a18;--line:#3a3d38;--ink:#f1efe8;--muted:#a9a89f;--gold:#e3c57a;--red:#ff8a80;--green:#8fd19e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.45}
+button,input{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(14,15,14,.96);border-bottom:1px solid var(--line);padding:12px 14px calc(10px);backdrop-filter:blur(6px)}
+.top h1{font-size:22px;margin:0 0 4px;font-weight:600}
+.top .sub{color:var(--muted);font-size:14px;margin:0}
+.bar{display:flex;gap:10px;margin-top:10px}
+.btn{min-height:52px;padding:0 18px;border-radius:14px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.primary{background:var(--gold);color:#15140f}
+.btn.big{flex:1;font-size:19px}
+.btn:disabled{opacity:.45}
+.btn.small{min-height:46px;padding:0 12px;font-size:16px;border-radius:12px}
+.btn.danger{border-color:var(--red);color:var(--red)}
+main{padding:14px 12px 120px}
+.note{background:#1d1f1b;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:15px;margin:0 0 14px}
+.note b{color:var(--ink)}
+h2{font-size:19px;margin:22px 4px 10px}
+.slot{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.slot.removed{opacity:.55}
+.slot .ph{width:92px;height:120px;background:#0b0c0b;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slot .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.slot .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.slot .no{font-size:24px;font-weight:700;color:var(--gold)}
+.slot .nm{font-size:18px;font-weight:600}
+.slot .meta{color:var(--muted);font-size:14px;margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.tag.home{border-color:var(--gold);color:var(--gold)}
+.tag.chg{border-color:var(--green);color:var(--green)}
+.tag.rm{border-color:var(--red);color:var(--red)}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acts .btn{min-height:48px;padding:0 6px;font-size:16px}
+.home{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.home .h{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}
+.home .h .ph{aspect-ratio:4/5;background:#0b0c0b;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.home .h img{max-width:100%;max-height:100%;object-fit:contain}
+.home .h .lbl{font-size:13px;color:var(--muted);margin-top:6px}
+.home .h .btn{width:100%;margin-top:6px;min-height:42px;font-size:15px;padding:0 4px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:720px;border-radius:18px 18px 0 0;margin:auto auto 0}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dlg{padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.dlg h3{margin:0 0 10px;font-size:20px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.tabs .btn{white-space:nowrap;min-height:44px;font-size:15px}
+.tabs .btn[aria-pressed=true]{background:var(--gold);color:#15140f}
+.lib{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.lib button{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px;color:var(--ink);cursor:pointer;text-align:center}
+.lib .ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0c0b;border-radius:8px}
+.lib img{max-width:100%;max-height:100%;object-fit:contain}
+.lib .cap{font-size:13px;margin-top:4px;line-height:1.3;word-break:break-word}
+.lib .cap b{color:var(--gold)}
+.field{display:block;margin:10px 0}
+.field span{display:block;color:var(--muted);font-size:15px;margin-bottom:6px}
+.field input{width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#0b0c0b;color:var(--ink);padding:0 14px;font-size:18px}
+.warn{color:#ffd27a;font-size:15px;margin:8px 0}
+.err{color:var(--red)}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:#23261f;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;display:none}
+.toast.show{display:block}
+#login{max-width:520px;margin:30px auto;padding:0 14px}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+.tag{white-space:nowrap}
+.dirtyDot{display:block;font-size:12px;font-weight:600;background:#7a2b2b;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+#saveBtn{flex-direction:row;flex-wrap:wrap}
+.preview-img{max-width:100%;max-height:46vh;display:block;margin:8px auto;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>作品管理</h1>
+  <p class="sub" id="envNote">只會改預覽版，正式網站不會變。</p>
+  <div class="bar" id="topBar" hidden>
+    <button class="btn primary big" id="saveBtn" type="button"><span id="saveTxt">儲存到預覽版</span><span class="dirtyDot" id="dirtyDot" hidden>有未儲存的修改</span></button>
+    <a class="btn" id="seeWorks" href="/works" target="_blank" rel="noopener">看作品頁</a>
+  </div>
+</header>
+
+<section id="login">
+  <p class="note">請輸入 Owner 金鑰登入。這和作品頁右下角「Owner」用的是同一把金鑰。</p>
+  <label class="field"><span>Owner 金鑰</span><input id="keyInput" type="password" autocomplete="current-password" enterkeyhint="go"></label>
+  <button class="btn primary big" id="loginBtn" type="button" style="width:100%">登入</button>
+  <p id="loginMsg" class="warn"></p>
+</section>
+
+<main id="app" hidden>
+  <p class="note" id="stateNote"></p>
+
+  <h2>首頁精選（4 格）</h2>
+  <div class="home" id="homeGrid"></div>
+
+  <h2>作品頁的 27 幅（依清單順序）</h2>
+  <div id="slots"></div>
+
+  <h2>其他</h2>
+  <button class="btn small" id="resetBtn" type="button">全部回到目前預覽版的原始狀態</button>
+  <button class="btn small" id="logoutBtn" type="button" style="margin-left:8px">登出</button>
+</main>
+
+<dialog id="pickDlg">
+  <div class="dlg">
+    <h3 id="pickTitle">選擇要換上的作品</h3>
+    <div class="tabs" id="pickTabs"></div>
+    <div style="margin-top:8px">
+      <label class="btn small" style="width:100%">＋ 上傳新圖（手機相簿）<input id="uploadInput" type="file" accept="image/*" hidden></label>
+      <p class="warn" id="uploadMsg"></p>
+    </div>
+    <div class="lib" id="libGrid"></div>
+    <div class="bar"><button class="btn big" id="pickClose" type="button">取消</button></div>
+  </div>
+</dialog>
+
+<dialog id="nameDlg">
+  <div class="dlg">
+    <h3 id="nameTitle">改名稱</h3>
+    <label class="field"><span>英文名稱</span><input id="nameEn" type="text" maxlength="80"></label>
+    <label class="field"><span>中文名稱（沒有可以空白）</span><input id="nameZh" type="text" maxlength="80"></label>
+    <div class="bar"><button class="btn big" id="nameCancel" type="button">取消</button><button class="btn primary big" id="nameOk" type="button">確定</button></div>
+  </div>
+</dialog>
+
+<dialog id="homeDlg">
+  <div class="dlg">
+    <h3 id="homeDlgTitle">放到首頁哪一格？</h3>
+    <div id="homeDlgGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+    <div class="bar"><button class="btn big" type="button" onclick="document.getElementById('homeDlg').close()">取消</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const API='/api/artwall';
+const KEY='ae-artwall-owner-key';
+const $=id=>document.getElementById(id);
+const getKey=()=>{try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}};
+const setKey=v=>{try{v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch(e){}};
+let base=[],lib={backups:[],current:[],previous:[],wall:[]};
+let works=[],home=[null,null,null,null];
+let savedSnapshot='';
+let dirty=false;
+
+function toast(m,ms=3500){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms)}
+const imgUrl=u=>u||'';
+function dispName(w){return (w.zh&&w.en&&w.zh!==w.en)?`${w.zh} / ${w.en}`:(w.zh||w.en||'（未命名）')}
+function snap(){return JSON.stringify({works:works.map(w=>({id:w.id,src:w.src,thumb:w.thumb,en:w.en||null,zh:w.zh||null,w:w.w,h:w.h,removed:!!w.removed})),home})}
+
+async function api(path,opt={}){
+  const headers=Object.assign({},opt.headers||{});
+  const k=getKey();if(k)headers['x-ae-owner-key']=k;
+  const r=await fetch(API+path,Object.assign({cache:'no-store'},opt,{headers}));
+  let j=null;try{j=await r.json()}catch(e){}
+  return {ok:r.ok,status:r.status,j};
+}
+
+async function loadAll(){
+  const [b,l,s]=await Promise.all([
+    fetch('/assets/artwall/works-v2476.47.json',{cache:'no-store'}).then(r=>r.json()),
+    fetch('/assets/works-library/library.json',{cache:'no-store'}).then(r=>r.json()),
+    api('?selected=1&t='+Date.now())
+  ]);
+  base=b;lib=l;
+  const sj=s.j||{};
+  if(!sj.preview){$('envNote').textContent='這裡是正式網站，管理頁不能在這裡儲存。請用預覽版網址。';}
+  if(sj.preview&&sj.active&&sj.doc&&Array.isArray(sj.doc.works)){
+    works=sj.doc.works.map(w=>({...w}));
+    home=(sj.doc.home||[]).slice(0,4);while(home.length<4)home.push(null);
+  }else{
+    works=base.map(w=>({...w}));
+    home=defaultHome();
+  }
+  savedSnapshot=snap();dirty=false;
+  render();
+}
+function defaultHome(){
+  // homepage featured order as deployed: 1 Eternal Sun, 2 Infinity Core, 4 Infinite Love, 3 Universe Heart Bloom
+  return [1,2,4,3].map(n=>{const w=base[n-1];return w?{src:w.src,thumb:w.thumb,en:w.en||null,zh:w.zh||null,w:w.w,h:w.h}:null});
+}
+function markDirty(){dirty=snap()!==savedSnapshot;$('dirtyDot').hidden=!dirty}
+
+function render(){
+  const slots=$('slots');slots.textContent='';
+  works.forEach((w,i)=>{
+    const b=base.find(x=>x.id===w.id)||{};
+    const el=document.createElement('div');el.className='slot'+(w.removed?' removed':'');
+    const changed=b.src!==w.src, renamed=(b.en||null)!==(w.en||null)||(b.zh||null)!==(w.zh||null);
+    const baseNo=base.findIndex(x=>x.id===w.id)+1;
+    const moved=baseNo>0&&baseNo!==i+1;
+    const homeIdx=home.findIndex(h=>h&&h.src===w.src);
+    el.innerHTML=`<div class="ph"><img loading="lazy" alt="" src="${imgUrl(w.thumb||w.src)}"></div>
+      <div><div class="hd"><span class="no">${i+1}</span><span class="nm"></span></div>
+      <div class="meta">圖檔 ${w.w||'?'}×${w.h||'?'}　短邊 ${Math.min(w.w||0,w.h||0)||'?'}</div>
+      <div class="tags">${changed?'<span class="tag chg">已換圖</span>':''}${renamed?'<span class="tag chg">已改名</span>':''}${w.removed?'<span class="tag rm">已拿掉</span>':''}${homeIdx>=0?`<span class="tag home">首頁第 ${homeIdx+1} 格</span>`:''}${(moved&&baseNo>0)?`<span class="tag chg">原本第 ${baseNo} 幅</span>`:''}</div></div>
+      <div class="acts">
+        <button class="btn" data-a="up" type="button" ${i===0?'disabled':''}>↑ 上移</button>
+        <button class="btn" data-a="down" type="button" ${i===works.length-1?'disabled':''}>↓ 下移</button>
+        <button class="btn" data-a="swap" type="button">換圖</button>
+        <button class="btn" data-a="name" type="button">改名稱</button>
+        <button class="btn ${w.removed?'':'danger'}" data-a="rm" type="button">${w.removed?'恢復':'拿掉'}</button>
+        <button class="btn" data-a="home" type="button">放上首頁</button>
+      </div>`;
+    el.querySelector('.nm').textContent=dispName(w);
+    el.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=()=>act(btn.dataset.a,i));
+    slots.append(el);
+  });
+  const hg=$('homeGrid');hg.textContent='';
+  home.forEach((h,i)=>{
+    const d=document.createElement('div');d.className='h';
+    d.innerHTML=`<div class="ph">${h&&h.src?`<img loading="lazy" alt="" src="${imgUrl(h.thumb||h.src)}">`:''}</div><div class="lbl">第 ${i+1} 格</div><button class="btn small" type="button">換</button>`;
+    d.querySelector('.btn').onclick=()=>openPicker({kind:'home',index:i});
+    hg.append(d);
+  });
+  markDirty();
+}
+
+function act(a,i){
+  const w=works[i];
+  if(a==='up'&&i>0){[works[i-1],works[i]]=[works[i],works[i-1]];render()}
+  if(a==='down'&&i<works.length-1){[works[i+1],works[i]]=[works[i],works[i+1]];render()}
+  if(a==='rm'){w.removed=!w.removed;render()}
+  if(a==='swap')openPicker({kind:'slot',index:i});
+  if(a==='name')openName(i);
+  if(a==='home')openHomeChoice(i);
+}
+
+// ---- picker
+let pickTarget=null,pickTab='backups',homePickIdx=-1;
+const TABS=[['backups','備選 B1–B38'],['current','目前作品頁'],['previous','換圖前的原網站圖'],['wall','電視牆其他作品'],['uploads','我上傳的']];
+function uploadsList(){try{return JSON.parse(localStorage.getItem('ae-works-admin-uploads')||'[]')}catch(e){return []}}
+function saveUploads(a){try{localStorage.setItem('ae-works-admin-uploads',JSON.stringify(a.slice(-60)))}catch(e){}}
+function openPicker(target){
+  pickTarget=target;
+  $('pickTitle').textContent=target.kind==='home'?`首頁第 ${target.index+1} 格：選擇作品`:`第 ${target.index+1} 幅：選擇要換上的作品`;
+  $('uploadMsg').textContent='';
+  renderTabs();renderLib();
+  $('pickDlg').showModal();
+}
+function renderTabs(){
+  const t=$('pickTabs');t.textContent='';
+  TABS.forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=label;b.setAttribute('aria-pressed',String(k===pickTab));b.onclick=()=>{pickTab=k;renderTabs();renderLib()};t.append(b)});
+}
+function libItems(){
+  if(pickTab==='uploads')return uploadsList();
+  return lib[pickTab]||[];
+}
+function renderLib(){
+  const g=$('libGrid');g.textContent='';
+  const items=libItems();
+  if(!items.length){g.innerHTML='<p class="warn">這裡還沒有圖。</p>';return}
+  items.forEach(it=>{
+    const b=document.createElement('button');b.type='button';
+    const nm=(it.zh&&it.en&&it.zh!==it.en)?`${it.zh} / ${it.en}`:(it.zh||it.en||'');
+    b.innerHTML=`<div class="ph"><img loading="lazy" alt="" src="${it.thumb||it.src}"></div><div class="cap"><b>${it.lib||''}</b> ${nm}</div>`;
+    b.onclick=()=>choose(it);
+    g.append(b);
+  });
+}
+function choose(it){
+  if(!pickTarget)return;
+  if(pickTarget.kind==='slot'){
+    const w=works[pickTarget.index];
+    w.src=it.src;w.thumb=it.thumb||it.src;w.w=it.w||w.w;w.h=it.h||w.h;w.removed=false;
+    if((it.en||it.zh)&&((it.en||null)!==(w.en||null)||(it.zh||null)!==(w.zh||null))){ if(confirm(`要順便把名稱改成「${(it.zh&&it.en&&it.zh!==it.en)?it.zh+' / '+it.en:(it.zh||it.en)}」嗎？\n按「取消」保留原本的名稱。`)){w.en=it.en||null;w.zh=it.zh||null} }
+  }else if(pickTarget.kind==='home'){
+    home[pickTarget.index]={src:it.src,thumb:it.thumb||it.src,en:it.en||null,zh:it.zh||null,w:it.w,h:it.h};
+  }
+  $('pickDlg').close();render();
+}
+
+// ---- upload
+$('uploadInput').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const msg=$('uploadMsg');msg.textContent='處理圖片中…';
+  try{
+    const im=await loadImage(f);
+    const ow=im.naturalWidth,oh=im.naturalHeight;
+    const short=Math.min(ow,oh);
+    let warn='';
+    if(short<1000)warn=`⚠️ 這張圖短邊只有 ${short}px，小於 1000px，放到網站上會不清楚。建議換一張更大的。`;
+    else if(short<1500)warn=`提醒：這張圖短邊 ${short}px，超過 1000px，但不到建議的 1500px。`;
+    const s=Math.min(1,2400/Math.max(ow,oh));
+    const c=document.createElement('canvas');c.width=Math.round(ow*s);c.height=Math.round(oh*s);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    let q=.88,data=c.toDataURL('image/webp',q);
+    if(!data.startsWith('data:image/webp'))data=c.toDataURL('image/jpeg',q);
+    while(data.length>4.0e6&&q>.55){q-=.08;data=c.toDataURL(data.startsWith('data:image/webp')?'image/webp':'image/jpeg',q)}
+    if(warn&&!confirm(warn+'\n\n仍要上傳嗎？')){msg.textContent='已取消上傳。';return}
+    msg.textContent='上傳中…';
+    const r=await api('?selected=upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:data,w:c.width,h:c.height})});
+    if(!r.ok||!r.j||!r.j.ok){msg.textContent='上傳失敗：'+((r.j&&r.j.error)||r.status);return}
+    const item={lib:'上傳',src:r.j.src,thumb:r.j.src,en:'',zh:'',w:c.width,h:c.height};
+    const a=uploadsList();a.push(item);saveUploads(a);
+    pickTab='uploads';renderTabs();renderLib();
+    msg.textContent=`已上傳（${c.width}×${c.height}）。點下面這張圖就會換上。`+(warn?' '+warn:'');
+  }catch(err){msg.textContent='讀不到這張圖，請換 JPG、PNG 或 WebP。'}
+};
+function loadImage(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bad'))};im.src=u})}
+$('pickClose').onclick=()=>$('pickDlg').close();
+
+// ---- name
+let nameIdx=-1;
+function openName(i){nameIdx=i;const w=works[i];$('nameTitle').textContent=`第 ${i+1} 幅：改名稱`;$('nameEn').value=w.en||'';$('nameZh').value=w.zh||'';$('nameDlg').showModal()}
+$('nameCancel').onclick=()=>$('nameDlg').close();
+$('nameOk').onclick=()=>{const w=works[nameIdx];if(!w)return;$('nameDlg').close();w.en=$('nameEn').value.trim()||null;w.zh=$('nameZh').value.trim()||null;render()};
+
+// ---- home choice
+function openHomeChoice(i){
+  homePickIdx=i;
+  $('homeDlgTitle').textContent=`把第 ${i+1} 幅放到首頁哪一格？`;
+  const g=$('homeDlgGrid');g.textContent='';
+  home.forEach((h,k)=>{
+    const b=document.createElement('button');b.type='button';b.className='h';b.style.cssText='border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px';
+    b.innerHTML=`<div class="ph" style="aspect-ratio:4/5;background:#0b0c0b;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden">${h&&h.src?`<img alt="" src="${h.thumb||h.src}" style="max-width:100%;max-height:100%;object-fit:contain">`:''}</div><div class="lbl" style="font-size:14px;margin-top:6px">第 ${k+1} 格</div>`;
+    b.onclick=()=>{const w=works[homePickIdx];home[k]={src:w.src,thumb:w.thumb||w.src,en:w.en||null,zh:w.zh||null,w:w.w,h:w.h};$('homeDlg').close();render()};
+    g.append(b);
+  });
+  $('homeDlg').showModal();
+}
+
+// ---- save
+$('saveBtn').onclick=async()=>{
+  const btn=$('saveBtn');btn.disabled=true;
+  try{
+    const body=JSON.parse(snap());
+    const t0=Date.now();
+    const r=await api('?selected=1',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok||!r.j||!r.j.ok){toast('儲存失敗：'+((r.j&&r.j.error)||r.status));return}
+    savedSnapshot=snap();markDirty();
+    const when=new Date(r.j.doc.updatedAt||Date.now());
+    toast(`已儲存到預覽版（${when.toLocaleTimeString('zh-TW',{hour12:false})}）。打開「看作品頁」重新整理就能看到。`,6000);
+  }finally{btn.disabled=false}
+};
+$('resetBtn').onclick=()=>{
+  if(!confirm('全部回到目前預覽版的原始狀態（這次換圖後的 27 幅）？按「儲存」後才會生效。'))return;
+  works=base.map(w=>({...w}));home=defaultHome();render();
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+// ---- login
+async function tryLogin(k){
+  setKey(k);
+  const r=await api('?selected=1&t='+Date.now());
+  return !!(r.j&&r.j.owner);
+}
+$('loginBtn').onclick=async()=>{
+  const k=$('keyInput').value.trim();if(!k)return;
+  $('loginMsg').textContent='確認中…';
+  if(await tryLogin(k)){showApp()}
+  else{setKey('');$('loginMsg').textContent='金鑰不正確。'}
+};
+$('keyInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('logoutBtn').onclick=()=>{setKey('');location.reload()};
+async function showApp(){
+  $('login').hidden=true;$('app').hidden=false;$('topBar').hidden=false;
+  await loadAll();
+  $('stateNote').innerHTML='用法：每一幅下面有「換圖、改名稱、上移、下移、拿掉、放上首頁」。改好後按最上面的<b>「儲存到預覽版」</b>，再到作品頁重新整理查看。正式網站不會變。';
+}
+(async()=>{const k=getKey();if(k&&await tryLogin(k))showApp()})();
+})();
+</script>
+</body>
+</html>
