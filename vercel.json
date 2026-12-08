@@ -2,6 +2,10 @@
   "outputDirectory": "src",
   "rewrites": [
     {
+      "source": "/exhibition",
+      "destination": "/exhibition.html"
+    },
+    {
       "source": "/gallery",
       "destination": "/gallery.html"
     },

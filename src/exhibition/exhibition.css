@@ -1,0 +1,56 @@
+/* AE online exhibition — a quiet dark gallery wall inside the existing site VI (header, footer, fonts, gold accent). */
+.ex{--wall:#0c100e;--gold:#edcd75;--gold-line:rgba(237,205,117,.45);--ex-ink:#f4f1e8;--ex-muted:#b4beb6;background:var(--wall);color:var(--ex-ink);padding-bottom:clamp(36px,6vw,80px)}
+.ex .eyebrow{color:var(--gold)}
+.ex-head{padding-top:clamp(28px,5vw,64px);padding-bottom:20px}
+.ex-head h1{font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;font-weight:400;font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.03em;margin:14px 0 10px;color:var(--ex-ink)}
+.ex-head p{color:var(--ex-muted);margin:0;max-width:640px;line-height:1.75}
+/* highlight reel */
+.ex-reel{max-width:1280px;margin:0 auto;padding:0 clamp(0px,2vw,24px)}
+.ex-stage{position:relative;width:100%;height:clamp(420px,64vh,740px);background:#0b0a08;overflow:hidden;cursor:pointer;border-radius:2px;box-shadow:0 0 0 1px rgba(237,205,117,.18)}
+.ex-stage:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ex-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ex-cap{min-height:3.4em;padding:14px clamp(14px,2vw,4px) 0;display:flex;flex-direction:column;gap:3px;transition:opacity .2s linear}
+.ex-cap .t{font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.01em}
+.ex-cap .c{font-size:12px;letter-spacing:.1em;color:var(--ex-muted)}
+/* grid */
+.ex-grid-wrap{padding-top:clamp(40px,7vw,88px)}
+.ex-grid-wrap h2{font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,46px);margin:0 0 6px;color:var(--ex-ink)}
+.ex-hint{margin:0 0 clamp(18px,3vw,32px);color:var(--ex-muted);font-size:14px}
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vw,28px) clamp(8px,2vw,24px)}
+@media(min-width:720px){.ex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.ex-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ex-tile{appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent}
+.ex-slot{width:100%;aspect-ratio:1/1.18;display:flex;align-items:center;justify-content:center}
+.ex-tile:focus-visible .ex-frame{outline:2px solid var(--gold);outline-offset:4px}
+.ex-name{font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;font-size:clamp(14px,1.6vw,17px);line-height:1.3;color:var(--ex-ink);min-height:1.3em}
+/* frame: gold rim, dark mat — every painting is shown framed */
+.ex-frame{display:inline-block;background:linear-gradient(135deg,#6e5a2c,#d8b862 30%,#8f7634 60%,#e7cf8c);padding:clamp(3px,.5vw,6px);box-shadow:0 14px 28px -14px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5);max-width:100%;transition:transform .35s ease}
+.ex-mat{display:block;background:#16130e;padding:clamp(4px,.9vw,10px);line-height:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.ex-mat img{display:block;width:100%;height:auto;background:#121814}
+.ex-tile:hover .ex-frame{transform:translateY(-3px)}
+/* lightbox */
+.ex-lb{position:fixed;inset:0;z-index:2000;background:#050706;color:#f7f5ee;overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 56px 28px}
+.ex-lb[hidden]{display:none}
+.ex-lb-in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:1100px;margin:0 auto}
+.ex-frame-lg{padding:clamp(5px,.8vw,9px)}
+.ex-frame-lg .ex-mat{padding:clamp(6px,1.4vw,16px)}
+.ex-frame-lg img{width:auto;max-width:calc(100vw - 150px);max-height:calc(100dvh - 250px);max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);object-fit:contain}
+.ex-lb-cap{width:100%;max-width:640px;padding-left:12px;border-left:1px solid var(--gold-line)}
+.ex-lb-cap[hidden],.ex-lb-cap:empty{display:none}
+.ex-lb-cap strong{display:block;font-family:"Cormorant Garamond","Noto Serif TC",Georgia,serif;font-size:24px;font-weight:500}
+.ex-lb-cap small{display:block;margin-top:3px;font-size:12px;letter-spacing:.1em;color:#aeb8b0}
+.ex-lb-cap p{white-space:pre-line;margin:10px 0 0;font-size:14px;line-height:1.8;color:#d9ddd6}
+.ex-lb-cap p:empty{display:none}
+.ex-buy{display:inline-block;margin-top:10px;padding:6px 0;color:var(--gold);font-size:12px;font-weight:600;border-bottom:1px solid currentColor;text-decoration:none;opacity:.85}
+.ex-buy:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.ex-x,.ex-nav{position:fixed;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,215,161,.5);background:rgba(10,14,12,.72);color:#f2dfae;font:300 26px/1 Georgia,serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ex-x{top:10px;right:12px}.ex-nav{top:50%;transform:translateY(-50%)}.ex-nav.prev{left:8px}.ex-nav.next{right:8px}
+.ex-x:focus-visible,.ex-nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.ex-open{overflow:hidden}
+@media(max-width:700px){
+  .ex-stage{height:min(122vw,66vh);min-height:380px}
+  .ex-lb{padding:56px 12px 84px}
+  .ex-frame-lg img{max-width:calc(100vw - 52px);max-height:calc(100dvh - 270px)}
+  .ex-nav{top:auto;bottom:14px;transform:none}.ex-nav.prev{left:12px}.ex-nav.next{right:12px}
+}
+@media(prefers-reduced-motion:reduce){.ex-frame{transition:none}}

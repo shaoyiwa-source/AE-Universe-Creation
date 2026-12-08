@@ -31,6 +31,7 @@
 | 模組 | 狀態 | 內容 |
 | --- | --- | --- |
 | `audio-record` 錄音 | **可用**（[說明](src/modules/audio-record/README.md)） | 麥克風錄音、去頭尾靜音、變聲（小松鼠、小寶寶、大怪獸、機器人、山谷回音）、輸出 WAV、播放。使用中：AE 動態桌布。<br>規劃中的延伸：把錄下的聲音變成樂器音色（依音高彈奏） |
+| `exhibition-highlight` 展覽精彩片段 | **可用**（[說明](src/modules/exhibition-highlight/README.md)） | 畫掛著不動、只有鏡頭推近拉遠的 20 秒循環（canvas）。使用中：`/exhibition` 線上展覽。 |
 | `audio-tune` 修音 | 規劃中 | 錄音室式修音：音高校正、降噪、等化（EQ）、壓縮、殘響、音量標準化，輸出處理後的音檔 |
 
 > 規劃中的模組還沒有程式碼；做的時候照上面的規則建立資料夾與 README，並把狀態改成「可用」。
