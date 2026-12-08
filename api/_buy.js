@@ -58,7 +58,10 @@ function page({sku,lang,ready,nonce,inert=false,attempt=''}) {
 }
 function buyerOrigin(headers, deploymentHost){
  const host=String(headers.host||'').toLowerCase();
- if(host!=='ae-universe-creation.vercel.app'&&host!=='ae-universe-creation-one.vercel.app'&&host!==String(deploymentHost||'').toLowerCase())return false;
+ // 2026-12-08: the custom domain aeuniversecreation.com (attached 12/7) must be allowed too,
+ // otherwise every Buy button on the custom domain is refused with 403.
+ const allowed=new Set(['ae-universe-creation.vercel.app','ae-universe-creation-one.vercel.app','aeuniversecreation.com','www.aeuniversecreation.com']);
+ if(!allowed.has(host)&&host!==String(deploymentHost||'').toLowerCase())return false;
  return String(headers.origin||'')==='https://'+host&&(!headers['sec-fetch-site']||headers['sec-fetch-site']==='same-origin');
 }
 async function handler(req,res) {
