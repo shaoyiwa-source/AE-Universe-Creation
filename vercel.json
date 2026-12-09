@@ -86,6 +86,10 @@
       "destination": "/about.html"
     },
     {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
       "source": "/eternal-sun",
       "destination": "/eternal-sun.html"
     },
