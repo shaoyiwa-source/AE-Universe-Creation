@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /feel-admin.html
+Disallow: /checkout-stage.html
+Disallow: /ecpay-stage-test.html
+Disallow: /qa-owner-viewports.html
+Disallow: /api/
+
+Sitemap: https://aeuniversecreation.com/sitemap.xml
