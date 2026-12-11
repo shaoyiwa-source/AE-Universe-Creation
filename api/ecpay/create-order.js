@@ -4,5 +4,7 @@
 module.exports = function dispatch(req,res) {
   const mode = req.query?.route;
   if (mode === 'auto') return require('../_buy')(req,res);
+  if (mode === 'test-prices') return require('../_test-ops').prices(req,res);
+  if (mode === 'test-ops') return require('../_test-ops').ops(req,res);
   return require('./_create-order')(req,res);
 };

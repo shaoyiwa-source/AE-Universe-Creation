@@ -41,9 +41,18 @@ module.exports = async function handler(req, res) {
   // Server-side price only. Ignore body.amount / body.price / body.TotalAmount.
   const amount = record.amount;
   const baseUrl = getBaseUrl(req);
-  const returnURL = process.env.ECPAY_RETURN_URL || `${baseUrl}/api/ecpay/return`;
-  const orderResultURL = process.env.ECPAY_ORDER_RESULT_URL || `${baseUrl}/api/payment/ecpay-v2/order-result`;
+  let returnURL = process.env.ECPAY_RETURN_URL || `${baseUrl}/api/ecpay/return`;
+  let orderResultURL = process.env.ECPAY_ORDER_RESULT_URL || `${baseUrl}/api/payment/ecpay-v2/order-result`;
   const clientBackURL = process.env.ECPAY_CLIENT_BACK_URL || `${baseUrl}/shop`;
+  // Test Preview only (branch test-nt10): ECPay's server callback and the
+  // buyer's return POST come from outside, so they carry the project's
+  // Protection Bypass for Automation secret. Never on Production.
+  const bypass = String(process.env.AE_TEST_BYPASS || '').trim();
+  const withBypass = (u) => (process.env.VERCEL_ENV !== 'production' && /^[A-Za-z0-9]{32}$/.test(bypass))
+    ? `${u}${u.includes('?') ? '&' : '?'}x-vercel-protection-bypass=${bypass}`
+    : u;
+  returnURL = withBypass(returnURL);
+  orderResultURL = withBypass(orderResultURL);
   if (!returnURL.startsWith('https://') || !orderResultURL.startsWith('https://')) {
     return res.status(500).send('ECPay callback URLs must be HTTPS.');
   }

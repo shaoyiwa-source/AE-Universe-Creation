@@ -1,10 +1,11 @@
 'use strict';
 const items=new Map(Object.entries({
- 'WP-ETERNAL-SUN-4':'e3991964e5','WP-AE-HEART-UNIVERSE-9':'9b9703d58b','WP-AE-COLOR-UNIVERSE-9':'f68079f3cc','WP-COLOR-ORBITS':'91fadff481','WP-VERDANT-GARDEN':'c03931adf3','WP-NIGHT-SWIRLS':'55f40a6fbc','WP-GOLDEN-MEADOW':'8a012e351f','WP-RED-FLAME-WEAVE':'2c0cf9a510','WP-HEART-LAYERS':'92c2647120','WP-WARM-CURRENTS':'f0df559cdb','WP-INFINITY-LOOPS':'44285cfd3f','WP-FEATHER-BRIGHTS':'0f3c1b8a63','WP-SKETCHBOOK-SPARKS':'3ebaded495','WP-EARTH-TEXTURES':'7d9e944de4'
+ 'WP-ETERNAL-SUN-4':'e3991964e5','WP-AE-HEART-UNIVERSE-9':'9b9703d58b','WP-AE-COLOR-UNIVERSE-9':'f68079f3cc','WP-COLOR-ORBITS':'91fadff481','WP-VERDANT-GARDEN':'c03931adf3','WP-NIGHT-SWIRLS':'55f40a6fbc','WP-GOLDEN-MEADOW':'8a012e351f','WP-RED-FLAME-WEAVE':'2c0cf9a510','WP-HEART-LAYERS':'92c2647120','WP-WARM-CURRENTS':'f0df559cdb','WP-INFINITY-LOOPS':'44285cfd3f','WP-FEATHER-BRIGHTS':'0f3c1b8a63','WP-SKETCHBOOK-SPARKS':'3ebaded495','WP-EARTH-TEXTURES':'7d9e944de4',
+ 'WP-GREEN-GARDEN-20':'','WP-SOFT-PINK-20':'','WP-WARM-GOLD-20':'','WP-NIGHT-BLUE-20':'','WP-COLOUR-PARTY-20':''
 }));
 const shop='https://ko-fi.com/aeuniverse1314/shop';
 const payment='https://payment.ecpay.com.tw/Cashier/AioCheckOut/V5';
-const target=sku=>items.has(sku)?'https://ko-fi.com/s/'+items.get(sku):shop;
+const target=sku=>items.get(sku)?'https://ko-fi.com/s/'+items.get(sku):shop;
 const locale=(q,header)=>q==='zh'?'zh':q==='en'?'en':/^zh\b/i.test(header||'')?'zh':'en';
 
 async function decide(x,probe) {

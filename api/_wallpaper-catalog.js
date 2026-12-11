@@ -298,6 +298,111 @@ const CATALOG = {
       asset_manifest_id: 'WP-ETERNAL-SUN-4-V1',
     },
   },
+  'WP-GREEN-GARDEN-20': {
+    sku: 'WP-GREEN-GARDEN-20',
+    code: '15',
+    amount: 199,
+    currency: 'TWD',
+    name_en: 'GREEN GARDEN',
+    name_zh: '綠意花園',
+    public_name: 'GREEN GARDEN / 綠意花園',
+    item_name: 'GREEN GARDEN / 綠意花園 (20 wallpapers)',
+    kind: 'twenty',
+    active: true,
+    fulfillment_enabled: true,
+    asset: {
+      filename: 'green-garden-20.zip',
+      sha256: '12d8c4feec6a2c9c27abeaf869860f63945c4b6935531a767a94a523508d419c',
+      size: 22613209,
+      contentType: 'application/zip',
+      blob_path: 'ae-private/wallpapers/green-garden-20.zip',
+      asset_manifest_id: 'WP-GREEN-GARDEN-20-V1',
+    },
+  },
+  'WP-SOFT-PINK-20': {
+    sku: 'WP-SOFT-PINK-20',
+    code: '16',
+    amount: 199,
+    currency: 'TWD',
+    name_en: 'SOFT PINK',
+    name_zh: '粉嫩花語',
+    public_name: 'SOFT PINK / 粉嫩花語',
+    item_name: 'SOFT PINK / 粉嫩花語 (20 wallpapers)',
+    kind: 'twenty',
+    active: true,
+    fulfillment_enabled: true,
+    asset: {
+      filename: 'soft-pink-20.zip',
+      sha256: 'a8008af7485e256c47f1cf455f527f77a374e7458ca991b34f99090c0968eff3',
+      size: 19792584,
+      contentType: 'application/zip',
+      blob_path: 'ae-private/wallpapers/soft-pink-20.zip',
+      asset_manifest_id: 'WP-SOFT-PINK-20-V1',
+    },
+  },
+  'WP-WARM-GOLD-20': {
+    sku: 'WP-WARM-GOLD-20',
+    code: '17',
+    amount: 199,
+    currency: 'TWD',
+    name_en: 'WARM GOLD',
+    name_zh: '金暖陽光',
+    public_name: 'WARM GOLD / 金暖陽光',
+    item_name: 'WARM GOLD / 金暖陽光 (20 wallpapers)',
+    kind: 'twenty',
+    active: true,
+    fulfillment_enabled: true,
+    asset: {
+      filename: 'warm-gold-20.zip',
+      sha256: '3ae5d75594a8f02e8f9ba1765ecba4408ac3e0f79731db02e93f5504505a248c',
+      size: 22681931,
+      contentType: 'application/zip',
+      blob_path: 'ae-private/wallpapers/warm-gold-20.zip',
+      asset_manifest_id: 'WP-WARM-GOLD-20-V1',
+    },
+  },
+  'WP-NIGHT-BLUE-20': {
+    sku: 'WP-NIGHT-BLUE-20',
+    code: '18',
+    amount: 199,
+    currency: 'TWD',
+    name_en: 'NIGHT BLUE',
+    name_zh: '夜藍星空',
+    public_name: 'NIGHT BLUE / 夜藍星空',
+    item_name: 'NIGHT BLUE / 夜藍星空 (20 wallpapers)',
+    kind: 'twenty',
+    active: true,
+    fulfillment_enabled: true,
+    asset: {
+      filename: 'night-blue-20.zip',
+      sha256: '01c12856c80bc4c9eedc23749b547b0f8c3764b024c9c44a1fda84e4902b02c8',
+      size: 19791038,
+      contentType: 'application/zip',
+      blob_path: 'ae-private/wallpapers/night-blue-20.zip',
+      asset_manifest_id: 'WP-NIGHT-BLUE-20-V1',
+    },
+  },
+  'WP-COLOUR-PARTY-20': {
+    sku: 'WP-COLOUR-PARTY-20',
+    code: '19',
+    amount: 199,
+    currency: 'TWD',
+    name_en: 'COLOUR PARTY',
+    name_zh: '繽紛派對',
+    public_name: 'COLOUR PARTY / 繽紛派對',
+    item_name: 'COLOUR PARTY / 繽紛派對 (20 wallpapers)',
+    kind: 'twenty',
+    active: true,
+    fulfillment_enabled: true,
+    asset: {
+      filename: 'colour-party-20.zip',
+      sha256: '0ecf4e364adc9185cc2b6b3908673dfdc4395bbc45ad2b4321a60875b0e710ad',
+      size: 22968613,
+      contentType: 'application/zip',
+      blob_path: 'ae-private/wallpapers/colour-party-20.zip',
+      asset_manifest_id: 'WP-COLOUR-PARTY-20-V1',
+    },
+  },
 };
 
 const CODE_SKU = Object.fromEntries(
@@ -305,7 +410,7 @@ const CODE_SKU = Object.fromEntries(
 );
 
 function listSkus() {
-  return Object.values(CATALOG).map((row) => ({
+  return Object.values(CATALOG).map(withTestPrice).map((row) => ({
     sku: row.sku,
     amount: row.amount,
     currency: row.currency,
@@ -317,9 +422,26 @@ function listSkus() {
   }));
 }
 
+// Test-only price override (2026-12-11, branch test-nt10): lets the Owner buy
+// every product for a small real amount on a Preview. Never applies when
+// VERCEL_ENV is production, even if the variable is set there by mistake.
+function testPriceTwd() {
+  if (String(process.env.VERCEL_ENV || '').trim().toLowerCase() === 'production') return null;
+  const raw = String(process.env.AE_TEST_PRICE_TWD || '').trim();
+  if (!/^\d{1,4}$/.test(raw)) return null;
+  const n = Number.parseInt(raw, 10);
+  return n >= 5 && n <= 1000 ? n : null;
+}
+
+function withTestPrice(row) {
+  if (!row) return null;
+  const test = testPriceTwd();
+  return test ? { ...row, amount: test } : row;
+}
+
 function getWallpaperSku(sku) {
   const clean = String(sku || '').trim().toUpperCase();
-  return CATALOG[clean] || null;
+  return withTestPrice(CATALOG[clean] || null);
 }
 
 function getWallpaperAsset(sku) {
@@ -350,5 +472,6 @@ module.exports = {
   getWallpaperAsset,
   makeWallpaperTradeNo,
   skuFromWallpaperTradeNo,
+  testPriceTwd,
 };
 
