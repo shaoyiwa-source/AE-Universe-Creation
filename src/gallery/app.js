@@ -1571,8 +1571,8 @@ async function startListening(fromGesture) {
     return false;
   }
 }
-function stopListening() { listener.stop(); $('#micDot').hidden = true; fx.setSound(0, null); }
-let micQuiet = 0;
+let micQuiet = 0; // seconds of quiet room while sound reaction is on (90 s turns it off)
+function stopListening() { listener.stop(); micQuiet = 0; $('#micDot').hidden = true; fx.setSound(0, null); }
 let listenWant = null; // what the visitor asked for last (the microphone may still be asking for permission)
 async function setListen(on) {
   listenWant = on;
