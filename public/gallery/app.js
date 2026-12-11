@@ -1594,6 +1594,7 @@ async function startListening(fromGesture) {
   }
 }
 function stopListening() { listener.stop(); $('#micDot').hidden = true; fx.setSound(0, null); }
+let micQuiet = 0;
 let listenWant = null; // what the visitor asked for last (the microphone may still be asking for permission)
 async function setListen(on) {
   listenWant = on;
@@ -1656,6 +1657,8 @@ fx.onFrame = (dt) => {
   const cp = packs.camPose; player.classList.toggle('cam-close', !!cp && (cp.s > 1.12 || Math.abs(cp.ry) > 6 || Math.abs(cp.rx) > 6));
   if (listener.on) {
     const r = listener.update(dt);
+    micQuiet = r.level > 0.04 || r.clap || r.beat ? 0 : micQuiet + dt;
+    if (micQuiet > 90) { micQuiet = 0; setListen(false); toast(T('micAutoOff'), 5000, true); }
     fx.setSound(r.level, r.kind);
     if (r.clap) fx.soundClap(Math.max(1, r.tier));
     listener.lead = sound.visualLead || 0.016;
@@ -1864,7 +1867,9 @@ function releaseWake() { try { wakeLock?.release(); } catch { /* ignore */ } wak
 // leaving the page (another app, another tab, the screen off) pauses everything, the soundtrack included — on iPhone a
 // track playing from its own element would otherwise go on in the background; coming back resumes the show
 let trackPausedByLeave = false;
+let micPausedByLeave = false;
 function leavePage() {
+  if (listener.on || listener.starting) { stopListening(); micPausedByLeave = true; } // a live microphone in the background keeps the phone warm
   sound.suspend();
   const t = sound.customEl; if (t && !t.paused) { t.pause(); trackPausedByLeave = true; }
 }
@@ -1873,6 +1878,11 @@ function returnToPage() {
   const t = sound.customEl;
   if (trackPausedByLeave && t && playing && !player.classList.contains('muted')) t.play().catch(() => {});
   trackPausedByLeave = false;
+  if (micPausedByLeave && S.interact.listen && !player.hidden) {
+    toast(T('micTapBack'), 6000, true);
+    const back = () => { removeEventListener('pointerdown', back, true); if (micPausedByLeave && S.interact.listen && !player.hidden && !document.hidden) { micPausedByLeave = false; startListening(true); } };
+    addEventListener('pointerdown', back, true);
+  } else micPausedByLeave = false;
 }
 document.addEventListener('visibilitychange', () => {
   if (player.hidden) return;
