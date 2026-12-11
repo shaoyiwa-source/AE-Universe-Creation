@@ -14,6 +14,12 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="ae-tapfix">
+/* AE tap-fix 2026-12-11: no blue tap highlight; controls not text-selectable */
+*{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"],summary,select,label[for],input[type="button"],input[type="submit"],input[type="range"],input[type="checkbox"],input[type="radio"]{-webkit-user-select:none;user-select:none}
+input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="password"],input[type="number"],textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#wall" data-i18n="skip">跳至作品牆</a>
