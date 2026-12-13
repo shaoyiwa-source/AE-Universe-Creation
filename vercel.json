@@ -161,6 +161,16 @@
       "source": "/soul-cards.html",
       "destination": "/color-moment",
       "permanent": false
+    },
+    {
+      "source": "/line",
+      "destination": "https://store.line.me/stickershop/product/37389770/zh-Hant",
+      "statusCode": 301
+    },
+    {
+      "source": "/jiaobenjiu",
+      "destination": "https://store.line.me/stickershop/product/37389770/zh-Hant",
+      "statusCode": 301
     }
   ]
 }
