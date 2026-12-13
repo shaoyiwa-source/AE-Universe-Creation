@@ -1666,7 +1666,8 @@ fx.onFrame = (dt) => {
     if (r.locked ? r.lockBeat : (r.beat && r.kind === 'music')) { fx.soundBeat(Math.max(1, r.tier)); roomBeat.count++; roomBeat.at = performance.now() / 1000; roomBeat.level = r.level; if (!r.locked) roomBeat.rawAt = roomBeat.at; }
     const md = $('#micDot'); md.style.setProperty('--lv', r.level.toFixed(2)); md.dataset.kind = r.kind || '';
   }
-  if (playing && shown && !busy && !loupeOn && !alive.pressing && !god.open && S.advance !== 'manual') { // the work stays while someone looks closely
+  const scClocked = SC && scAct === 1 && SC.items.some(it => it.at != null); // a showcase's stage show changes works on the music's clock only — auto-advance would fight it (two works flickering back and forth)
+  if (playing && shown && !busy && !loupeOn && !alive.pressing && !god.open && S.advance !== 'manual' && !scClocked) { // the work stays while someone looks closely
     elapsed += dt;
     if (elapsed >= curDur) { elapsed = 0; go(1); }
   }
