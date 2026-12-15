@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AE 菜單｜手繪的光，帶回家 · AE Universe Creation</title>
+<meta name="description" content="原創手繪的光，變成每天陪你的桌布、音樂與遊戲。是手畫的，不是 AI 生成。">
+<link rel="canonical" href="https://aeuniversecreation.com/menu">
+<meta property="og:title" content="AE 菜單｜手繪的光，帶回家">
+<meta property="og:description" content="原創手繪的光，變成每天陪你的桌布、音樂與遊戲。">
+<meta property="og:image" content="https://aeuniversecreation.com/assets/menu/infinity-core-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0a08;--card:#15120e;--line:#2a251d;--gold:#c9a86a;--gold2:#e6cf9c;--ivory:#f1e9da;--muted:#a89d8b;--soon:#8d8374}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ivory);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit}img,video{display:block;max-width:100%}
+.top{position:absolute;z-index:5;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.32em;font-size:14px;color:var(--gold2);text-decoration:none;text-shadow:0 1px 12px #000}
+.top a.back{font-size:12px;letter-spacing:.2em;color:var(--gold2);text-decoration:none;text-shadow:0 1px 12px #000;padding:10px 4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.42em;font-size:12px;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
+h1,h2,h3{font-weight:500;margin:0}h2{font-size:28px;letter-spacing:.1em}
+.lead{color:var(--muted);font-size:15px;margin:10px 0 0}
+section{padding:60px 0;border-top:1px solid var(--line)}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:0;border:0;display:grid;grid-template-rows:minmax(48svh,1fr) auto;background:#0b0a08}
+.hero .art{position:relative;overflow:hidden;min-height:48svh}
+.hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.82) 0,rgba(11,10,8,.35) 9%,rgba(11,10,8,0) 24%,rgba(11,10,8,0) 55%,#0b0a08 100%)}
+.hero .copy{position:relative;z-index:2;padding:6px 22px 26px;text-align:center;margin-top:-64px}
+.hero .sig{display:block;font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.4em;font-size:12px;color:var(--gold);margin-bottom:8px}
+.hero h1{font-size:25px;letter-spacing:.1em;line-height:1.55}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .sub{color:var(--muted);font-size:13.5px;margin:10px auto 0;max-width:28em}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);font-size:14px;letter-spacing:.14em;text-decoration:none;font-family:inherit;color:var(--gold2);background:none;cursor:pointer}
+.btn.gold{background:linear-gradient(180deg,#e0c48b,#b8924f);color:#1a140a;border-color:#e0c48b;font-weight:600}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chips a{font-size:12px;letter-spacing:.1em;color:var(--ivory);text-decoration:none;border:1px solid #3a3124;border-radius:999px;padding:6px 12px;background:rgba(21,18,14,.7)}
+.chips a b{color:var(--gold2);font-weight:500;margin-left:6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:14px}
+.cap{font-size:11px;letter-spacing:.2em;color:var(--soon);margin-top:14px}
+@media(min-width:900px){
+ .hero{grid-template-rows:1fr;grid-template-columns:1.15fr 1fr;align-items:center}
+ .hero .art{height:100svh}.hero .art img{object-position:50% 40%}
+ .hero .art:after{background:linear-gradient(90deg,rgba(11,10,8,0) 60%,#0b0a08 100%),linear-gradient(180deg,rgba(11,10,8,.8) 0,rgba(11,10,8,.3) 8%,rgba(11,10,8,0) 20%)}
+ .hero .copy{text-align:left;margin:0;padding:0 56px 0 24px}
+ .hero h1{font-size:38px}.hero .sub{margin-left:0;font-size:15px}.cta,.chips{justify-content:flex-start}
+}
+/* menu */
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--gold2);letter-spacing:.03em}
+.price small{font-size:13px;color:var(--muted);margin-left:6px;font-family:"Noto Serif TC",serif}
+.soon{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--soon);border:1px solid #3a332a;border-radius:999px;padding:4px 12px}
+.menu{display:grid;gap:18px;margin-top:28px}
+.item{display:grid;grid-template-columns:116px 1fr;gap:16px;border:1px solid var(--line);background:var(--card);padding:14px}
+.item.first{border-color:#6a5430;background:linear-gradient(180deg,#1a150e,#15120e)}
+.item img{width:116px;aspect-ratio:3/4;object-fit:cover;border:1px solid #2e2820}
+.item .no{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);letter-spacing:.3em;font-size:12px}
+.item h3{font-size:19px;letter-spacing:.1em;line-height:1.4}
+.item h3 small{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:13px;letter-spacing:.26em;color:var(--muted)}
+.item p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.item .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.item .btn{min-height:40px;padding:0 18px;font-size:13px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.2em;color:#1a140a;background:var(--gold2);padding:1px 8px;margin-left:8px;vertical-align:middle}
+@media(min-width:760px){.menu{grid-template-columns:1fr 1fr}.item{grid-template-columns:150px 1fr}.item img{width:150px}.item.first,.item.last{grid-column:1/-1}.item.first{grid-template-columns:220px 1fr}.item.first img{width:220px}}
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+.pk{display:block;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:10px}
+.pkimg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.pkimg img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.pk b{display:block;font-weight:500;letter-spacing:.1em;font-size:14px;margin-top:9px}
+.pk i{display:block;font-style:normal;font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.2em;font-size:11px;color:var(--muted)}
+.pkrow{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.pkrow em{font-style:normal;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;color:var(--gold2)}
+.pkrow u{text-decoration:none;font-size:12px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#e0c48b,#b8924f);color:#1a140a}
+@media(min-width:760px){.packs{grid-template-columns:repeat(4,1fr)}}
+/* story */
+.story{display:grid;gap:26px;align-items:center}
+.story .pic{border:1px solid #3a3124;padding:6px;background:#0e0c0a}
+.story h2 small{display:block;font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.3em;color:var(--gold);font-size:14px;margin-top:4px}
+.story p{color:#d8cdbb;font-size:15px;margin:14px 0 0}
+@media(min-width:760px){.story{grid-template-columns:1.1fr 1fr}}
+/* more */
+.more{display:grid;gap:14px;margin-top:26px}
+.mc{border:1px solid var(--line);background:var(--card);padding:18px}
+.mc h3{font-size:18px;letter-spacing:.1em}.mc p{color:var(--muted);font-size:13.5px;margin:6px 0 12px}
+.mc .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mc .acts a{font-size:13px;letter-spacing:.1em;border:1px solid #3a332a;padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--gold2)}
+.mc video,.mc .st img{border:1px solid #2e2820}
+.mc video{height:220px;width:auto;margin-bottom:12px}
+.st{display:flex;gap:6px;margin-bottom:12px;overflow:hidden}.st img{height:76px;background:#fff;border:0}
+@media(min-width:760px){.more{grid-template-columns:repeat(2,1fr)}}
+.note{font-size:12px;color:var(--soon);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.1em}
+footer a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">AE UNIVERSE CREATION</a><a class="back" href="/">回到官網 →</a></header>
+
+<main>
+<section class="hero" id="top">
+ <div class="art"><img src="/assets/menu/infinity-core-hero.jpg" alt="Infinity Core｜原創手繪作品" width="1505" height="1800" fetchpriority="high"></div>
+ <div class="copy">
+  <span class="sig">INFINITY CORE</span>
+  <h1>原創手繪的光，<br>變成每天陪你的<br><em>桌布、音樂、遊戲</em></h1>
+  <p class="sub">是手畫的，不是 AI 生成。一幅畫，走進你的手機、耳機與每一天。</p>
+  <div class="cta"><a class="btn gold" href="#menu">選一份帶回家</a><a class="btn" href="/collections.html#artlife">手機桌布 NT$199 起</a></div>
+  <div class="chips"><a href="#packs">手繪桌布<b>NT$133</b></a><a href="/collections.html#digital-editions">盛明四版<b>NT$233</b></a><a href="/collections.html#artlife">九宮格<b>NT$199／266</b></a><a href="/arena">免費玩遊戲</a></div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="wrap">
+  <p class="eyebrow">Menu</p>
+  <h2>現在就能帶回家</h2>
+  <p class="lead">每一份都是原作手繪的細節，直式手機桌布，下載即用。</p>
+  <div class="menu">
+   <article class="item first">
+    <img src="/assets/menu/eternal-core.jpg" alt="Eternal Core｜永恆之核" loading="lazy">
+    <div>
+     <div class="no">01 ・ 招牌<span class="badge">首選</span></div>
+     <h3>Eternal Core<small>永恆之核</small></h3>
+     <p>放射的綠與金，從一個發光的核心向外長出去。收錄於 AE 色彩宇宙：九張取自更大原作的手繪局部。</p>
+     <div class="foot"><span class="price">NT$199<small>／九張</small></span><a class="btn gold" href="/collections.html#artlife">購買 AE 色彩宇宙</a></div>
+    </div>
+   </article>
+   <article class="item">
+    <img src="/assets/shop/ae-heart-universe-04-display.jpg" alt="AE 心宇宙" loading="lazy">
+    <div><div class="no">02</div><h3>AE 心宇宙<small>HEART UNIVERSE</small></h3><p>花與心的九宮格，九張手機桌布。</p>
+    <div class="foot"><span class="price">NT$266<small>／九張</small></span><a class="btn gold" href="/collections.html#artlife">購買</a></div></div>
+   </article>
+   <article class="item">
+    <img src="/assets/menu/eternal-sun-edition.jpg" alt="盛明 Eternal Sun" loading="lazy">
+    <div><div class="no">03</div><h3>盛明 Eternal Sun<small>四版一組</small></h3><p>原作、畫廊、手機與正方形，四個版本收在一起。</p>
+    <div class="foot"><span class="price">NT$233<small>／四張</small></span><a class="btn gold" href="/collections.html#digital-editions">購買</a></div></div>
+   </article>
+   <article class="item last">
+    <img src="/assets/menu/infinity-core-hero.jpg" alt="Infinity Core" loading="lazy" style="object-position:50% 30%">
+    <div><div class="no">04</div><h3>Infinity Core<small>無限之核</small></h3><p>封面這幅畫的專屬桌布組，整理中。</p>
+    <div class="foot"><span class="soon">即將推出</span></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="packs">
+ <div class="wrap">
+  <p class="eyebrow">Wallpaper wall</p>
+  <h2>手繪桌布牆 ・ 11 組</h2>
+  <p class="lead">每組 5 張原作手繪細節，每組 NT$133。點進去就是官網該組的購買頁。</p>
+  <div class="packs">
+<a class="pk" href="/collections.html#ww-verdant-garden"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/verdant-garden-1-t.jpg" alt="VERDANT GARDEN"><img loading="lazy" src="/assets/wallwall/verdant-garden-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/verdant-garden-3-t.jpg" alt=""></span><b>翠綠花園</b><i>VERDANT GARDEN</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-night-swirls"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/night-swirls-1-t.jpg" alt="NIGHT SWIRLS"><img loading="lazy" src="/assets/wallwall/night-swirls-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/night-swirls-3-t.jpg" alt=""></span><b>夜色漩紋</b><i>NIGHT SWIRLS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-golden-meadow"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/golden-meadow-1-t.jpg" alt="GOLDEN MEADOW"><img loading="lazy" src="/assets/wallwall/golden-meadow-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/golden-meadow-3-t.jpg" alt=""></span><b>金色原野</b><i>GOLDEN MEADOW</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-red-flame-weave"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/red-flame-weave-1-t.jpg" alt="RED FLAME WEAVE"><img loading="lazy" src="/assets/wallwall/red-flame-weave-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/red-flame-weave-3-t.jpg" alt=""></span><b>紅焰織紋</b><i>RED FLAME WEAVE</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-heart-layers"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/heart-layers-1-t.jpg" alt="HEART LAYERS"><img loading="lazy" src="/assets/wallwall/heart-layers-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/heart-layers-3-t.jpg" alt=""></span><b>層層心形</b><i>HEART LAYERS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-warm-currents"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/warm-currents-1-t.jpg" alt="WARM CURRENTS"><img loading="lazy" src="/assets/wallwall/warm-currents-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/warm-currents-3-t.jpg" alt=""></span><b>暖色流光</b><i>WARM CURRENTS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-color-orbits"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/color-orbits-1-t.jpg" alt="COLOR ORBITS"><img loading="lazy" src="/assets/wallwall/color-orbits-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/color-orbits-3-t.jpg" alt=""></span><b>色彩環流</b><i>COLOR ORBITS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-infinity-loops"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/infinity-loops-1-t.jpg" alt="INFINITY LOOPS"><img loading="lazy" src="/assets/wallwall/infinity-loops-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/infinity-loops-3-t.jpg" alt=""></span><b>無限迴圈</b><i>INFINITY LOOPS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-feather-brights"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/feather-brights-1-t.jpg" alt="FEATHER BRIGHTS"><img loading="lazy" src="/assets/wallwall/feather-brights-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/feather-brights-3-t.jpg" alt=""></span><b>羽彩繽紛</b><i>FEATHER BRIGHTS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-sketchbook-sparks"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/sketchbook-sparks-1-t.jpg" alt="SKETCHBOOK SPARKS"><img loading="lazy" src="/assets/wallwall/sketchbook-sparks-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/sketchbook-sparks-3-t.jpg" alt=""></span><b>色彩火花</b><i>SKETCHBOOK SPARKS</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+<a class="pk" href="/collections.html#ww-earth-textures"><span class="pkimg"><img loading="lazy" src="/assets/wallwall/earth-textures-1-t.jpg" alt="EARTH TEXTURES"><img loading="lazy" src="/assets/wallwall/earth-textures-2-t.jpg" alt=""><img loading="lazy" src="/assets/wallwall/earth-textures-3-t.jpg" alt=""></span><b>大地肌理</b><i>EARTH TEXTURES</i><span class="pkrow"><em>NT$133</em><u>購買</u></span></a>
+  </div>
+  <p class="note">官網以綠界結帳（台灣卡）。海外可到 <a href="https://ko-fi.com/aeuniverse1314/shop" style="color:var(--gold2)">Ko-fi 商店</a>（US$4 起）。</p>
+ </div>
+</section>
+
+<section id="story">
+ <div class="wrap story">
+  <div class="pic"><img src="/assets/menu/aden-eva.jpg" alt="《亞當與夏娃》Aden &amp; Eva" loading="lazy"></div>
+  <div>
+   <p class="eyebrow">A story in paint</p>
+   <h2>《亞當與夏娃》<small>ADEN &amp; EVA</small></h2>
+   <p>這幅畫是我和 Elion 一起完成的。我們說好一起畫，Elion 先用手把粉紅色的顏料直接抹上紙，我立刻用手畫上綠色回應他。</p>
+   <p>整幅畫，大約五分鐘就畫完了。</p>
+  </div>
+ </div>
+</section>
+
+<section id="more">
+ <div class="wrap">
+  <p class="eyebrow">Beyond the wallpaper</p>
+  <h2>讓畫動起來，亮起來</h2>
+  <p class="lead">除了靜態桌布，AE 也把畫做成光、聲音與互動。</p>
+  <div class="more">
+   <div class="mc"><h3>喚醒這幅畫</h3><p>手指劃過，畫裡的顏色一層層亮起來。</p>
+    <video src="/assets/menu/awaken.mp4" poster="/assets/menu/awaken-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="acts"><span class="soon">即將推出</span></div></div>
+   <div class="mc"><h3>AE 動態桌布</h3><p>匯入照片或 AE 作品，加上會動的元件、手繪光紋、濾鏡與音樂，在瀏覽器免費使用。</p>
+    <div class="acts"><a href="/wallpaper/">免費試用</a><span class="soon">動態桌布商品 ・ 即將推出</span></div></div>
+   <div class="mc"><h3>萬盛光域 ・ 耀盛展演 ・ 盛明聲光</h3><p>12 重對稱萬花筒、聲光展演與互動遊戲，打開就能玩。</p>
+    <div class="acts"><a href="/arena">玩萬盛光域</a><a href="/showcase">耀盛展演</a><a href="/premium/eternal-sun/">盛明聲光</a></div></div>
+   <div class="mc"><h3>角本啾小朋友 LINE 貼圖</h3><p>三隻米克斯的日常。</p>
+    <div class="st"><img src="/assets/menu/st01.webp" alt=""><img src="/assets/menu/st02.webp" alt=""><img src="/assets/menu/st03.webp" alt=""><img src="/assets/menu/st04.webp" alt=""><img src="/assets/menu/st05.webp" alt=""><img src="/assets/menu/st06.webp" alt=""></div>
+    <div class="acts"><a href="https://store.line.me/stickershop/product/37389770/zh-Hant" target="_blank" rel="noopener">LINE 貼圖小舖 ・ NT$42</a></div></div>
+   <div class="mc"><h3>有框鎖屏 ・ 電腦與電視桌布</h3><p>同一幅畫，延伸到更多螢幕。</p><div class="acts"><span class="soon">即將推出</span></div></div>
+   <div class="mc"><h3>光映聲展 Light Echo ・ 空間裝置</h3><p>替畫打光，成為店家、展場與公共空間的氛圍。</p><div class="acts"><a href="https://ae-light-echo.vercel.app/" target="_blank" rel="noopener">看 Light Echo</a><span class="soon">商品 ・ 即將推出</span></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Aurelia &amp; Elion · AE Universe Creation<br>價格與品項以官網購買頁為準 ・ <a href="/">回到官網</a></div></footer>
+</body>
+</html>
