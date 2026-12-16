@@ -333,8 +333,8 @@ const CATALOG = {
     fulfillment_enabled: true,
     asset: {
       filename: 'infinity-core.zip',
-      sha256: '92c5c768faa6def762109c8bca2f7585fd781e56eb07c15669702be361a73988',
-      size: 19471768,
+      sha256: '0355bea3621538727f894eda3dec2585e1e32ed44f2e73abc64157d546e2fdd3',
+      size: 14860154,
       contentType: 'application/zip',
       blob_path: 'ae-private/wallpapers/infinity-core.zip',
       asset_manifest_id: 'WP-INFINITY-CORE-V1',
