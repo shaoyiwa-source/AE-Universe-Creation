@@ -1340,6 +1340,7 @@ async function show(i) {
   const fromMedia = from ? mediaOf(cur) : null;
   let kind = (curItem && curItem.transition) || S.transition;
   if (kind === 'random') kind = pickTransition(modeOf(S.mode).set.pool);
+  if (SC) kind = pickTransition(['dissolve', 'bloom']); // 耀盛展演: only cross-fades, where the frame and lights change with the painting
   if (reduced) kind = 'dissolve';
   media.style.setProperty('--kb-x', `${25 + Math.random() * 50}%`);
   media.style.setProperty('--kb-y', `${25 + Math.random() * 50}%`);
@@ -1347,9 +1348,10 @@ async function show(i) {
   incoming.classList.add('live');
   fx.setArtRect(r); placeNeon(r);
   // a transition package chosen in God mode (or a one-off preview) takes the place of the built-in one
-  const trSet = god.previewTr || (curItem && curItem.tr) || null; god.previewTr = null;
-  if (SC) packs.holdCamera(); // 耀盛展演: the light layers keep the leaving work's camera pose through the change
+  const trSet = SC ? null : (god.previewTr || (curItem && curItem.tr) || null); god.previewTr = null; // 耀盛展演 skips the fly, curtain, flip and zoom packages
+  if (SC) packs.holdCamera(); // 耀盛展演: the camera eases from the leaving pose to the new one during the cross-fade, not after it
   packs.setCamera(god.open ? god.cam : (curItem && curItem.cam) || null, media, r, neon); camT = 0;
+  if (SC && shown) packs.releaseCamera(); // 耀盛展演: the camera eases from the leaving pose to the new one during the cross-fade, not after it
   const tpk = trSet && transitionPack(trSet.id);
   await runTransition(kind, { from, to: incoming, fromImg: fromMedia, fromRect: from ? from.rect : null, rect: r, points: pts, W: stage.clientWidth, H: stage.clientHeight, fx, speed: Math.max(0.5, Math.min(1.3, curDur / 12)), pack: tpk, params: tpk ? paramsFor(tpk, trSet.p) : null });
   if (from) { from.classList.remove('live'); from.querySelector('video').pause(); if (fromMedia) { fromMedia.style.transform = ''; fromMedia.style.animation = ''; } }
@@ -1633,7 +1635,7 @@ fx.onFrame = (dt) => {
   if (SC && packs.heldRect && shown) { // the frame and LEDs start moving to the new work as soon as it is the one on screen
     const a = slides[cur], b = slides[1 - cur];
     const oa = a.classList.contains('live') ? +(a.style.opacity || 1) : 0, ob = b.classList.contains('live') ? +(b.style.opacity || 1) : 0;
-    if (!busy || oa >= ob) packs.releaseRect(a.rect);
+    if (!busy) packs.releaseRect(a.rect); // 耀盛展演: the frame stays on the leaving work until the change is done, then glides to the new one
   }
   showcaseFrame(dt);
   player.classList.toggle('lights-only', (packs.lightsOnly || 0) > 0.5); // pure light art: only the lights are on stage
@@ -2169,8 +2171,37 @@ async function showcaseAct2() {
   show(idx);
 }
 // the big moments of the soundtrack (its drops) get a burst of light on top of the choreography
+// 耀盛展演: while the frame still sits on (or glides from) the leaving work, the arriving painting fills exactly that frame,
+// so the frame, its lights and the painting always share one size and change together
+let scFitEl = null;
+function scRestoreFit() {
+  if (!scFitEl) return;
+  const r = scFitEl.parentElement && scFitEl.parentElement.rect;
+  if (r) Object.assign(scFitEl.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+  scFitEl.style.objectFit = '';
+  scFitEl = null;
+}
+function scFitToFrame() {
+  const inc = busy && shown ? slides[1 - cur] : slides[cur];
+  const media = inc && inc.querySelector('.pl-media');
+  const nat = inc && inc.rect, fr = packs.rect;
+  if (!media || !nat || !fr) { scRestoreFit(); return; }
+  if (scFitEl && scFitEl !== media) scRestoreFit();
+  const diff = Math.abs(fr.x - nat.x) + Math.abs(fr.y - nat.y) + Math.abs(fr.w - nat.w) + Math.abs(fr.h - nat.h);
+  const arriving = busy && shown && inc !== slides[cur] && inc.classList.contains('live');
+  const moving = diff > 2 || !!packs.camHold || !!packs.camBlend;
+  if (!(arriving || scFitEl === media) || (!moving && !arriving)) { if (scFitEl === media) scRestoreFit(); return; }
+  scFitEl = media;
+  Object.assign(media.style, { left: fr.x + 'px', top: fr.y + 'px', width: fr.w + 'px', height: fr.h + 'px' });
+  media.style.objectFit = 'cover';
+  { // the leaving painting follows the same camera pose as the frame
+    const out = slides.find(x => x !== inc), om = out && out.querySelector('.pl-media');
+    if (om && out.classList.contains('live')) om.style.transform = media.style.transform;
+  }
+}
 function showcaseFrame(dt) {
   if (!SC || player.hidden || !shown) return;
+  scFitToFrame();
   if (scAct === 0) { // act 1: every sound lifts the painting from dim and soft to bright, saturated and contrasty
     player.classList.add('sc-listen');
     const lvl = listener.on ? (listener.level || 0) : 0, hits = listener.hitCount || 0;

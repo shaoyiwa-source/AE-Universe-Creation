@@ -90,7 +90,7 @@ export class PackHost {
   }
   // showcase: keep the frame and LEDs on the leaving work while it is still on screen; move to the new place afterwards
   holdRect() { const from = this.rect; if (from) { this.glide = { from: { ...from }, to: { ...from }, at: performance.now(), ms: 1, hold: true }; this.heldRect = true; } }
-  releaseRect(r) { if (!this.heldRect) return; this.heldRect = false; this.glide = null; const to = r || this.alive.rect; if (to) this.glideTo(to, 1100); }
+  releaseRect(r) { if (!this.heldRect) return; this.heldRect = false; const held = this.glide && this.glide.hold ? { ...this.glide.to } : null; this.glide = null; const to = r || this.alive.rect; if (held && to) this.glide = { from: held, to: { ...to }, at: performance.now(), ms: 1100 }; else if (to) this.glideTo(to, 1100); } // glide from the held place, not from wherever the player already is
   glideTo(r, ms = 1200) { const from = this.rect; if (from && r) this.glide = { from: { ...from }, to: { ...r }, at: performance.now(), ms }; }
   get front() { return this.alive.fx; }
   get back() { return this.alive.bx; }
