@@ -22,8 +22,8 @@
 const FRAME = (style, extra = {}) => ({ id: 'frame', p: { style, width: 0.03, wash: 0.6, halo: 'warm', lamp: true, music: true, ...extra } });
 const BEAT_FRAME = (style) => FRAME(style, { halo: 'beat', lamp: false, wash: 0.75 });
 // LEDs on the frame, dancing to the music: the painting's own colours (with taste); full rainbow only at the drops
-const DANCE = { layout: 'frame', around: 'work', pattern: 'dance', colors: 'gold', count: 50, size: 2, glow: 0.3, speed: 0.35, bright: 0.6, sound: true, stage: 'with' };
-const DROP = { ...DANCE, bright: 0.72, glow: 0.38, size: 2.5 };
+const DANCE = { layout: 'frame', around: 'work', pattern: 'dance', colors: 'goldmix', count: 64, size: 3.2, glow: 0.4, speed: 0.45, bright: 0.7, sound: true, stage: 'with' };
+const DROP = { ...DANCE, bright: 0.8, glow: 0.48, size: 3.8 };
 // light floating near and far around the painting
 // phones draw fewer floating lights: lighter on the battery and less heat
 const PHONE = typeof window !== 'undefined' && Math.min(window.innerWidth, window.innerHeight) < 600;

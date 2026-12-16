@@ -1319,7 +1319,7 @@ async function show(i) {
   const ok = await loadInto(nextSlot, work);
   if (!ok) { busy = false; if (list.length > 1) { list.splice(i, 1); idx = i % list.length; buildStrip(); return show(idx); } return; }
   const r = placeSlide(nextSlot);
-  packs.glideTo(r); // frames and LEDs that carry on move to the new work as it arrives
+  if (SC && shown) packs.holdRect(); else packs.glideTo(r); // frames and LEDs that carry on move to the new work as it arrives
   const media = mediaOf(nextSlot);
   curItem = itemOf(work.id);
   curDur = (curItem && curItem.duration) || S.interval;
@@ -1348,11 +1348,13 @@ async function show(i) {
   fx.setArtRect(r); placeNeon(r);
   // a transition package chosen in God mode (or a one-off preview) takes the place of the built-in one
   const trSet = god.previewTr || (curItem && curItem.tr) || null; god.previewTr = null;
+  if (SC) packs.holdCamera(); // 耀盛展演: the light layers keep the leaving work's camera pose through the change
   packs.setCamera(god.open ? god.cam : (curItem && curItem.cam) || null, media, r, neon); camT = 0;
   const tpk = trSet && transitionPack(trSet.id);
   await runTransition(kind, { from, to: incoming, fromImg: fromMedia, fromRect: from ? from.rect : null, rect: r, points: pts, W: stage.clientWidth, H: stage.clientHeight, fx, speed: Math.max(0.5, Math.min(1.3, curDur / 12)), pack: tpk, params: tpk ? paramsFor(tpk, trSet.p) : null });
   if (from) { from.classList.remove('live'); from.querySelector('video').pause(); if (fromMedia) { fromMedia.style.transform = ''; fromMedia.style.animation = ''; } }
   cur = nextSlot; shown = true; elapsed = 0; busy = false;
+  if (SC) packs.releaseCamera();
   wakeAlive();
   if (god.open) godLoad(); else applyChoreo();
   const nx = list[(i + 1) % list.length];
@@ -1378,7 +1380,8 @@ function go(dir) {
 function jump(n) {
   if (busy) { pending = { to: n }; return; }
   if (n === idx || n < 0 || n >= list.length) return;
-  idx = n; elapsed = 0; show(idx);
+  idx = n; if (!SC) elapsed = 0; // a showcase keeps the leaving camera running while the next work loads (no snap back to its start pose)
+  show(idx);
 }
 // Put the title in the dark margin around the artwork (below it, or beside it); overlay only when the work fills the screen
 function positionCaption(r) {
@@ -1627,10 +1630,15 @@ fx.onFrame = (dt) => {
   alive.frame(dt, playing);
   hearOwnMusic(dt);
   packs.frame(dt);
+  if (SC && packs.heldRect && shown) { // the frame and LEDs start moving to the new work as soon as it is the one on screen
+    const a = slides[cur], b = slides[1 - cur];
+    const oa = a.classList.contains('live') ? +(a.style.opacity || 1) : 0, ob = b.classList.contains('live') ? +(b.style.opacity || 1) : 0;
+    if (!busy || oa >= ob) packs.releaseRect(a.rect);
+  }
   showcaseFrame(dt);
   player.classList.toggle('lights-only', (packs.lightsOnly || 0) > 0.5); // pure light art: only the lights are on stage
   // manual paging: the camera plays its move once and holds; God mode loops it; otherwise it follows the work's time
-  if (packs.cam && shown) { const manual = S.advance === 'manual'; if (god.open || (manual && playing)) camT += dt; packs.cameraFrame(god.open ? (camT % curDur) / curDur : manual ? Math.min(1, camT / curDur) : elapsed / curDur); }
+  if ((packs.cam || (packs.camBlend && packs.camBlend.none)) && shown) { const manual = S.advance === 'manual'; if (god.open || (manual && playing)) camT += dt; packs.cameraFrame(god.open ? (camT % curDur) / curDur : manual ? Math.min(1, camT / curDur) : elapsed / curDur); }
   // while the camera is close or at an angle, the title steps aside (like a documentary); it returns with the whole
   const cp = packs.camPose; player.classList.toggle('cam-close', !!cp && (cp.s > 1.12 || Math.abs(cp.ry) > 6 || Math.abs(cp.rx) > 6));
   if (listener.on) {
@@ -1781,6 +1789,7 @@ player.addEventListener('pointerdown', (e) => {
   sound.ensure(); if (playing && S.music !== 'none' && !player.classList.contains('muted')) sound.nudgeTrack(); // a touch brings a stopped track back
   const hit = fx.pointerDown(x, y);
   if (hit.seed) sound.chime(x / r.width, y / r.height, true);
+  else if (SC) { const was = sound.chimeOn; sound.chimeOn = true; sound.chime(x / r.width, y / r.height, false); sound.chimeOn = was; } // 耀盛展演: a touch on the painting answers with a soft chime
   else if (S.interact.ripple || S.interact.chime) sound.chime(x / r.width, y / r.height, false);
 });
 player.addEventListener('pointermove', (e) => {
