@@ -153,6 +153,21 @@
       "permanent": false
     },
     {
+      "source": "/13th-light",
+      "destination": "/13th-light/",
+      "permanent": false
+    },
+    {
+      "source": "/player/eternal-sun",
+      "destination": "/player/eternal-sun/",
+      "permanent": false
+    },
+    {
+      "source": "/premium/eternal-sun",
+      "destination": "/premium/eternal-sun/",
+      "permanent": false
+    },
+    {
       "source": "/art-wall.html",
       "destination": "/art-wall",
       "permanent": false
