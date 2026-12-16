@@ -1,6 +1,8 @@
 /* AE 點亮 · level 1 */
 (function () {
   'use strict';
+  let SEED = 1;
+  function rnd() { SEED = (SEED + 0x6D2B79F5) | 0; let t = SEED; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   const CFG = {
     src: 'painting.jpg',
     heart: { x: 0.6, y: 0.34 },
@@ -118,11 +120,13 @@
       this.blooms = []; this.parts = []; this.full = 0; this.dirty = true;
       this.grid = new Float32Array(CFG.gw * CFG.gh);
     }
-    addLight(nx, ny, s, quiet) {
-      const r = (0.055 + Math.random() * 0.06) * (s || 1);
-      const sa = Math.random() * 6.283, sd = Math.random() * 0.035;
+    addLight(nx, ny, s, quiet, seed) {
+      if (seed !== undefined) SEED = seed; else seed = (Math.random() * 4294967296) >>> 0;
+      const r = (0.075 + rnd() * 0.045) * (s || 1);
+      const sa = rnd() * 6.283, sd = rnd() * 0.02;
       nx += Math.cos(sa) * sd; ny += Math.sin(sa) * sd * 9 / 16;
-      this.blooms.push({ x: nx, y: ny, r, age: 0, life: 1.4 + Math.random() * 0.9, col: sampleColor(nx, ny), v: BLOBS[(Math.random() * BLOBS.length) | 0], a: 0.75 + Math.random() * 0.5 });
+      this.blooms.push({ x: nx, y: ny, r, age: 0, life: 0.75 + rnd() * 0.45, col: sampleColor(nx, ny), v: BLOBS[(rnd() * BLOBS.length) | 0], a: 0.85 + rnd() * 0.4 });
+      this.lastSeed = seed;
       // grid (coverage), in painting-width units
       const gw = CFG.gw, gh = CFG.gh, aspect = CFG.maskH / CFG.maskW;
       const cx = nx * gw, cy = ny * gh, rr = r * gw * 1.05;
@@ -133,11 +137,11 @@
           if (d < 1) this.grid[y * gw + x] += (1 - d) * 0.5;
         }
       if (!quiet && this.parts.length < 420) {
-        const n = 2 + (Math.random() * 2 | 0);
+        const n = 2 + (rnd() * 2 | 0);
         for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2, v = 0.02 + Math.random() * 0.05;
+          const a = rnd() * Math.PI * 2, v = 0.02 + rnd() * 0.05;
           this.parts.push({ x: nx, y: ny, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6 - 0.035, age: 0,
-            life: 1.1 + Math.random() * 1.4, size: 0.008 + Math.random() * 0.016, col: this.blooms[this.blooms.length - 1].col, ph: Math.random() * 6.28 });
+            life: 1.1 + rnd() * 1.4, size: 0.008 + rnd() * 0.016, col: this.blooms[this.blooms.length - 1].col, ph: rnd() * 6.28 });
         }
       }
     }
@@ -156,7 +160,7 @@
           const b = this.blooms[i]; b.age += dt;
           const p = Math.min(1, b.age / b.life);
           const rad = b.r * MW * (0.3 + 0.7 * ease(p));
-          mg.globalAlpha = Math.min(1, (0.05 * (1 - p) + 0.006) * k * b.a);
+          mg.globalAlpha = Math.min(1, (0.075 * (1 - p) + 0.01) * k * b.a);
           mg.drawImage(b.v, b.x * MW - rad, b.y * MH - rad, rad * 2, rad * 2);
           if (p >= 1) this.blooms.splice(i, 1);
         }
@@ -321,7 +325,7 @@
     if (p.x < -0.05 || p.x > 1.05 || p.y < -0.05 || p.y > 1.05) return;
     const t = (ts - playT0) / 1000;
     scene.addLight(p.x, p.y);
-    log.push([p.x, p.y, t]);
+    log.push([p.x, p.y, t, scene.lastSeed]);
     S.energy = Math.min(1, S.energy + 0.06);
   }
   function trace(p, ts) {
@@ -429,7 +433,7 @@
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now; t += dt; st.t += dt; st.dt = dt;
       const target = Math.min(1, t / CFG.replay) * tEnd;
       let added = 0;
-      while (li < log.length && log[li][2] <= target) { rs.addLight(log[li][0], log[li][1], 1, (li & 1) === 1); li++; added++; }
+      while (li < log.length && log[li][2] <= target) { rs.addLight(log[li][0], log[li][1], 1, (li & 1) === 1, log[li][3]); li++; added++; }
       if (added) { st.energy = Math.min(1, st.energy + 0.05 * added); chimeGate += dt; if (chimeGate > 0.14) { chimeGate = 0; Sound.chime(log[li - 1][1]); } }
       st.energy = Math.max(0, st.energy - dt * 0.8);
       st.progress = li / Math.max(1, log.length);
@@ -439,7 +443,7 @@
       rg.globalCompositeOperation = 'source-over'; rg.globalAlpha = 1;
       rg.fillStyle = '#030308'; rg.fillRect(0, 0, RW, RH);
       rs.render(rg, R, st, true);
-      if (t < total) requestAnimationFrame(tick);
+      if (t < total || (rs.blooms.length && t < total + 0.9)) requestAnimationFrame(tick);
       else {
         S.phase = 'reward';
         if (recorder && recorder.state !== 'inactive') recorder.stop();
