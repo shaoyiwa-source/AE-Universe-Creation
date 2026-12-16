@@ -88,7 +88,10 @@ export default {
             const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R = Math.hypot(r.w, r.h) * 0.62;
             const g = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
             g.addColorStop(0, `rgba(255,214,140,${(0.05 + 0.05 * breathe + 0.04 * lift) * k})`); g.addColorStop(1, 'rgba(255,200,120,0)');
-            ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+            ctx.fillStyle = g;
+            // only outside the painting: the gradient's inner colour must never lie over the picture itself
+            const ring = new Path2D(); ring.rect(cx - R, cy - R, R * 2, R * 2); ring.rect(r.x, r.y, r.w, r.h);
+            ctx.fill(ring, 'evenodd');
           }
           for (let i = 0; i < nc; i++) {
             const side = i % 4; // 0 left, 1 right, 2 top, 3 bottom

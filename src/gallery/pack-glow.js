@@ -21,7 +21,9 @@ export default {
           const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R2 = Math.hypot(r.w, r.h) * 0.66 * (0.9 + 0.1 * rise), inner = Math.hypot(r.w, r.h) * 0.5;
           const g2 = ctx.createRadialGradient(cx, cy, inner, cx, cy, R2);
           g2.addColorStop(0, `rgba(255,226,150,${0.28 * a})`); g2.addColorStop(1, 'rgba(240,180,70,0)');
-          ctx.fillStyle = g2; ctx.fillRect(cx - R2, cy - R2, R2 * 2, R2 * 2);
+          ctx.fillStyle = g2;
+          const ring = new Path2D(); ring.rect(cx - R2, cy - R2, R2 * 2, R2 * 2); ring.rect(r.x, r.y, r.w, r.h); // bloom stays off the painting
+          ctx.fill(ring, 'evenodd');
           ctx.restore();
           return t < life + 1.3;
         }
