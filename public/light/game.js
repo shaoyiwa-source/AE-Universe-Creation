@@ -8,7 +8,7 @@
     gw: 36, gh: 64,
     maskW: 270, maskH: 480,
     step: 0.028,           // stamp spacing, fraction of painting width
-    replay: 3.4, finale: 2.2, hold: 1.8,
+    replay: 3.4, finale: 2.2, hold: 1.6,
     recW: 1080, recH: 1920
   };
   const $ = (s) => document.querySelector(s);
@@ -442,7 +442,8 @@
       if (t < total) requestAnimationFrame(tick);
       else {
         S.phase = 'reward';
-        rc.toBlob((b) => { rec.png = b; if (recorder && recorder.state !== 'inactive') recorder.stop(); else ready(); }, 'image/png');
+        if (recorder && recorder.state !== 'inactive') recorder.stop();
+        rc.toBlob((b) => { rec.png = b; if (!recorder || rec.video) ready(); }, 'image/png');
         loopIdle();
       }
     }
