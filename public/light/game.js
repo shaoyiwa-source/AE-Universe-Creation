@@ -108,6 +108,9 @@
       this.mask = mk(CFG.maskW, CFG.maskH);
       this.mg = this.mask.getContext('2d');
       this.lit = mk(W, H); this.lg = this.lit.getContext('2d');
+      // softened reveal: the mask is blurred once, so edges spread like a brush instead of ending in bands
+      this.soft = mk(CFG.maskW, CFG.maskH); this.sg = this.soft.getContext('2d');
+      this.canBlur = typeof this.sg.filter === 'string';
       const bw = Math.round(W / 10), bh = Math.round(H / 10);
       const tmp = mk(W / 4, H / 4); tmp.getContext('2d').drawImage(this.paint, 0, 0, tmp.width, tmp.height);
       this.bloomSrc = mk(bw, bh); this.bloomSrc.getContext('2d').drawImage(tmp, 0, 0, bw, bh);
@@ -122,7 +125,7 @@
     }
     addLight(nx, ny, s, quiet, seed) {
       if (seed !== undefined) SEED = seed; else seed = (Math.random() * 4294967296) >>> 0;
-      const r = (0.075 + rnd() * 0.045) * (s || 1);
+      const r = (0.115 + rnd() * 0.04) * (s || 1);
       const sa = rnd() * 6.283, sd = rnd() * 0.02;
       nx += Math.cos(sa) * sd; ny += Math.sin(sa) * sd * 9 / 16;
       this.blooms.push({ x: nx, y: ny, r, age: 0, life: 0.75 + rnd() * 0.45, col: sampleColor(nx, ny), v: BLOBS[(rnd() * BLOBS.length) | 0], a: 0.85 + rnd() * 0.4 });
@@ -160,7 +163,7 @@
           const b = this.blooms[i]; b.age += dt;
           const p = Math.min(1, b.age / b.life);
           const rad = b.r * MW * (0.3 + 0.7 * ease(p));
-          mg.globalAlpha = Math.min(1, (0.075 * (1 - p) + 0.01) * k * b.a);
+          mg.globalAlpha = Math.min(1, (0.16 * (1 - p) + 0.02) * k * b.a);
           mg.drawImage(b.v, b.x * MW - rad, b.y * MH - rad, rad * 2, rad * 2);
           if (p >= 1) this.blooms.splice(i, 1);
         }
@@ -173,19 +176,37 @@
         if (q.age > q.life) this.parts.splice(i, 1);
       }
     }
+    softMask() {
+      const sg = this.sg;
+      sg.globalCompositeOperation = 'source-over'; sg.globalAlpha = 1;
+      sg.clearRect(0, 0, CFG.maskW, CFG.maskH);
+      if (this.canBlur) {
+        sg.filter = 'blur(2.2px)';
+        sg.drawImage(this.mask, 0, 0);
+        // second pass lifts the feathered fringe so the body of a stroke stays full
+        sg.globalCompositeOperation = 'lighter';
+        sg.drawImage(this.mask, 0, 0);
+        sg.globalCompositeOperation = 'source-over';
+        sg.filter = 'none';
+      } else {
+        sg.drawImage(this.mask, 0, 0);
+      }
+      return this.soft;
+    }
     compose() {
       if (!this.dirty) return;
+      const m = this.softMask();
       const lg = this.lg, W = this.W, H = this.H;
       lg.globalCompositeOperation = 'source-over'; lg.globalAlpha = 1;
       lg.clearRect(0, 0, W, H);
       lg.drawImage(this.paint, 0, 0);
       lg.globalCompositeOperation = 'destination-in';
-      lg.drawImage(this.mask, 0, 0, W, H);
+      lg.drawImage(m, 0, 0, W, H);
       if (this.full > 0) { lg.globalCompositeOperation = 'source-over'; lg.globalAlpha = this.full; lg.drawImage(this.paint, 0, 0); lg.globalAlpha = 1; }
       const bg = this.bg, bw = this.bloom.width, bh = this.bloom.height;
       bg.globalCompositeOperation = 'source-over'; bg.clearRect(0, 0, bw, bh);
       bg.drawImage(this.bloomSrc, 0, 0);
-      bg.globalCompositeOperation = 'destination-in'; bg.drawImage(this.mask, 0, 0, bw, bh);
+      bg.globalCompositeOperation = 'destination-in'; bg.drawImage(m, 0, 0, bw, bh);
       if (this.full > 0) { bg.globalCompositeOperation = 'source-over'; bg.globalAlpha = this.full; bg.drawImage(this.bloomSrc, 0, 0); bg.globalAlpha = 1; }
       lg.globalCompositeOperation = 'source-over';
       this.dirty = false;
@@ -211,6 +232,7 @@
       const sp = clip ? 0 : rect.w * 0.03;
       g.drawImage(this.bloom, rect.x - sp, rect.y - sp, rect.w + sp * 2, rect.h + sp * 2);
       g.restore(); g.save();
+      if (clip) { g.beginPath(); g.rect(rect.x, rect.y, rect.w, rect.h); g.clip(); }
       g.globalCompositeOperation = 'lighter';
       const em = Math.min(1, 40 / Math.max(1, this.blooms.length));
       // fresh light: a warm emission where paint is just blooming
@@ -368,7 +390,7 @@
     if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
   }
 
-  let lastTs = performance.now();
+  let lastTs = performance.now(), loopRunning = true;
   function frame(ts) {
     const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
     S.t += dt; S.dt = dt; S.energy = Math.max(0, S.energy - dt * 0.8);
@@ -389,15 +411,16 @@
       g.fillStyle = '#030308'; g.fillRect(0, 0, cv.width, cv.height);
       scene.render(g, rect, S, S.frame > 0);
     }
+    if (S.phase === 'replay' || S.phase === 'reward') { loopRunning = false; return; }
     requestAnimationFrame(frame);
   }
 
   /* ---------- reward: replay the player's own scene at 1080×1920 and capture it ---------- */
-  const rec = { canvas: null, video: null, png: null, mime: '', ext: '' };
+  const rec = { canvas: null, video: null, png: null, mime: '', ext: '', audio: false };
   function pickMime() {
     if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
     const list = [['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'mp4'], ['video/mp4;codecs=avc1', 'mp4'], ['video/mp4', 'mp4'], ['video/webm;codecs=vp9,opus', 'webm'], ['video/webm;codecs=vp8,opus', 'webm'], ['video/webm', 'webm']];
-    for (const [m, ext] of list) { try { if (MediaRecorder.isTypeSupported(m)) return { m, ext }; } catch (e) {} }
+    for (const [m, ext] of list) { try { if (MediaRecorder.isTypeSupported(m)) return { m, ext, aac: /mp4a/.test(m) }; } catch (e) {} }
     return null;
   }
   function beginReward() {
@@ -417,7 +440,9 @@
     if (mm) {
       try {
         const stream = rc.captureStream(30);
-        if (Sound.rec) Sound.rec.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+        const wantAudio = mm.ext === 'webm' || mm.aac;
+        rec.audio = false;
+        if (wantAudio && Sound.rec) Sound.rec.stream.getAudioTracks().forEach((tr) => { stream.addTrack(tr); rec.audio = true; });
         recorder = new MediaRecorder(stream, { mimeType: mm.m, videoBitsPerSecond: 8000000 });
         recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
         recorder.onstop = () => {
@@ -448,20 +473,8 @@
         S.phase = 'reward';
         if (recorder && recorder.state !== 'inactive') recorder.stop();
         rc.toBlob((b) => { rec.png = b; if (!recorder || rec.video) ready(); }, 'image/png');
-        loopIdle();
+        // reward screen stays still: no idle redraw loop, so the phone can rest
       }
-    }
-    function loopIdle() { // keep the frame alive (breathing glow, shimmer) after capture
-      let p2 = performance.now();
-      (function idle(now) {
-        if (S.phase !== 'reward') return;
-        const dt = Math.min(0.05, (now - p2) / 1000); p2 = now; st.t += dt;
-        if (Math.random() < 0.35) rs.addLight(Math.random(), Math.random(), 0.4);
-        rs.step(dt);
-        rg.globalCompositeOperation = 'source-over'; rg.fillStyle = '#030308'; rg.fillRect(0, 0, RW, RH);
-        rs.render(rg, R, st, true);
-        requestAnimationFrame(idle);
-      })(p2);
     }
     requestAnimationFrame(tick);
   }
@@ -490,11 +503,13 @@
 
   IMG = new Image();
   IMG.decoding = 'async';
+  IMG.onerror = () => { document.body.classList.add('loaded'); const l = $('#loading'); if (l) l.remove(); };
   IMG.onload = () => {
     buildSample(); S.palette = PALETTE;
     layout();
     window.addEventListener('resize', () => { if (S.phase === 'intro' || S.phase === 'play' || S.phase === 'finale') layout(); });
     document.body.classList.add('loaded');
+    const ld = $('#loading'); if (ld) setTimeout(() => ld.remove(), 1800);
     requestAnimationFrame((ts) => { lastTs = ts; frame(ts); });
   };
   IMG.src = CFG.src;
