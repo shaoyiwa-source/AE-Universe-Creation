@@ -36,7 +36,7 @@ export const SHOWCASES = {
     note: { zh: '外在沉靜，內在綻放', en: 'Outer Calm · Inner Bloom' },
     hang: 0.11, // works hang a little smaller, with room for the frame and its picture light
     settings: {
-      mode: 'dream', music: 'eternal', volume: 0.85, intensity: 4, advance: 'auto', transition: 'random', interval: 14,
+      mode: 'dream', music: 'eternal', volume: 0.85, intensity: 4, advance: 'auto', transition: 'dissolve', interval: 14,
       effects: { innerbloom: true, lumiere: true, echo: true, breath: false, stardust: true, aurora: false, petals: false, lasers: false, neon: false },
       interact: { alive: true, tray: false, ripple: true, chime: false, lumi: false, seeds: true, cute: false, listen: false },
       display: { intro: true, captions: true, label: false, camera: false, mat: false, drift: false, shuffle: false, loop: true },
@@ -58,7 +58,7 @@ export const SHOWCASES = {
       items: [
         { id: 'sc-heart', duration: 20, fx: [FRAME('gold'), { id: 'led', p: { ...DROP, bright: 0.78 } }, { id: 'laser', p: { calm: true, colors: 'prism', hits: true, sun: true, bolts: true, beams: 5 } }, FLOAT('breathe')] },
         { id: 'sc-abundant-number', duration: 20, fx: [FRAME('black'), { id: 'led', p: { ...DROP, bright: 0.78 } }, { id: 'laser', p: { calm: true, colors: 'prism', hits: true, sun: true, bolts: true, beams: 5 } }, FLOAT('toward')],
-          tr: { id: 'zoom', p: { glow: true } }, cam: { id: 'cam-approach', p: {} } },
+          transition: 'bloom', cam: { id: 'cam-approach', p: {} } },
       ],
     },
     trackLength: 181.6,
@@ -73,31 +73,31 @@ export const SHOWCASES = {
       { id: 'ae01', at: 0, fx: [FRAME('gold'), { id: 'light', p: { intensity: 0.55, rays: 6, tone: 'gold', sweep: true, every: 9 } }, FLOAT('toward', 'gold')],
         cam: { id: 'cam-approach', p: {} } },
       { id: 'sc-infinity-core-flower', at: 17, fx: [FRAME('white'), { id: 'ribbons', p: { count: 4, opacity: 0.7, color: 'painting' } }, FLOAT('breathe')],
-        tr: { id: 'zoom', p: { glow: true } }, cam: { id: 'cam-gaze', p: {} } },
+        transition: 'bloom', cam: { id: 'cam-gaze', p: {} } },
       { id: 'sc-love-energy', at: 33, fx: [FRAME('gold'), { id: 'led', p: DANCE }, { id: 'wind', p: { strength: 0.5, petals: 12, color: 'painting' } }, FLOAT('away')],
-        tr: { id: 'fly', p: { depth: true } }, cam: { id: 'cam-tour', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-tour', p: {} } },
       // ---- first build: the eyes in walnut; the wall light starts to change with the beat; the lasers gather ----
       { id: 'sc-infinity-nature', at: 51, fx: [BEAT_FRAME('walnut'), { id: 'led', p: DANCE }, { id: 'laser', p: { calm: true, colors: 'prism', sun: true, beams: 4, power: 0.75 } }, FLOAT('breathe')],
-        tr: { id: 'curtain', p: {} }, cam: { id: 'cam-gaze', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-gaze', p: {} } },
       // ---- first drop: a dark work in black lacquer — every laser, the frame's LEDs in full colour, light rushing at you ----
       { id: 'ae14', at: 61.2, fx: [BEAT_FRAME('black'), { id: 'led', p: DROP }, { id: 'laser', p: { calm: true, colors: 'prism', sun: true, bolts: true, pools: true, beams: 8, power: 1 } }, FLOAT('toward', 'painting', 170)],
-        tr: { id: 'zoom', p: { glow: true, duration: 1.4 } }, cam: { id: 'cam-orbit', p: {} } },
+        transition: 'bloom', cam: { id: 'cam-orbit', p: {} } },
       { id: 'ae22', at: 80, fx: [BEAT_FRAME('black'), { id: 'led', p: DANCE }, { id: 'laser', p: { calm: true, colors: 'prism', bolts: true, beams: 5 } }, { id: 'wind', p: { strength: 0.6, color: 'painting' } }],
-        tr: { id: 'flip', p: {} }, cam: { id: 'cam-documentary', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-documentary', p: {} } },
       // ---- a breath: a white float frame under its lamp, ribbons, light drifting away ----
       { id: 'sc-infinity-core-ribbons', at: 97, fx: [FRAME('white'), { id: 'ribbons', p: { count: 4, color: 'painting' } }, FLOAT('away', 'gold')],
-        tr: { id: 'fly', p: {} }, cam: { id: 'cam-approach', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-approach', p: {} } },
       // ---- second build ----
       { id: 'ae08', at: 116, fx: [BEAT_FRAME('black'), { id: 'led', p: DANCE }, { id: 'laser', p: { calm: true, colors: 'prism', sun: true, beams: 4, power: 0.75 } }, FLOAT('breathe')],
-        tr: { id: 'curtain', p: {} }, cam: { id: 'cam-gaze', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-gaze', p: {} } },
       // ---- second drop ----
       { id: 'ae21', at: 125.7, fx: [BEAT_FRAME('black'), { id: 'led', p: DROP }, { id: 'laser', p: { calm: true, colors: 'prism', sun: true, bolts: true, pools: true, beams: 8, power: 1 } }, FLOAT('toward', 'painting', 170)],
-        tr: { id: 'zoom', p: { glow: true, duration: 1.4 } }, cam: { id: 'cam-orbit', p: {} } },
+        transition: 'bloom', cam: { id: 'cam-orbit', p: {} } },
       { id: 'ae13', at: 145, fx: [FRAME('gold', { halo: 'beat' }), { id: 'led', p: DANCE }, { id: 'laser', p: { calm: true, colors: 'painting', bolts: true, beams: 4 } }],
-        tr: { id: 'flip', p: {} }, cam: { id: 'cam-documentary', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-documentary', p: {} } },
       // ---- the close: Eternal Sunshine, gilded, in calm golden light, light breathing near and far ----
       { id: 'sc-eternal-sunshine', at: 161, fx: [FRAME('gold'), { id: 'light', p: { intensity: 0.55, tone: 'gold', rays: 7, sweep: true, every: 10 } }, FLOAT('breathe', 'gold')],
-        tr: { id: 'fly', p: { depth: true } }, cam: { id: 'cam-gaze', p: {} } },
+        transition: 'dissolve', cam: { id: 'cam-gaze', p: {} } },
     ],
   },
 };

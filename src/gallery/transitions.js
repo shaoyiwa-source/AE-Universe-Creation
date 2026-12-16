@@ -79,6 +79,17 @@ export async function runTransition(kind, o) {
       break;
 
     case 'bloom': // 光暈綻放
+      if (o.soft) { // a gentle bloom (耀盛展演): the two works cross-fade evenly under a soft lift of light, so a painting is always on screen
+        await animate(2600, (p) => {
+          const e = easeInOut(seg(p, 0.08, 0.92)), g = Math.sin(Math.PI * p);
+          from.style.opacity = String(1 - e);
+          from.style.filter = `brightness(${1 + g * 0.35}) blur(${e * 4}px)`;
+          to.style.opacity = String(e);
+          to.style.filter = `brightness(${1 + g * 0.3}) blur(${(1 - e) * 5}px)`;
+          fx.flash = g * 0.18;
+        });
+        break;
+      }
       await animate(2600, (p) => {
         const a = easeInOut(seg(p, 0, 0.55));
         const b = easeInOut(seg(p, 0.35, 1));

@@ -76,11 +76,11 @@ export class PackHost {
   get H() { return this.alive.H; }
   // the work's place on screen; when the work changes, light that stays (frames, LEDs) glides to the new place
   get rect() {
+    if (this.rectOverride) return { ...this.rectOverride }; // the player moves the work itself (showcase scene change)
     const to = this.alive.rect, g = this.glide;
     if (!g || !to) return to;
     const q = Math.min(1, (performance.now() - g.at) / g.ms), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
-    if (q >= 1) { // arrived
-      if (g.hold) return { ...g.to }; // hold the new place until the player itself has moved there (the transition may still run)
+    if (q >= 1) { // arrived: hold the new place until the player itself has moved there (the transition may still run)
       const T = g.to || to;
       if (Math.abs(to.x - T.x) + Math.abs(to.y - T.y) + Math.abs(to.w - T.w) + Math.abs(to.h - T.h) < 2) this.glide = null;
       return { ...T };
@@ -88,9 +88,6 @@ export class PackHost {
     const T = g.to || to;
     return { x: g.from.x + (T.x - g.from.x) * e, y: g.from.y + (T.y - g.from.y) * e, w: g.from.w + (T.w - g.from.w) * e, h: g.from.h + (T.h - g.from.h) * e };
   }
-  // showcase: keep the frame and LEDs on the leaving work while it is still on screen; move to the new place afterwards
-  holdRect() { const from = this.rect; if (from) { this.glide = { from: { ...from }, to: { ...from }, at: performance.now(), ms: 1, hold: true }; this.heldRect = true; } }
-  releaseRect(r) { if (!this.heldRect) return; this.heldRect = false; const held = this.glide && this.glide.hold ? { ...this.glide.to } : null; this.glide = null; const to = r || this.alive.rect; if (held && to) this.glide = { from: held, to: { ...to }, at: performance.now(), ms: 1100 }; else if (to) this.glideTo(to, 1100); } // glide from the held place, not from wherever the player already is
   glideTo(r, ms = 1200) { const from = this.rect; if (from && r) this.glide = { from: { ...from }, to: { ...r }, at: performance.now(), ms }; }
   get front() { return this.alive.fx; }
   get back() { return this.alive.bx; }
@@ -141,52 +138,23 @@ export class PackHost {
   }
 
   // ---- camera (one at a time): moves the painting and its light layers together, like a film camera ----
-  setCamera(spec, media, r, neon) {
+  // opts.easeIn (ms): start from the plain, straight-on view and ease into the camera's own move (no jump at a scene change)
+  setCamera(spec, media, r, neon, opts) {
     // the previous work keeps its last camera pose through the transition (the player clears it afterwards)
-    const keep = this.camHold; // showcase: the light layers keep the leaving pose until the new work is in place
-    if (!keep) for (const el of [this.alive.back, this.alive.front]) el.style.transform = '';
-    if (neon && !keep) neon.style.transform = ''; // the neon frame belongs to the new work (no leftover pose)
-    this.cam = null; this.camPose = null;
+    for (const el of [this.alive.back, this.alive.front]) el.style.transform = '';
+    if (neon) neon.style.transform = ''; // the neon frame belongs to the new work (no leftover pose)
+    this.cam = null; this.camPose = null; this.camRaw = null;
+    this.camIn = opts && opts.easeIn ? { at: performance.now(), ms: opts.easeIn } : null;
     const pk = spec && PACKS.get(spec.id);
     if (!pk || pk.type !== 'camera' || !media || !r) { this.cam = null; return; }
     const p = paramsFor(pk, spec.p);
     try { this.cam = { pk, p, inst: pk.create(this, p), media, r, neon, maxZoom: this.maxZoomFor(media, r) }; } catch (err) { console.warn('camera', spec.id, err); this.cam = null; return; }
     media.style.animation = 'none';
-    if (keep) { // the arriving work starts in the leaving work's pose; the frame already sits there
-      keep.media = media; keep.neon = neon;
-      media.style.transformOrigin = '50% 50%'; media.style.transform = keep.tf;
-      return;
-    }
     this.cameraFrame(0);
-  }
-  // showcase camera hand-off: hold the leaving pose through the transition, then ease to the new camera's start pose
-  holdCamera() {
-    const from = this.camPose ? { ...this.camPose } : { s: 1, tx: 0, ty: 0, rx: 0, ry: 0 };
-    const tf = this.alive.front.style.transform || 'perspective(1600px) translate(0px, 0px) rotateX(0deg) rotateY(0deg) scale(1)';
-    this.camHold = { from, tf, held: true };
-    this.camBlend = null;
-  }
-  releaseCamera() {
-    const h = this.camHold; if (!h) return;
-    h.held = false; this.camHold = null;
-    this.camBlend = { from: h.from, at: performance.now(), ms: 1100 };
-    if (!this.cam && h.media) { this.camBlend.media = h.media; this.camBlend.neon = h.neon; this.camBlend.none = true; }
-  }
-  blendNone() {
-    const bl = this.camBlend; if (!bl || !bl.none) return;
-    const u = Math.min(1, (performance.now() - bl.at) / bl.ms), e = u * u * (3 - 2 * u), f = bl.from;
-    const ss = f.s + (1 - f.s) * e;
-    const tf = 'perspective(1600px) translate(' + (f.tx * (1 - e)).toFixed(1) + 'px, ' + (f.ty * (1 - e)).toFixed(1) + 'px) rotateX(' + (f.rx * (1 - e)).toFixed(2) + 'deg) rotateY(' + (f.ry * (1 - e)).toFixed(2) + 'deg) scale(' + ss.toFixed(4) + ')';
-    bl.media.style.transform = u >= 1 ? '' : tf;
-    this.alive.front.style.transform = u >= 1 ? '' : tf;
-    if (bl.neon) bl.neon.style.transform = u >= 1 ? '' : tf;
-    if (u >= 1) { bl.media.style.transformOrigin = ''; this.camBlend = null; }
   }
   cameraSet(p) { if (this.cam) { Object.assign(this.cam.p, p); this.cam.inst.set && this.cam.inst.set(this.cam.p); } }
   cameraFrame(q) {
-    if (this.camHold && this.camHold.held) return; // held: everything stays in the leaving pose
-    const c = this.cam;
-    if (!c) { this.blendNone(); return; }
+    const c = this.cam; if (!c) return;
     let pose; try { pose = c.inst.pose(Math.max(0, Math.min(1, q))); } catch { return; }
     const r = c.r, W = this.alive.W || r.x * 2 + r.w, H = this.alive.H || r.y * 2 + r.h;
     const s = Math.max(0.3, Math.min(c.maxZoom, pose.s || 1)), pull = Math.max(0, Math.min(1, pose.pull || 0));
@@ -194,25 +162,25 @@ export class PackHost {
     const dx = ((pose.x ?? 0.5) - 0.5) * r.w, dy = ((pose.y ?? 0.5) - 0.5) * r.h;
     // the focal point is drawn towards the centre of the screen as the camera moves in
     const tx = (W / 2 - (cx + dx * s)) * pull, ty = (H / 2 - (cy + dy * s)) * pull;
-    let rx = pose.rx || 0, ry = pose.ry || 0, ss = s, ttx = tx, tty = ty;
-    const bl = this.camBlend;
-    if (bl) { // ease from the leaving pose to where the new camera is now
-      const u = Math.min(1, (performance.now() - bl.at) / bl.ms), e = u * u * (3 - 2 * u), f = bl.from;
-      ss = f.s + (s - f.s) * e; ttx = f.tx + (tx - f.tx) * e; tty = f.ty + (ty - f.ty) * e; rx = f.rx + (rx - f.rx) * e; ry = f.ry + (ry - f.ry) * e;
-      if (u >= 1) this.camBlend = null;
+    let ss = s, ttx = tx, tty = ty, rx = pose.rx || 0, ry = pose.ry || 0;
+    if (this.camIn) { // easing in from the straight-on view
+      const u = Math.min(1, (performance.now() - this.camIn.at) / this.camIn.ms), e = u * u * (3 - 2 * u);
+      ss = 1 + (s - 1) * e; ttx *= e; tty *= e; rx *= e; ry *= e;
+      if (u >= 1) this.camIn = null;
     }
     const tf = `perspective(1600px) translate(${ttx.toFixed(1)}px, ${tty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${ss.toFixed(4)})`;
     c.media.style.transformOrigin = '50% 50%'; c.media.style.transform = tf;
     // only the light over the work moves with it; the far layer (rays, veils, distant dust) stays in the room
     this.alive.front.style.transformOrigin = `${cx}px ${cy}px`; this.alive.front.style.transform = tf;
     if (c.neon) { c.neon.style.transformOrigin = '50% 50%'; c.neon.style.transform = tf; }
-    this.camPose = { s: +s.toFixed(3), tx: Math.round(tx), ty: Math.round(ty), rx: +(pose.rx || 0).toFixed(1), ry: +(pose.ry || 0).toFixed(1), max: +c.maxZoom.toFixed(2) };
+    this.camPose = { s: +ss.toFixed(3), tx: Math.round(ttx), ty: Math.round(tty), rx: +rx.toFixed(1), ry: +ry.toFixed(1), max: +c.maxZoom.toFixed(2) };
+    this.camRaw = { s: ss, tx: ttx, ty: tty, rx, ry }; // the exact pose on screen (a scene change starts from here)
   }
   resetCamera() {
     const c = this.cam;
     if (c) { c.media.style.transform = ''; c.media.style.animation = ''; c.media.style.transformOrigin = ''; if (c.neon) c.neon.style.transform = ''; }
     for (const el of [this.alive.back, this.alive.front]) { el.style.transform = ''; }
-    this.cam = null; this.camPose = null;
+    this.cam = null; this.camPose = null; this.camRaw = null; this.camIn = null;
   }
 
   // the effects of the work now on screen: [{ id, p }]
