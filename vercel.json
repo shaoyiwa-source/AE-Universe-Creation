@@ -148,6 +148,11 @@
   ],
   "redirects": [
     {
+      "source": "/game",
+      "destination": "/game/",
+      "permanent": false
+    },
+    {
       "source": "/art-wall.html",
       "destination": "/art-wall",
       "permanent": false
