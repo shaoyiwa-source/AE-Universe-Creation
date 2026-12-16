@@ -85,9 +85,12 @@ export default {
           ctx.globalCompositeOperation = 'lighter';
           // a soft halo breathing around the frame
           {
-            const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R = Math.hypot(r.w, r.h) * 0.62;
-            const g = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
-            g.addColorStop(0, `rgba(255,214,140,${(0.05 + 0.05 * breathe + 0.04 * lift) * k})`); g.addColorStop(1, 'rgba(255,200,120,0)');
+            const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R = small ? r.w * 0.6 : Math.hypot(r.w, r.h) * 0.62;
+            const g = ctx.createRadialGradient(cx, cy, small ? Math.min(r.w, r.h) * 0.3 : R * 0.82, cx, cy, R);
+            const ha = (0.05 + 0.05 * breathe + 0.04 * lift) * k * (small ? 0.25 : 1);
+            g.addColorStop(0, `rgba(255,214,140,${ha})`);
+            if (small) { g.addColorStop(0.45, `rgba(255,208,132,${ha * 0.45})`); g.addColorStop(0.75, `rgba(255,204,126,${ha * 0.14})`); }
+            g.addColorStop(1, 'rgba(255,200,120,0)');
             ctx.fillStyle = g;
             // only outside the painting: the gradient's inner colour must never lie over the picture itself
             const ring = new Path2D(); ring.rect(cx - R, cy - R, R * 2, R * 2); ring.rect(r.x, r.y, r.w, r.h);

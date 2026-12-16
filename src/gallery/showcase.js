@@ -22,8 +22,8 @@
 const FRAME = (style, extra = {}) => ({ id: 'frame', p: { style, width: 0.03, wash: 0.6, halo: 'warm', lamp: true, music: true, ...extra } });
 const BEAT_FRAME = (style) => FRAME(style, { halo: 'beat', lamp: false, wash: 0.75 });
 // LEDs on the frame, dancing to the music: the painting's own colours (with taste); full rainbow only at the drops
-const DANCE = { layout: 'frame', around: 'work', pattern: 'dance', colors: 'painting', count: 50, size: 4, glow: 0.45, speed: 0.6, bright: 0.72, sound: true, stage: 'with' };
-const DROP = { ...DANCE, colors: 'rainbow', bright: 0.9, glow: 0.6, size: 5 };
+const DANCE = { layout: 'frame', around: 'work', pattern: 'dance', colors: 'gold', count: 50, size: 2, glow: 0.3, speed: 0.35, bright: 0.6, sound: true, stage: 'with' };
+const DROP = { ...DANCE, bright: 0.72, glow: 0.38, size: 2.5 };
 // light floating near and far around the painting
 // phones draw fewer floating lights: lighter on the battery and less heat
 const PHONE = typeof window !== 'undefined' && Math.min(window.innerWidth, window.innerHeight) < 600;
@@ -56,8 +56,8 @@ export const SHOWCASES = {
       seconds: 40,
       hint: { zh: '對它說話、拍手、彈指 — 看它回應你', en: 'Speak, clap, snap — and watch it answer' },
       items: [
-        { id: 'sc-heart', duration: 20, fx: [FRAME('gold'), { id: 'led', p: { ...DROP, bright: 0.95 } }, { id: 'laser', p: { calm: true, colors: 'prism', hits: true, sun: true, bolts: true, beams: 5 } }, FLOAT('breathe')] },
-        { id: 'sc-abundant-number', duration: 20, fx: [FRAME('black'), { id: 'led', p: { ...DROP, bright: 0.95 } }, { id: 'laser', p: { calm: true, colors: 'prism', hits: true, sun: true, bolts: true, beams: 5 } }, FLOAT('toward')],
+        { id: 'sc-heart', duration: 20, fx: [FRAME('gold'), { id: 'led', p: { ...DROP, bright: 0.78 } }, { id: 'laser', p: { calm: true, colors: 'prism', hits: true, sun: true, bolts: true, beams: 5 } }, FLOAT('breathe')] },
+        { id: 'sc-abundant-number', duration: 20, fx: [FRAME('black'), { id: 'led', p: { ...DROP, bright: 0.78 } }, { id: 'laser', p: { calm: true, colors: 'prism', hits: true, sun: true, bolts: true, beams: 5 } }, FLOAT('toward')],
           tr: { id: 'zoom', p: { glow: true } }, cam: { id: 'cam-approach', p: {} } },
       ],
     },

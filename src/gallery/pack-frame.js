@@ -40,7 +40,8 @@ export default {
         // the wall behind: a warm gallery light (wide, soft) and the frame's shadow — on the far layer
         const back = host.back; back.save();
         if (p.wash > 0) {
-          const cx = r.x + r.w / 2, cy = r.y + r.h * 0.42, R = Math.max(r.w, r.h) * (0.95 + 0.08 * pulse);
+          const calmPhone = document.documentElement.classList.contains('showcase') && Math.min(window.innerWidth, window.innerHeight) < 600;
+          const cx = r.x + r.w / 2, cy = r.y + r.h * (calmPhone ? 0.5 : 0.42), R = calmPhone ? r.w * 0.6 : Math.max(r.w, r.h) * (0.95 + 0.08 * pulse);
           const g = back.createRadialGradient(cx, cy, R * 0.25, cx, cy, R);
           let col = [255, 214, 150], a = (0.16 + 0.14 * pulse) * p.wash * k;
           if (p.halo === 'beat') { // the painting's own colours, one per four beats, blending softly
@@ -49,7 +50,12 @@ export default {
             const m = Math.max(...hue) || 1; col = hue.map(v => Math.round(Math.min(255, v * 255 / m))); // full-strength light of that colour
             a = (0.2 + 0.22 * pulse) * p.wash * k;
           }
-          g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${a})`); g.addColorStop(0.55, `rgba(${col[0]},${col[1]},${col[2]},${a * 0.42})`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+          if (calmPhone) { // 耀盛展演 on phones: a quieter, wider-fading wash, about 1.2× the painting's width, no visible disc edge
+            a *= 0.25;
+            g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${a})`); g.addColorStop(0.35, `rgba(${col[0]},${col[1]},${col[2]},${a * 0.55})`); g.addColorStop(0.7, `rgba(${col[0]},${col[1]},${col[2]},${a * 0.18})`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+          } else {
+            g.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${a})`); g.addColorStop(0.55, `rgba(${col[0]},${col[1]},${col[2]},${a * 0.42})`); g.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+          }
           back.globalCompositeOperation = 'lighter'; back.fillStyle = g; back.fillRect(cx - R, cy - R, R * 2, R * 2);
         }
         back.restore();
