@@ -40,6 +40,10 @@ body{background:var(--bg);color:var(--ink)}
 .wp-name small{display:block;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.24em;color:var(--muted);margin-top:2px}
 .dl{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:112px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#e0c48b,#b8924f);color:#1a140a;font-family:"Noto Serif TC",serif;font-size:14px;letter-spacing:.22em;text-indent:.22em;box-shadow:0 2px 8px rgba(150,110,40,.18)}
 .dl:hover{filter:brightness(1.04)}
+/* 本期結束後：下載改為安靜的「本期已結束」，作品圖不再連到原尺寸 */
+.dl.is-ended{background:none;box-shadow:none;color:var(--muted);border:1px solid var(--line);font-size:13px;letter-spacing:.18em;text-indent:.18em;cursor:default;pointer-events:none}
+span.wp-art{cursor:default}
+span.wp-art:hover{transform:none}
 .dl:focus-visible,.wp-art:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 22px}.wp{grid-column:span 2}.wp:nth-child(4){grid-column:2/span 2}.wp:nth-child(5){grid-column:4/span 2}}
 @media(min-width:1040px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.wp,.wp:nth-child(4),.wp:nth-child(5){grid-column:auto}}
@@ -155,12 +159,27 @@ html body.ae-polish .site-footer .footer-note,html body.ae-polish .site-footer .
   function pad(n){return (n<10?'0':'')+n}
   function tick(){
     var left = end - Date.now();
-    if (left <= 0) { el.classList.add('ended'); document.getElementById('count-label').textContent = '本期已結束'; return; }
+    if (left <= 0) { el.classList.add('ended'); document.getElementById('count-label').textContent = '本期已結束'; closeWave(); return; }
     var s = Math.floor(left/1000);
     el.querySelector('[data-d]').textContent = Math.floor(s/86400);
     el.querySelector('[data-h]').textContent = pad(Math.floor(s%86400/3600));
     el.querySelector('[data-m]').textContent = pad(Math.floor(s%3600/60));
     setTimeout(tick, 30000);
+  }
+  function closeWave(){
+    if (document.documentElement.dataset.waveClosed) return;
+    document.documentElement.dataset.waveClosed = '1';
+    document.querySelectorAll('a.dl').forEach(function(a){
+      var s = document.createElement('span');
+      s.className = 'dl is-ended'; s.setAttribute('aria-disabled','true'); s.textContent = '本期已結束';
+      a.replaceWith(s);
+    });
+    document.querySelectorAll('a.wp-art').forEach(function(a){
+      var s = document.createElement('span');
+      s.className = a.className;
+      while (a.firstChild) s.appendChild(a.firstChild);
+      a.replaceWith(s);
+    });
   }
   tick();
   /* iPhone／iPad：拿掉 download 屬性，點「下載」或作品圖會直接打開原尺寸圖片，方便長按存入照片；桌機維持下載 */
