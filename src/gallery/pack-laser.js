@@ -16,6 +16,7 @@ export default {
     { id: 'bolts', type: 'toggle', default: true, label: { zh: '鼓點飛入的流星雷射', en: 'Streaks on the beat' } },
     { id: 'hits', type: 'toggle', default: true, label: { zh: '聲響觸發（拍手、彈指、敲擊立刻閃）', en: 'Sound hits (claps, snaps, knocks flash at once)' } },
     { id: 'pools', type: 'toggle', default: true, label: { zh: '照亮落點（光照在畫上）', en: 'Light pools on the painting' } },
+    { id: 'calm', type: 'toggle', default: false, label: { zh: '柔和模式（光束只在畫框外）', en: 'Calm (beams stay outside the frame)' } },
     { id: 'sun', type: 'toggle', default: true, label: { zh: '畫中心的呼吸光', en: 'Breathing sun glow' } },
   ],
   create(host, p) {
@@ -25,6 +26,7 @@ export default {
     const rnd = (s) => { const n = Math.sin(s * 12.9898 + 78.233) * 43758.5453; return n - Math.floor(n); };
     const col = (i, x, y) => p.colors === 'gold' ? [236, 205, 140] : p.colors === 'painting' ? host.colorAt(x, y) : PRISM[(i + shift) % PRISM.length];
     const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, Math.min(1, a))})`;
+    const line = (a, b2) => { const pth = new Path2D(); pth.moveTo(a[0], a[1]); pth.lineTo(b2[0], b2[1]); return pth; };
     const origin = (r, i, seed = 0) => {
       const side = i % 3;
       return [side === 0 ? r.x - r.w * 0.12 - 30 : side === 1 ? r.x + r.w * 1.12 + 30 : r.x + r.w * (0.1 + ((i + seed) % 5) * 0.2),
@@ -71,6 +73,42 @@ export default {
         const calm = stage === 'calm' ? 0.6 : 1;
         const n = stage === 'build' ? (bp > 0.7 ? Math.min(5, p.beams) : Math.min(3, p.beams)) : Math.round(p.beams);
         const ctx = host.front; ctx.save(); ctx.lineCap = 'round';
+        // showcase calm mode (耀盛展演, 2026-12-16): few, soft, slow beams that frame the painting from outside and never
+        // cross its face; no streak-lasers, no pools or sparks on the painting, no beat flashes. Other uses are untouched.
+        if (p.calm) {
+          const small = Math.min(window.innerWidth, window.innerHeight) < 600;
+          const nc = small ? 2 : Math.min(3, Math.round(p.beams) || 3);
+          const m = Math.max(8, Math.min(r.w, r.h) * 0.035); // gap between the frame and the light
+          const breathe = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 7);
+          const lift = Math.min(1, energy * 0.6 + (stage === 'drop' ? 0.25 : 0) + Math.min(0.35, hitPulse * 0.35));
+          const base = (0.16 + 0.08 * breathe + 0.08 * lift) * p.power * k * (small ? 0.8 : 1);
+          ctx.globalCompositeOperation = 'lighter';
+          // a soft halo breathing around the frame
+          {
+            const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R = Math.hypot(r.w, r.h) * 0.62;
+            const g = ctx.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
+            g.addColorStop(0, `rgba(255,214,140,${(0.05 + 0.05 * breathe + 0.04 * lift) * k})`); g.addColorStop(1, 'rgba(255,200,120,0)');
+            ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+          }
+          for (let i = 0; i < nc; i++) {
+            const side = i % 4; // 0 left, 1 right, 2 top, 3 bottom
+            const u = 0.5 + 0.38 * Math.sin(t * 0.22 + i * 2.1); // slow glide along the edge
+            const off = m + Math.min(r.w, r.h) * 0.02;
+            let a, b2;
+            if (side === 0) { const x = r.x - off, y = r.y + r.h * u; a = [x - r.w * 0.18, y - r.h * 0.32]; b2 = [x + r.w * 0.02, y + r.h * 0.36]; }
+            else if (side === 1) { const x = r.x + r.w + off, y = r.y + r.h * (1 - u); a = [x + r.w * 0.18, y + r.h * 0.32]; b2 = [x - r.w * 0.02, y - r.h * 0.36]; }
+            else if (side === 2) { const x = r.x + r.w * u, y = r.y - off; a = [x - r.w * 0.34, y - r.h * 0.16]; b2 = [x + r.w * 0.34, y + r.h * 0.01]; }
+            else { const x = r.x + r.w * (1 - u), y = r.y + r.h + off; a = [x + r.w * 0.34, y + r.h * 0.16]; b2 = [x - r.w * 0.34, y - r.h * 0.01]; }
+            const c = col(i, r.x + r.w / 2, r.y + r.h / 2);
+            const pw = base * (0.85 + 0.15 * Math.sin(t * 0.5 + i));
+            const lg = ctx.createLinearGradient(a[0], a[1], b2[0], b2[1]);
+            lg.addColorStop(0, rgba(c, 0)); lg.addColorStop(0.5, rgba(c, pw)); lg.addColorStop(1, rgba(c, 0));
+            ctx.strokeStyle = lg; ctx.lineWidth = small ? 7 : 10; ctx.stroke(line(a, b2)); // soft wide glow
+            ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.stroke(line(a, b2));
+          }
+          ctx.restore();
+          return;
+        }
         // the sun glow breathing with the bass
         if (p.sun) {
           const sx = r.x + r.w * sun[0], sy = r.y + r.h * sun[1], R = Math.min(r.w * 0.42, 190);
