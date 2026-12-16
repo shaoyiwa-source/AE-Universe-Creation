@@ -3,6 +3,9 @@ const items=new Map(Object.entries({
  'WP-ETERNAL-SUN-4':'e3991964e5','WP-AE-HEART-UNIVERSE-9':'9b9703d58b','WP-AE-COLOR-UNIVERSE-9':'f68079f3cc','WP-COLOR-ORBITS':'91fadff481','WP-VERDANT-GARDEN':'c03931adf3','WP-NIGHT-SWIRLS':'55f40a6fbc','WP-GOLDEN-MEADOW':'8a012e351f','WP-RED-FLAME-WEAVE':'2c0cf9a510','WP-HEART-LAYERS':'92c2647120','WP-WARM-CURRENTS':'f0df559cdb','WP-INFINITY-LOOPS':'44285cfd3f','WP-FEATHER-BRIGHTS':'0f3c1b8a63','WP-SKETCHBOOK-SPARKS':'3ebaded495','WP-EARTH-TEXTURES':'7d9e944de4'
 }));
 const shop='https://ko-fi.com/aeuniverse1314/shop';
+// 2026-12-16: Eternal Core / Infinity Core wallpaper packs have no Ko-fi product yet; Ko-fi fallback opens the shop.
+const shopOnly=new Set(['WP-ETERNAL-CORE','WP-INFINITY-CORE']);
+const known=sku=>items.has(sku)||shopOnly.has(sku);
 const payment='https://payment.ecpay.com.tw/Cashier/AioCheckOut/V5';
 const target=sku=>items.has(sku)?'https://ko-fi.com/s/'+items.get(sku):shop;
 const locale=(q,header)=>q==='zh'?'zh':q==='en'?'en':/^zh\b/i.test(header||'')?'zh':'en';
@@ -48,7 +51,7 @@ function page({sku,lang,ready,nonce,inert=false,attempt=''}) {
   fallback:'目前無法確認綠界可用',tip:'這筆購買尚未送到綠界，將為你開啟 Ko-fi 的商品頁。',continue:'立即前往 Ko-fi', check:'正在開啟結帳…', stalled:'結帳未能繼續', caution:'沒有重新送出付款。請回商店查看或稍後再試。', back:'返回商店',next:'前往結帳',browse:'前往 Ko-fi 商店'
  }:{fallback:'We could not confirm ECPay is available',tip:'You haven’t been sent to ECPay. We’ll open this product on Ko-fi instead.',continue:'Go to Ko-fi now',check:'Opening checkout…',stalled:'Checkout could not continue',caution:'We did not retry your payment. Return to the shop or try again later.',back:'Back to the shop',next:'Continue to checkout',browse:'Browse Ko-fi'};
  const header='<!doctype html><html lang="'+(lang==='zh'?'zh-Hant':'en')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+text.check+'</title><style>body{background:#faf7f0;color:#221a13;font:16px/1.55 system-ui;margin:0}main{max-width:34rem;margin:18vh auto;padding:2rem}h1{font-size:1.55rem;line-height:1.25} a{display:inline-block;margin:.5rem 0;padding:.7rem 1rem;border:1px solid currentColor;border-radius:1.5rem;color:inherit}[hidden]{display:none!important}</style></head><body><main>';
- if(!items.has(sku))return header+'<h1>'+text.stalled+'</h1><a id="kofi" href="'+shop+'" rel="noreferrer">'+text.browse+'</a></main></body></html>';
+ if(!known(sku))return header+'<h1>'+text.stalled+'</h1><a id="kofi" href="'+shop+'" rel="noreferrer">'+text.browse+'</a></main></body></html>';
  if(inert)return header+'<h1>'+text.next+'</h1><form action="/api/ecpay/create-order?route=auto" method="post"><input type="hidden" name="sku" value="'+sku+'"><input type="hidden" name="lang" value="'+lang+'"><button type="submit">'+text.next+'</button></form><a href="'+ko+'" rel="noreferrer">'+text.continue+'</a></main></body></html>';
  if(!ready)return header+'<h1>'+text.check+'</h1><a id="kofi" href="'+ko+'" rel="noreferrer">'+text.continue+'</a><script nonce="'+nonce+'">location.replace(document.getElementById("kofi").href)</script></main></body></html>';
  const titleJson=JSON.stringify(text);
@@ -72,7 +75,7 @@ async function handler(req,res) {
  const sku=typeof args?.sku==='string'?args.sku:'',lang=locale(args?.lang,req.headers['accept-language']);
  const attempt=typeof args?.attempt==='string'&&/^[a-f0-9-]{36}$/.test(args.attempt)?args.attempt:'';
  let ready=false;
- if(!inert&&items.has(sku)) {
+ if(!inert&&known(sku)) {
   try {
    const {liveCheckoutAllowed}=require('./_payment-gate');
    const {getWallpaperSku}=require('./_wallpaper-catalog');

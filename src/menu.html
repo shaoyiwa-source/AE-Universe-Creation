@@ -118,7 +118,7 @@ footer a{color:var(--gold2)}
      
      <h3>Eternal Core<small>永恆之核</small></h3>
      <p>五張直式桌布，取自畫中光核。</p>
-     <div class="foot"><span class="price">NT$133<small>／五張</small></span><a class="btn gold" href="/collections.html#ww-eternal-core">看這組桌布</a></div>
+     <div class="foot"><span class="price">NT$133<small>／五張</small></span><form class="ae-buy" action="/api/ecpay/create-order?route=auto" method="post" style="display:inline"><input type="hidden" name="lang" value="zh"><input type="hidden" name="attempt" value=""><input type="hidden" name="sku" value="WP-ETERNAL-CORE"><button class="btn gold" type="submit">購買</button></form></div>
     </div>
    </article>
    <article class="item">
@@ -134,7 +134,7 @@ footer a{color:var(--gold2)}
    <article class="item last">
     <img src="/assets/menu/infinity-core-hero.jpg" alt="Infinity Core" loading="lazy" style="object-position:50% 30%">
     <div><h3>Infinity Core<small>無限之核</small></h3>
-    <div class="foot"><span class="price">NT$133<small>／五張</small></span><a class="btn gold" href="/collections.html#ww-infinity-core">看這組桌布</a></div></div>
+    <div class="foot"><span class="price">NT$133<small>／五張</small></span><form class="ae-buy" action="/api/ecpay/create-order?route=auto" method="post" style="display:inline"><input type="hidden" name="lang" value="zh"><input type="hidden" name="attempt" value=""><input type="hidden" name="sku" value="WP-INFINITY-CORE"><button class="btn gold" type="submit">購買</button></form></div></div>
    </article>
   </div>
  </div>
@@ -191,5 +191,6 @@ footer a{color:var(--gold2)}
 </section>
 </main>
 <footer><div class="wrap">Aurelia &amp; Elion · AE Universe Creation</div></footer>
+<script>document.addEventListener('submit',function(e){const f=e.target;if(!f.classList.contains('ae-buy'))return;const a=f.querySelector('input[name=attempt]');if(a&&!a.value&&typeof window.crypto?.randomUUID==='function')a.value=window.crypto.randomUUID();});</script>
 </body>
 </html>
