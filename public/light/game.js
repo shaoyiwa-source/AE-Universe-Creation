@@ -5,7 +5,8 @@
   function rnd() { SEED = (SEED + 0x6D2B79F5) | 0; let t = SEED; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   const CFG = {
     src: 'painting.jpg',
-    heart: { x: 0.6, y: 0.34 },
+    heart: { x: 0.58, y: 0.55 },   // centre of the full circle (whole painting, v3)
+    ar: 2833 / 4016,      // whole painting Infinity Core II, full circle visible
     goal: 0.8,
     gw: 36, gh: 64,
     maskW: 270, maskH: 480,
@@ -127,7 +128,7 @@
       if (seed !== undefined) SEED = seed; else seed = (Math.random() * 4294967296) >>> 0;
       const r = (0.115 + rnd() * 0.04) * (s || 1);
       const sa = rnd() * 6.283, sd = rnd() * 0.02;
-      nx += Math.cos(sa) * sd; ny += Math.sin(sa) * sd * 9 / 16;
+      nx += Math.cos(sa) * sd; ny += Math.sin(sa) * sd * CFG.ar;
       this.blooms.push({ x: nx, y: ny, r, age: 0, life: 0.75 + rnd() * 0.45, col: sampleColor(nx, ny), v: BLOBS[(rnd() * BLOBS.length) | 0], a: 0.85 + rnd() * 0.4 });
       this.lastSeed = seed;
       // grid (coverage), in painting-width units
@@ -317,10 +318,10 @@
     VW = window.innerWidth; VH = window.innerHeight;
     cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
     cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
-    const W = cv.width, H = cv.height, ar = 9 / 16;
+    const W = cv.width, H = cv.height, ar = CFG.ar;
     const portraitPhone = W / H < 0.75;
     let w, h;
-    if (portraitPhone) { if (W / H > ar) { w = W; h = W / ar; } else { h = H; w = H * ar; } }
+    if (portraitPhone) { if (W / H > ar) { h = H; w = H * ar; } else { w = W; h = W / ar; } }
     else { h = H * 0.92; w = h * ar; }
     cover = { x: (W - w) / 2, y: (H - h) / 2, w, h };
     let fh = H * 0.8, fw = fh * ar; if (fw > W * 0.84) { fw = W * 0.84; fh = fw / ar; }
@@ -330,7 +331,7 @@
     if (!scene || Math.abs(scene.W - Math.min(cover.w, 1080)) > 40) {
       const old = scene;
       const lw = Math.min(cover.w, 1080);
-      scene = new Scene(lw, lw * 16 / 9);
+      scene = new Scene(lw, lw / ar);
       if (old) { scene.mg.drawImage(old.mask, 0, 0); scene.grid = old.grid; scene.full = old.full; }
     }
   }
@@ -352,7 +353,7 @@
   }
   function trace(p, ts) {
     if (!lastPt) { lightAt(p, ts); lastPt = p; Sound.chime(p.y); return; }
-    const dx = p.x - lastPt.x, dy = (p.y - lastPt.y) * 16 / 9, d = Math.hypot(dx, dy);
+    const dx = p.x - lastPt.x, dy = (p.y - lastPt.y) / CFG.ar, d = Math.hypot(dx, dy);
     if (d < CFG.step) return;
     const n = Math.min(40, Math.floor(d / CFG.step));
     for (let i = 1; i <= n; i++) lightAt({ x: lastPt.x + (p.x - lastPt.x) * i / n, y: lastPt.y + (p.y - lastPt.y) * i / n }, ts);
@@ -423,13 +424,29 @@
     for (const [m, ext] of list) { try { if (MediaRecorder.isTypeSupported(m)) return { m, ext, aac: /mp4a/.test(m) }; } catch (e) {} }
     return null;
   }
+  // 「存下靜態版」: the whole painting in a museum frame, hung on a quiet graphite wall,
+  // using the AE 畫框桌布產生器 engine (frame-engine.js). Kept inside the 30–84% band so the
+  // iOS clock and the bottom buttons never cover the frame. No text.
+  function wallPaper() {
+    return new Promise((resolve) => {
+      try {
+        const c = mk(CFG.recW, CFG.recH), cx = c.getContext('2d');
+        if (!window.AEFrame) { $('#reward-canvas').toBlob((b) => resolve(b), 'image/png'); return; }
+        window.AEFrame.render(cx, { width: c.width, height: c.height, image: IMG, frameId: 'museum', wall: 'graphite' });
+        c.toBlob((b) => resolve(b), 'image/png');
+      } catch (e) { $('#reward-canvas').toBlob((b) => resolve(b), 'image/png'); }
+    });
+  }
+
   function beginReward() {
     S.phase = 'replay'; emit('reward', S);
     document.body.classList.add('reward');
     const RW = CFG.recW, RH = CFG.recH;
     const rc = $('#reward-canvas'); rc.width = RW; rc.height = RH; rec.canvas = rc;
     const rg = rc.getContext('2d');
-    const fw = RW * 0.8, fh = fw * 16 / 9;
+    const ar = CFG.ar;
+    let fw = RW * 0.84, fh = fw / ar;
+    if (fh > RH * 0.8) { fh = RH * 0.8; fw = fh * ar; }
     const R = { x: (RW - fw) / 2, y: (RH - fh) / 2, w: fw, h: fh };
     const rs = new Scene(fw, fh);
     const st = { t: 0, dt: 0, phase: 'replay', progress: 0, full: 0, frame: 1, energy: 0, width: RW, height: RH, palette: PALETTE };
@@ -472,7 +489,7 @@
       else {
         S.phase = 'reward';
         if (recorder && recorder.state !== 'inactive') recorder.stop();
-        rc.toBlob((b) => { rec.png = b; if (!recorder || rec.video) ready(); }, 'image/png');
+        wallPaper().then((b) => { rec.png = b; if (!recorder || rec.video) ready(); });
         // reward screen stays still: no idle redraw loop, so the phone can rest
       }
     }
