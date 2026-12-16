@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030308">
+<meta name="robots" content="noindex">
+<title>點亮｜AE Universe Creation</title>
+<meta name="description" content="以指尖引光，讓畫甦醒。">
+<link rel="icon" type="image/webp" href="/assets/ae-three-rings-transparent.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="painting.jpg">
+<style>
+:root{--gold:#c9a227;--gold-hi:#f1dc9c;--ink:#f4f1e8;--bg:#030308}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{font-family:"Cormorant Garamond",Georgia,"Noto Serif TC","PingFang TC",serif}
+#stage{position:fixed;inset:0;display:block;touch-action:none;opacity:0;transition:opacity 1.6s ease}
+.loaded #stage{opacity:1}
+.brand{position:fixed;top:calc(env(safe-area-inset-top) + 18px);left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;color:var(--ink);text-decoration:none;z-index:6;transition:opacity 1.2s ease;opacity:.92}
+.brand img{width:44px;height:auto;filter:drop-shadow(0 0 10px rgba(201,162,39,.35))}
+.brand span{font-size:15px;letter-spacing:.14em;line-height:1.05;text-transform:none}
+.brand span b{display:block;font-weight:500;font-size:10px;letter-spacing:.42em;color:var(--gold-hi)}
+.playing .brand{opacity:.28}
+.finale .brand,.reward .brand{opacity:.9}
+#intro{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 64px);display:flex;flex-direction:column;align-items:center;gap:26px;z-index:3;transition:opacity 1s ease,transform 1s ease;opacity:0;transform:translateY(8px)}
+.loaded #intro{opacity:1;transform:none}
+.playing #intro{opacity:0;pointer-events:none;transform:translateY(-6px)}
+#intro p{margin:0;font-size:19px;letter-spacing:.2em;font-weight:400;text-shadow:0 0 18px rgba(0,0,0,.8)}
+.btn{appearance:none;border:1px solid rgba(201,162,39,.75);background:rgba(10,9,6,.35);color:var(--gold-hi);font:inherit;font-size:16px;letter-spacing:.32em;padding:12px 30px 12px 36px;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 24px rgba(201,162,39,.18),inset 0 0 12px rgba(201,162,39,.12);transition:transform .2s ease,box-shadow .3s ease}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:linear-gradient(180deg,#e2c25a,#b88d1c);color:#1b1505;border-color:transparent;box-shadow:0 0 26px rgba(201,162,39,.35)}
+#start{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 38px rgba(201,162,39,.38),inset 0 0 14px rgba(201,162,39,.2)}}
+#progress-wrap{position:fixed;left:22%;right:22%;bottom:calc(env(safe-area-inset-bottom) + 26px);height:1px;background:rgba(244,241,232,.12);z-index:3;opacity:0;transition:opacity 1s ease}
+.playing #progress-wrap{opacity:1}.finale #progress-wrap{opacity:0}
+#progress{height:100%;background:linear-gradient(90deg,rgba(201,162,39,.2),var(--gold-hi));transform-origin:left;transform:scaleX(0);transition:transform .5s ease;box-shadow:0 0 8px rgba(241,220,156,.7)}
+#mute{position:fixed;top:calc(env(safe-area-inset-top) + 22px);right:18px;width:34px;height:34px;border:0;background:none;color:var(--ink);opacity:0;z-index:4;padding:6px;cursor:pointer;transition:opacity .8s}
+.playing #mute{opacity:.5}
+#mute svg{width:100%;height:100%}
+#mute .x{display:none}#mute.off .x{display:inline}#mute.off .w{display:none}
+#reward{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;opacity:0;pointer-events:none;transition:opacity 1.4s ease;background:var(--bg)}
+.reward #reward{opacity:1;pointer-events:auto}
+#reward-canvas{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;display:block;margin-top:calc(env(safe-area-inset-top) + 64px)}
+#actions{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 20px calc(env(safe-area-inset-bottom) + 24px);min-height:168px}
+#keeping{margin:0;font-size:15px;letter-spacing:.3em;color:rgba(244,241,232,.7)}
+#keeping i{display:inline-block;width:4px;height:4px;margin-left:6px;border-radius:50%;background:var(--gold-hi);animation:dot 1.2s infinite}
+#keeping i:nth-child(2){animation-delay:.2s}#keeping i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+#done{display:none;flex-direction:column;align-items:center;gap:14px;animation:rise .9s ease both}
+.ready #keeping{display:none}.ready #done{display:flex}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#done p{margin:0 0 4px;font-size:19px;letter-spacing:.24em}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.row .btn{font-size:15px;letter-spacing:.2em;padding:11px 22px 11px 26px}
+#again{background:none;border:0;color:rgba(244,241,232,.6);font:inherit;font-size:14px;letter-spacing:.3em;cursor:pointer;padding:6px}
+.reward .brand{top:calc(env(safe-area-inset-top) + 14px)}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Infinity Core"></canvas>
+<a class="brand" href="/" aria-label="AE Universe Creation"><img src="/assets/ae-three-rings-transparent.webp" alt="" width="74" height="45"><span>AE Universe<b>CREATION</b></span></a>
+<button id="mute" type="button" aria-label="聲音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<section id="intro"><p>以指尖引光，讓畫甦醒。</p><button class="btn" id="start" type="button">輕觸開始</button></section>
+<div id="progress-wrap" aria-hidden="true"><div id="progress"></div></div>
+<section id="reward" aria-live="polite">
+  <canvas id="reward-canvas" width="1080" height="1920"></canvas>
+  <div id="actions">
+    <p id="keeping">正在留住這一幕<i></i><i></i><i></i></p>
+    <div id="done">
+      <p>這一幕，留給你。</p>
+      <div class="row"><button class="btn solid" id="save-video" type="button" hidden>收藏動態版</button><button class="btn" id="save-image" type="button">收藏靜態版</button></div>
+      <button id="again" type="button">再點亮一次</button>
+    </div>
+  </div>
+</section>
+<script src="stage-lights.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
