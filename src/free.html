@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>四週・四道光｜限時桌布 · AE Universe Creation</title>
-<meta name="description" content="四週・四道光。每週五幅原創手繪桌布，開放七日。第一道光：永恆之核。">
+<title>四週・四個系列｜限時桌布 · AE Universe Creation</title>
+<meta name="description" content="四週・四個系列。每週五幅原創手繪桌布，開放七日。第一週：永恆之核。">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://aeuniversecreation.com/free">
-<meta property="og:title" content="四週・四道光｜限時桌布">
+<meta property="og:title" content="四週・四個系列｜限時桌布">
 <meta property="og:description" content="每週五幅原創手繪桌布，開放七日。">
 <meta property="og:image" content="https://aeuniversecreation.com/assets/free/preview/eternal-core-01.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,10 +40,9 @@ body{background:var(--bg);color:var(--ink)}
 .wp-name small{display:block;font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.24em;color:var(--muted);margin-top:2px}
 .dl{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:112px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#e0c48b,#b8924f);color:#1a140a;font-family:"Noto Serif TC",serif;font-size:14px;letter-spacing:.22em;text-indent:.22em;box-shadow:0 2px 8px rgba(150,110,40,.18)}
 .dl:hover{filter:brightness(1.04)}
-/* 本期結束後：下載改為安靜的「本期已結束」，作品圖不再連到原尺寸 */
-.dl.is-ended{background:none;box-shadow:none;color:var(--muted);border:1px solid var(--line);font-size:13px;letter-spacing:.18em;text-indent:.18em;cursor:default;pointer-events:none}
-span.wp-art{cursor:default}
-span.wp-art:hover{transform:none}
+/* 本期結束後：卡片不再提供下載，作品圖不再連到原尺寸 */
+a.wp-art:not([href]){cursor:default;pointer-events:none}
+a.wp-art:not([href]):hover{transform:none}
 .dl:focus-visible,.wp-art:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 22px}.wp{grid-column:span 2}.wp:nth-child(4){grid-column:2/span 2}.wp:nth-child(5){grid-column:4/span 2}}
 @media(min-width:1040px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.wp,.wp:nth-child(4),.wp:nth-child(5){grid-column:auto}}
@@ -78,9 +77,9 @@ html body.ae-polish .site-footer .footer-note,html body.ae-polish .site-footer .
 <button class="menu-backdrop" hidden tabindex="-1" aria-label="Close menu"></button>
 <main id="main">
  <section class="free-hero free-wrap">
-  <p class="eyebrow">四週・四道光</p>
-  <h1>第一道光</h1>
-  <p class="lead">五幅原創手繪桌布，免費開放七日</p>
+  <p class="eyebrow">四週・四個系列</p>
+  <h1>第一週</h1>
+  <p class="lead" id="lead">五幅原創手繪桌布，免費開放七日</p>
   <p class="count" id="count" aria-live="off"><span id="count-label">距本期結束</span><b data-d>--</b><span class="u">天</span><b data-h>--</b><span class="u">時</span><b data-m>--</b><span class="u">分</span></p>
  </section>
 
@@ -113,27 +112,27 @@ html body.ae-polish .site-footer .footer-note,html body.ae-polish .site-footer .
     <a class="dl" href="/assets/free/download/AE-Eternal-Core-05.jpg" download="AE-Eternal-Core-05.jpg">下載</a>
    </li>
   </ul>
-  <p class="quiet">七日後，這五幅將收進桌布組。<a href="/collections">前往收藏系列 →</a></p>
+  <p class="quiet"><span id="quiet-text">七日後，這五幅將收進桌布組。</span><a href="/collections">前往收藏系列 →</a></p>
  </section>
 
  <!-- SLOT: 點亮遊戲入口（待遊戲試玩版完成後放入） data-slot="light-game" -->
 
  <section class="next free-wrap" aria-labelledby="next-h">
-  <h2 id="next-h">接下來的光</h2>
+  <h2 id="next-h">接下來的作品</h2>
   <ul class="waves">
    <li class="wave">
     <div class="wave-art" aria-hidden="true"><img src="/assets/free/preview/wave-2-1.webp" width="270" height="480" alt="" loading="eager"><img src="/assets/free/preview/wave-2-2.webp" width="270" height="480" alt="" loading="eager"></div>
-    <p class="wave-name">第二道光</p>
+    <p class="wave-name">第二週</p>
     <p class="wave-soon">即將開放</p>
    </li>
    <li class="wave">
     <div class="wave-art" aria-hidden="true"><img src="/assets/free/preview/wave-3-1.webp" width="270" height="480" alt="" loading="eager"><img src="/assets/free/preview/wave-3-2.webp" width="270" height="480" alt="" loading="eager"></div>
-    <p class="wave-name">第三道光</p>
+    <p class="wave-name">第三週</p>
     <p class="wave-soon">即將開放</p>
    </li>
    <li class="wave">
     <div class="wave-art" aria-hidden="true"><img src="/assets/free/preview/wave-4-1.webp" width="270" height="480" alt="" loading="eager"><img src="/assets/free/preview/wave-4-2.webp" width="270" height="480" alt="" loading="eager"></div>
-    <p class="wave-name">第四道光</p>
+    <p class="wave-name">第四週</p>
     <p class="wave-soon">即將開放</p>
    </li>
   </ul>
@@ -169,17 +168,17 @@ html body.ae-polish .site-footer .footer-note,html body.ae-polish .site-footer .
   function closeWave(){
     if (document.documentElement.dataset.waveClosed) return;
     document.documentElement.dataset.waveClosed = '1';
-    document.querySelectorAll('a.dl').forEach(function(a){
-      var s = document.createElement('span');
-      s.className = 'dl is-ended'; s.setAttribute('aria-disabled','true'); s.textContent = '本期已結束';
-      a.replaceWith(s);
-    });
+    /* 卡片上的下載鈕直接拿掉，只留頂部那一句「本期已結束」 */
+    document.querySelectorAll('a.dl').forEach(function(a){ a.remove(); });
+    /* 作品圖留在原處，只拿掉連結，不搬動圖片節點 */
     document.querySelectorAll('a.wp-art').forEach(function(a){
-      var s = document.createElement('span');
-      s.className = a.className;
-      while (a.firstChild) s.appendChild(a.firstChild);
-      a.replaceWith(s);
+      a.removeAttribute('href'); a.removeAttribute('download'); a.removeAttribute('aria-label');
+      a.setAttribute('aria-disabled','true');
     });
+    var lead = document.getElementById('lead');
+    if (lead) lead.textContent = '五幅原創手繪桌布，免費開放已結束';
+    var qt = document.getElementById('quiet-text');
+    if (qt) qt.textContent = '這五幅已收進桌布組。';
   }
   tick();
   /* iPhone／iPad：拿掉 download 屬性，點「下載」或作品圖會直接打開原尺寸圖片，方便長按存入照片；桌機維持下載 */
