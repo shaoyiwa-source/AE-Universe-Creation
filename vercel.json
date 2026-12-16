@@ -6,6 +6,10 @@
       "destination": "/free.html"
     },
     {
+      "source": "/free/",
+      "destination": "/free.html"
+    },
+    {
       "source": "/gallery",
       "destination": "/gallery.html"
     },
