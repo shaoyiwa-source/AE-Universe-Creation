@@ -196,7 +196,10 @@ html body.ae-polish .site-footer .footer-note,html body.ae-polish .site-footer .
     var a = e.target && e.target.closest ? e.target.closest('a.dl[href], a.wp-art[href]') : null;
     if (!a) return;
     var m = (a.getAttribute('href') || '').match(/AE-Eternal-Core-(\d\d)\.jpg/);
-    try { window.va('event', { name: 'free_download', data: { work: m ? m[1] : '', via: a.classList.contains('dl') ? 'button' : 'image' } }); } catch (err) {}
+    var path = location.pathname;
+    var cm = path.match(/^\/free\/([prfdg])\/?$/);
+    var channel = cm ? cm[1] : (/^\/free(\.html)?\/?$/.test(path) ? 'direct' : 'other');
+    try { window.va('event', { name: 'free_download', data: { work: m ? m[1] : '', via: a.classList.contains('dl') ? 'button' : 'image', channel: channel, path: path } }); } catch (err) {}
   }, true);
   document.documentElement.dataset.theme = 'light';
   document.documentElement.lang = 'zh-Hant';

@@ -10,6 +10,46 @@
       "destination": "/free.html"
     },
     {
+      "source": "/free/p",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/p/",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/r",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/r/",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/f",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/f/",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/d",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/d/",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/g",
+      "destination": "/free.html"
+    },
+    {
+      "source": "/free/g/",
+      "destination": "/free.html"
+    },
+    {
       "source": "/gallery",
       "destination": "/gallery.html"
     },
