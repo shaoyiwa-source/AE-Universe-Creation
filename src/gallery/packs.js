@@ -76,6 +76,7 @@ export class PackHost {
   get H() { return this.alive.H; }
   // the work's place on screen; when the work changes, light that stays (frames, LEDs) glides to the new place
   get rect() {
+    if (this.rectOverride) return { ...this.rectOverride }; // the player moves the work itself (showcase scene change)
     const to = this.alive.rect, g = this.glide;
     if (!g || !to) return to;
     const q = Math.min(1, (performance.now() - g.at) / g.ms), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
@@ -137,11 +138,13 @@ export class PackHost {
   }
 
   // ---- camera (one at a time): moves the painting and its light layers together, like a film camera ----
-  setCamera(spec, media, r, neon) {
+  // opts.easeIn (ms): start from the plain, straight-on view and ease into the camera's own move (no jump at a scene change)
+  setCamera(spec, media, r, neon, opts) {
     // the previous work keeps its last camera pose through the transition (the player clears it afterwards)
     for (const el of [this.alive.back, this.alive.front]) el.style.transform = '';
     if (neon) neon.style.transform = ''; // the neon frame belongs to the new work (no leftover pose)
-    this.cam = null; this.camPose = null;
+    this.cam = null; this.camPose = null; this.camRaw = null;
+    this.camIn = opts && opts.easeIn ? { at: performance.now(), ms: opts.easeIn } : null;
     const pk = spec && PACKS.get(spec.id);
     if (!pk || pk.type !== 'camera' || !media || !r) { this.cam = null; return; }
     const p = paramsFor(pk, spec.p);
@@ -159,18 +162,25 @@ export class PackHost {
     const dx = ((pose.x ?? 0.5) - 0.5) * r.w, dy = ((pose.y ?? 0.5) - 0.5) * r.h;
     // the focal point is drawn towards the centre of the screen as the camera moves in
     const tx = (W / 2 - (cx + dx * s)) * pull, ty = (H / 2 - (cy + dy * s)) * pull;
-    const tf = `perspective(1600px) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotateX(${(pose.rx || 0).toFixed(2)}deg) rotateY(${(pose.ry || 0).toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    let ss = s, ttx = tx, tty = ty, rx = pose.rx || 0, ry = pose.ry || 0;
+    if (this.camIn) { // easing in from the straight-on view
+      const u = Math.min(1, (performance.now() - this.camIn.at) / this.camIn.ms), e = u * u * (3 - 2 * u);
+      ss = 1 + (s - 1) * e; ttx *= e; tty *= e; rx *= e; ry *= e;
+      if (u >= 1) this.camIn = null;
+    }
+    const tf = `perspective(1600px) translate(${ttx.toFixed(1)}px, ${tty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${ss.toFixed(4)})`;
     c.media.style.transformOrigin = '50% 50%'; c.media.style.transform = tf;
     // only the light over the work moves with it; the far layer (rays, veils, distant dust) stays in the room
     this.alive.front.style.transformOrigin = `${cx}px ${cy}px`; this.alive.front.style.transform = tf;
     if (c.neon) { c.neon.style.transformOrigin = '50% 50%'; c.neon.style.transform = tf; }
-    this.camPose = { s: +s.toFixed(3), tx: Math.round(tx), ty: Math.round(ty), rx: +(pose.rx || 0).toFixed(1), ry: +(pose.ry || 0).toFixed(1), max: +c.maxZoom.toFixed(2) };
+    this.camPose = { s: +ss.toFixed(3), tx: Math.round(ttx), ty: Math.round(tty), rx: +rx.toFixed(1), ry: +ry.toFixed(1), max: +c.maxZoom.toFixed(2) };
+    this.camRaw = { s: ss, tx: ttx, ty: tty, rx, ry }; // the exact pose on screen (a scene change starts from here)
   }
   resetCamera() {
     const c = this.cam;
     if (c) { c.media.style.transform = ''; c.media.style.animation = ''; c.media.style.transformOrigin = ''; if (c.neon) c.neon.style.transform = ''; }
     for (const el of [this.alive.back, this.alive.front]) { el.style.transform = ''; }
-    this.cam = null; this.camPose = null;
+    this.cam = null; this.camPose = null; this.camRaw = null; this.camIn = null;
   }
 
   // the effects of the work now on screen: [{ id, p }]

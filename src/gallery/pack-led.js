@@ -49,6 +49,14 @@ export default {
       if (p.colors === 'rainbow') return hsv(x);
       if (p.colors === 'warm') return mix([255, 214, 160], [255, 240, 214], 0.5 + 0.5 * Math.sin(x * TAU));
       if (p.colors === 'gold') return mix([236, 205, 140], [255, 232, 180], 0.5 + 0.5 * Math.sin(x * TAU));
+      if (p.colors === 'goldmix') { // warm gold base with soft touches of the painting's own colours
+        const base = mix([236, 205, 140], [255, 232, 180], 0.5 + 0.5 * Math.sin(x * TAU));
+        const pal = host.palette.slice(0, 4); if (!pal.length) return base;
+        const w = Math.max(0, Math.sin(x * TAU * 2 - 0.8)) ** 2 * 0.32; // colour appears in soft bands, never everywhere
+        const f = x * pal.length, i = Math.floor(f) % pal.length, pc = mix(pal[i], pal[(i + 1) % pal.length], f - Math.floor(f));
+        const soft = mix(pc, [255, 236, 200], 0.5); // soften saturation
+        return mix(base, soft, w);
+      }
       const cs = p.colors === 'painting' ? host.palette.slice(0, 4) : [hex(p.c1), hex(p.c2), hex(p.c3)];
       const n = cs.length, f = x * n, i = Math.floor(f) % n;
       return mix(cs[i], cs[(i + 1) % n], f - Math.floor(f));

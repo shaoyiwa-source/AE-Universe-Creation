@@ -14,6 +14,27 @@ export default {
       frame(dt) {
         t += dt; const q = Math.min(1, t / life), env = Math.sin(Math.PI * q) ** 0.5, bt = t / 0.405, pulse = (1 - (bt - Math.floor(bt))) ** 3;
         const ctx = host.front; ctx.save(); ctx.lineCap = 'round';
+        // 耀盛展演 (/showcase): the sweep no longer crosses the painting — three soft beams glide past outside the frame
+        if (document.documentElement.classList.contains('showcase')) {
+          const small = Math.min(window.innerWidth, window.innerHeight) < 600;
+          const env2 = Math.sin(Math.PI * q) ** 0.8, off = Math.max(10, Math.min(r.w, r.h) * 0.06);
+          ctx.globalCompositeOperation = 'lighter';
+          for (let i = 0; i < 3; i++) {
+            const c = C[(i * 2 + Math.floor(seed)) % 6], a = env2 * (small ? 0.22 : 0.3), drift = (q - 0.5) * 0.3;
+            let p0, p1;
+            if (i === 0) { const x = r.x - off; p0 = [x - r.w * 0.05, r.y - r.h * 0.25]; p1 = [x + r.w * 0.05, r.y + r.h * 1.25]; }
+            else if (i === 1) { const x = r.x + r.w + off; p0 = [x + r.w * 0.05, r.y - r.h * 0.25]; p1 = [x - r.w * 0.05, r.y + r.h * 1.25]; }
+            else { const y = r.y - Math.max(off * 1.6, r.h * 0.06); p0 = [r.x - r.w * 0.2, y + r.h * 0.04]; p1 = [r.x + r.w * 1.2, y - r.h * 0.04]; }
+            const dx = (p1[0] - p0[0]) * drift, dy = (p1[1] - p0[1]) * drift;
+            p0 = [p0[0] + dx, p0[1] + dy]; p1 = [p1[0] + dx, p1[1] + dy];
+            const lg = ctx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+            lg.addColorStop(0, rgba(c, 0)); lg.addColorStop(0.5, rgba(c, a)); lg.addColorStop(1, rgba(c, 0));
+            ctx.strokeStyle = lg; ctx.lineWidth = small ? 6 : 9; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+          }
+          ctx.restore();
+          return t < life;
+        }
         for (let i = 0; i < 6; i++) {
           const ox = i % 3 === 0 ? r.x - r.w * 0.06 : i % 3 === 1 ? r.x + r.w * 1.06 : r.x + r.w * (0.2 + i * 0.11), oy = i % 3 === 2 ? -16 : r.y + r.h * (0.12 + (i % 4) * 0.2);
           const ph = t * (1.1 + i * 0.13) + i * 1.7 + seed, tx = r.x + r.w * (0.5 + 0.4 * Math.sin(ph)), ty = r.y + r.h * (0.3 + 0.42 * (0.5 + 0.5 * Math.cos(ph * 1.3)));

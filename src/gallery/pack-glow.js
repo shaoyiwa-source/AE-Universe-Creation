@@ -10,11 +10,23 @@ export default {
     const x = r.x + r.w * f[0], y = r.y + r.h * f[1];
     const spots = Array.from({ length: 5 }, (_, i) => { const pt = host.livingPoint() || [r.x + r.w * Math.random(), r.y + r.h * Math.random()]; return { x: pt[0], y: pt[1], at: 0.16 + i * 0.11 }; });
     let t = 0; const life = 1.7;
+    const calm = document.documentElement.classList.contains('showcase'); // 耀盛展演: a gentler bloom, so the painting stays readable
     host.chime('glow');
     return {
       frame(dt) {
         t += dt; const ctx = host.front, q = Math.min(1, t / life), a = Math.max(0, 1 - q) ** 1.3, rise = Math.min(1, q * 4), R = (0.35 + 0.65 * rise) * Math.min(r.w * 0.62, 320);
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        if (calm) {
+          // soft warm bloom behind and around the frame instead of a bright core and rays over the painting
+          const cx = r.x + r.w / 2, cy = r.y + r.h / 2, R2 = Math.hypot(r.w, r.h) * 0.66 * (0.9 + 0.1 * rise), inner = Math.hypot(r.w, r.h) * 0.5;
+          const g2 = ctx.createRadialGradient(cx, cy, inner, cx, cy, R2);
+          g2.addColorStop(0, `rgba(255,226,150,${0.28 * a})`); g2.addColorStop(1, 'rgba(240,180,70,0)');
+          ctx.fillStyle = g2;
+          const ring = new Path2D(); ring.rect(cx - R2, cy - R2, R2 * 2, R2 * 2); ring.rect(r.x, r.y, r.w, r.h); // bloom stays off the painting
+          ctx.fill(ring, 'evenodd');
+          ctx.restore();
+          return t < life + 1.3;
+        }
         const g = ctx.createRadialGradient(x, y, 0, x, y, R);
         g.addColorStop(0, `rgba(255,250,222,${0.9 * a})`); g.addColorStop(0.25, `rgba(255,220,120,${0.5 * a})`); g.addColorStop(0.6, `rgba(240,170,45,${0.18 * a})`); g.addColorStop(1, 'rgba(240,170,45,0)');
         ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2);

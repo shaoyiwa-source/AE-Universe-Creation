@@ -1311,15 +1311,17 @@ function startMusic() {
 
 async function show(i) {
   busy = true;
+  // 耀盛展演: from this moment the leaving work holds its camera pose; the change itself moves frame and painting as one
+  scHand = SC && shown ? { pose: packs.camRaw ? { ...packs.camRaw } : { s: 1, tx: 0, ty: 0, rx: 0, ry: 0 } } : null;
   const work = list[i];
   alive.detach();
   { const it = itemOf(work.id) || {}; packs.keep((god.open ? god.fx : (it.fx || modeFx())).map(e => e.id)); } // the same effect carries on through the change
   const nextSlot = shown ? 1 - cur : cur;
   const incoming = slides[nextSlot];
   const ok = await loadInto(nextSlot, work);
-  if (!ok) { busy = false; if (list.length > 1) { list.splice(i, 1); idx = i % list.length; buildStrip(); return show(idx); } return; }
+  if (!ok) { busy = false; scHand = null; if (list.length > 1) { list.splice(i, 1); idx = i % list.length; buildStrip(); return show(idx); } return; }
   const r = placeSlide(nextSlot);
-  packs.glideTo(r); // frames and LEDs that carry on move to the new work as it arrives
+  if (!scHand) packs.glideTo(r); // frames and LEDs that carry on move to the new work as it arrives
   const media = mediaOf(nextSlot);
   curItem = itemOf(work.id);
   curDur = (curItem && curItem.duration) || S.interval;
@@ -1348,9 +1350,16 @@ async function show(i) {
   fx.setArtRect(r); placeNeon(r);
   // a transition package chosen in God mode (or a one-off preview) takes the place of the built-in one
   const trSet = god.previewTr || (curItem && curItem.tr) || null; god.previewTr = null;
-  packs.setCamera(god.open ? god.cam : (curItem && curItem.cam) || null, media, r, neon); camT = 0;
-  const tpk = trSet && transitionPack(trSet.id);
-  await runTransition(kind, { from, to: incoming, fromImg: fromMedia, fromRect: from ? from.rect : null, rect: r, points: pts, W: stage.clientWidth, H: stage.clientHeight, fx, speed: Math.max(0.5, Math.min(1.3, curDur / 12)), pack: tpk, params: tpk ? paramsFor(tpk, trSet.p) : null });
+  const camSpec = god.open ? god.cam : (curItem && curItem.cam) || null;
+  if (!scHand) { packs.setCamera(camSpec, media, r, neon); camT = 0; }
+  const tpk = trSet && transitionPack(trSet.id), speed = Math.max(0.5, Math.min(1.3, curDur / 12));
+  if (scHand) { // 耀盛展演: a cross-fade in place, timed with the frame's move (see scHandStep)
+    if (tpk || !SC_FADES[kind]) kind = 'dissolve';
+    Object.assign(scHand, { from: fromMedia, to: media, fromR: from.rect, toR: r, t0: performance.now(), ms: SC_FADES[kind] * speed });
+    scHandStep();
+  }
+  await runTransition(kind, { from, to: incoming, fromImg: fromMedia, fromRect: from ? from.rect : null, rect: r, points: pts, W: stage.clientWidth, H: stage.clientHeight, fx, speed, soft: !!scHand, pack: scHand ? null : tpk, params: tpk && !scHand ? paramsFor(tpk, trSet.p) : null });
+  if (scHand) { scHandEnd(); packs.setCamera(camSpec, media, r, neon, { easeIn: 1400 }); camT = 0; } // the new camera starts from the straight-on view the change ended in
   if (from) { from.classList.remove('live'); from.querySelector('video').pause(); if (fromMedia) { fromMedia.style.transform = ''; fromMedia.style.animation = ''; } }
   cur = nextSlot; shown = true; elapsed = 0; busy = false;
   wakeAlive();
@@ -1358,6 +1367,32 @@ async function show(i) {
   const nx = list[(i + 1) % list.length];
   if (nx && nx.type !== 'video') { const p = new Image(); p.decoding = 'async'; p.src = nx.src; }
   if (pending) { const p = pending; pending = null; p.to != null ? jump(p.to) : go(p.dir); }
+}
+// ---- 耀盛展演 scene change: frame, lights and painting always share one place, one size and one camera pose ----
+// 0–60%: the leaving camera eases back to the straight-on view (painting, frame and LEDs together);
+// 30–100%: the frame glides from the leaving work's place to the arriving one's, and both paintings fill exactly that frame;
+// the two paintings cross-fade over the whole change. Afterwards the new camera eases in from the straight-on view.
+const SC_FADES = { dissolve: 2000, bloom: 2600 }; // must match the durations in transitions.js
+let scHand = null;
+function scHandStep() {
+  const h = scHand; if (!h || !h.t0 || player.hidden) return;
+  const u = Math.min(1, (performance.now() - h.t0) / h.ms), sm = (v) => v * v * (3 - 2 * v);
+  const k = 1 - sm(Math.min(1, u / 0.6)), b = sm(Math.max(0, (u - 0.3) / 0.7));
+  const A = h.fromR, Z = h.toR, P = h.pose;
+  const B = { x: A.x + (Z.x - A.x) * b, y: A.y + (Z.y - A.y) * b, w: A.w + (Z.w - A.w) * b, h: A.h + (Z.h - A.h) * b };
+  const tf = `perspective(1600px) translate(${(P.tx * k).toFixed(1)}px, ${(P.ty * k).toFixed(1)}px) rotateX(${(P.rx * k).toFixed(2)}deg) rotateY(${(P.ry * k).toFixed(2)}deg) scale(${(1 + (P.s - 1) * k).toFixed(4)})`;
+  const box = { left: B.x + 'px', top: B.y + 'px', width: B.w + 'px', height: B.h + 'px' };
+  for (const m of [h.from, h.to]) if (m) Object.assign(m.style, box, { objectFit: 'cover', animation: 'none', transformOrigin: '50% 50%', transform: tf });
+  alive.front.style.transformOrigin = `${B.x + B.w / 2}px ${B.y + B.h / 2}px`; alive.front.style.transform = tf; // the frame and the LEDs on it
+  Object.assign(neon.style, box, { transformOrigin: '50% 50%', transform: tf });
+  packs.rectOverride = B; fx.setArtRect(B);
+}
+function scHandEnd() {
+  const h = scHand; scHand = null; packs.rectOverride = null; packs.glide = null;
+  if (!h || !h.t0) return;
+  for (const [m, R] of [[h.from, h.fromR], [h.to, h.toR]]) if (m && R) Object.assign(m.style, { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px', objectFit: '', transform: '', transformOrigin: '' });
+  alive.front.style.transform = ''; neon.style.transform = '';
+  fx.setArtRect(h.toR); placeNeon(h.toR);
 }
 let lastKind = '';
 function pickTransition(modePool) {
@@ -1626,11 +1661,12 @@ fx.onFrame = (dt) => {
   sound.visualLead = Math.min(0.05, (sound.visualLead || 0.016) * 0.9 + dt * 0.1); // one frame ahead, averaged
   alive.frame(dt, playing);
   hearOwnMusic(dt);
+  scHandStep(); // before the lights draw, so frame, LEDs and painting share this frame's place
   packs.frame(dt);
   showcaseFrame(dt);
   player.classList.toggle('lights-only', (packs.lightsOnly || 0) > 0.5); // pure light art: only the lights are on stage
   // manual paging: the camera plays its move once and holds; God mode loops it; otherwise it follows the work's time
-  if (packs.cam && shown) { const manual = S.advance === 'manual'; if (god.open || (manual && playing)) camT += dt; packs.cameraFrame(god.open ? (camT % curDur) / curDur : manual ? Math.min(1, camT / curDur) : elapsed / curDur); }
+  if (packs.cam && shown && !scHand) { const manual = S.advance === 'manual'; if (god.open || (manual && playing)) camT += dt; packs.cameraFrame(god.open ? (camT % curDur) / curDur : manual ? Math.min(1, camT / curDur) : elapsed / curDur); }
   // while the camera is close or at an angle, the title steps aside (like a documentary); it returns with the whole
   const cp = packs.camPose; player.classList.toggle('cam-close', !!cp && (cp.s > 1.12 || Math.abs(cp.ry) > 6 || Math.abs(cp.rx) > 6));
   if (listener.on) {
@@ -1781,6 +1817,7 @@ player.addEventListener('pointerdown', (e) => {
   sound.ensure(); if (playing && S.music !== 'none' && !player.classList.contains('muted')) sound.nudgeTrack(); // a touch brings a stopped track back
   const hit = fx.pointerDown(x, y);
   if (hit.seed) sound.chime(x / r.width, y / r.height, true);
+  else if (SC) { const was = sound.chimeOn; sound.chimeOn = true; sound.chime(x / r.width, y / r.height, false); sound.chimeOn = was; } // 耀盛展演: a touch on the painting answers with a soft chime
   else if (S.interact.ripple || S.interact.chime) sound.chime(x / r.width, y / r.height, false);
 });
 player.addEventListener('pointermove', (e) => {
