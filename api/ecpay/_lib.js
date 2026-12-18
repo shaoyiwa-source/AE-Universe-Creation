@@ -95,9 +95,10 @@ function autoSubmitForm(action, fields) {
 
 const { paymentAllowed, paymentMode, hasCompleteKeys } = require('../_payment-gate');
 
+// ECPay official AIO test merchant (developers.ecpay.com.tw, 系統介接測試相關資訊).
 const STAGE_AIO = {
   merchantID: '3002607',
-  hashKey: 'pwFHCfeFwwyFB0PLwGVxX7dFwCYIEXQY',
+  hashKey: 'pwFHCqoQZGmho4w6',
   hashIV: 'EkRm7iFT261dpevs',
   checkoutUrl: 'https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5',
 };
@@ -129,9 +130,12 @@ function getAioCredentials() {
       checkoutUrl: LIVE_AIO_CHECKOUT,
     };
   }
-  const envId = String(process.env.ECPAY_MERCHANT_ID || '').trim();
-  const envKey = String(process.env.ECPAY_HASH_KEY || '').trim();
-  const envIv = String(process.env.ECPAY_HASH_IV || '').trim();
+  // Stage must never use the live merchant credentials (ECPAY_MERCHANT_ID/KEY/IV),
+  // which are also present on Preview and caused ECPay Stage error 10200074.
+  // Optional dedicated stage overrides: ECPAY_STAGE_MERCHANT_ID/HASH_KEY/HASH_IV.
+  const envId = String(process.env.ECPAY_STAGE_MERCHANT_ID || '').trim();
+  const envKey = String(process.env.ECPAY_STAGE_HASH_KEY || '').trim();
+  const envIv = String(process.env.ECPAY_STAGE_HASH_IV || '').trim();
   const any = Boolean(envId || envKey || envIv);
   if (any && !(envId && envKey && envIv)) {
     const err = new Error('Incomplete ECPay stage keys.');

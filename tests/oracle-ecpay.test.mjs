@@ -246,3 +246,63 @@ test('invalid ORACLE_CARDS_BASE_URL falls back to the Production card site', asy
     delete process.env.ORACLE_CARDS_BASE_URL;
   }
 });
+
+// Stage vs live credential selection.
+const { getAioCredentials } = require('../api/ecpay/_lib.js');
+function withEnv(vars, fn) {
+  const keys = ['ECPAY_MODE', 'VERCEL_ENV', 'ECPAY_MERCHANT_ID', 'ECPAY_HASH_KEY', 'ECPAY_HASH_IV', 'ECPAY_STAGE_MERCHANT_ID', 'ECPAY_STAGE_HASH_KEY', 'ECPAY_STAGE_HASH_IV'];
+  const saved = Object.fromEntries(keys.map(k => [k, process.env[k]]));
+  for (const k of keys) delete process.env[k];
+  Object.assign(process.env, vars);
+  try { return fn(); } finally {
+    for (const k of keys) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
+  }
+}
+const LIVE_LIKE = { ECPAY_MERCHANT_ID: '3999999', ECPAY_HASH_KEY: 'livekeylivekey00', ECPAY_HASH_IV: 'liveivliveiv0000' };
+
+test('stage mode on Preview uses ECPay official Stage test merchant even when live keys are present', async () => {
+  await withEnv({ ECPAY_MODE: 'stage', VERCEL_ENV: 'preview', ...LIVE_LIKE }, async () => {
+    const c = getAioCredentials();
+    assert.equal(c.mode, 'stage');
+    assert.equal(c.merchantID, '3002607');
+    assert.equal(c.hashKey, 'pwFHCqoQZGmho4w6');
+    assert.equal(c.hashIV, 'EkRm7iFT261dpevs');
+    assert.equal(c.checkoutUrl, 'https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5');
+    for (const sku of ['ORACLE-FULL-149', 'ORACLE-BUNDLE-399']) {
+      const { action, fields } = await checkoutFields(sku);
+      assert.equal(action, 'https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5');
+      assert.equal(fields.MerchantID, '3002607');
+      assert.equal(fields.CheckMacValue, createCheckMacValue(fields, 'pwFHCqoQZGmho4w6', 'EkRm7iFT261dpevs'));
+      // verification side accepts a callback signed with the same Stage key
+      const cb = paidCallback(fields);
+      const res = mockRes();
+      await orderResult(req('POST', { body: cb }), res);
+      assert.ok(res.body.includes(specCode(oracle.getOracleSku(sku).tier, fields.MerchantTradeNo.slice(-8))));
+    }
+  });
+});
+
+test('stage mode honours dedicated ECPAY_STAGE_* overrides', () => {
+  withEnv({ ECPAY_MODE: 'stage', VERCEL_ENV: 'preview', ...LIVE_LIKE, ECPAY_STAGE_MERCHANT_ID: '2000132', ECPAY_STAGE_HASH_KEY: '5294y06JbISpM5x9', ECPAY_STAGE_HASH_IV: 'v77hoKGq4kWxNNIS' }, () => {
+    const c = getAioCredentials();
+    assert.equal(c.merchantID, '2000132');
+    assert.equal(c.hashKey, '5294y06JbISpM5x9');
+  });
+});
+
+test('live mode still reads ECPAY_MERCHANT_ID/HASH_KEY/HASH_IV and live checkout URL', () => {
+  withEnv({ ECPAY_MODE: 'live', VERCEL_ENV: 'production', ...LIVE_LIKE }, () => {
+    const c = getAioCredentials();
+    assert.equal(c.mode, 'live');
+    assert.equal(c.merchantID, LIVE_LIKE.ECPAY_MERCHANT_ID);
+    assert.equal(c.hashKey, LIVE_LIKE.ECPAY_HASH_KEY);
+    assert.equal(c.hashIV, LIVE_LIKE.ECPAY_HASH_IV);
+    assert.equal(c.checkoutUrl, 'https://payment.ecpay.com.tw/Cashier/AioCheckOut/V5');
+  });
+});
+
+test('stage mode on Production stays closed', () => {
+  withEnv({ ECPAY_MODE: 'stage', VERCEL_ENV: 'production' }, () => {
+    assert.throws(() => getAioCredentials());
+  });
+});
