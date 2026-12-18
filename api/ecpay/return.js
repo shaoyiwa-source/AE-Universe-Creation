@@ -29,7 +29,7 @@ async function persistPaid(state) {
   return { idempotent: false };
 }
 
-module.exports = async function handler(req, res) {
+const wallpaperReturn = async function handler(req, res) {
   if (paymentClosedResponse(res)) return;
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -123,4 +123,14 @@ module.exports = async function handler(req, res) {
   }
 
   return res.status(200).send('1|OK');
+};
+
+// 療癒聲光牌組 orders (trade no AEO…) are acknowledged by the stateless oracle handler.
+module.exports = async function dispatch(req, res) {
+  try {
+    if (req.method === 'POST' && require('./_oracle').isOracleTradeBody(req)) {
+      return require('./_oracle').serverReturn(req, res);
+    }
+  } catch (_) {}
+  return wallpaperReturn(req, res);
 };

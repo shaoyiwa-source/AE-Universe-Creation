@@ -108,7 +108,7 @@ function page(res, lang, titleEn, titleZh, body) {
 </html>`);
 }
 
-module.exports = async function handler(req, res) {
+const wallpaperOrderResult = async function handler(req, res) {
   if (paymentClosedResponse(res)) return;
   if (req.method !== 'POST' && req.method !== 'GET') {
     res.setHeader('Allow', 'GET, POST');
@@ -208,4 +208,14 @@ module.exports = async function handler(req, res) {
       <input type="hidden" name="order_token" value="${escapeHtml(orderToken)}">
     </form>
   `);
+};
+
+// 療癒聲光牌組 orders (trade no AEO…) show the HMAC unlock code after verified payment.
+module.exports = async function dispatch(req, res) {
+  try {
+    if (require('../../ecpay/_oracle').isOracleTradeBody(req)) {
+      return require('../../ecpay/_oracle').orderResult(req, res);
+    }
+  } catch (_) {}
+  return wallpaperOrderResult(req, res);
 };
