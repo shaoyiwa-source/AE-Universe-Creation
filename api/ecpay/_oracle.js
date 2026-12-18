@@ -119,6 +119,68 @@ function verifyOraclePaid(body, creds) {
   return { ok: true, reason: 'PAID_VERIFIED', merchantTradeNo, record: parsed.record, id8: parsed.id8 };
 }
 
+// Preview deployments sit behind Vercel Deployment Protection: the cross-site POST
+// from ECPay carries no Vercel auth cookie, so Vercel answers 302 to SSO and the
+// browser lands back as a GET with the ECPay body lost. To survive that, the
+// OrderResultURL carries the trade no plus an HMAC tag; the result page then asks
+// ECPay directly (QueryTradeInfo) and issues the code only if ECPay's signed reply
+// says the trade is paid for the right merchant, trade no and amount.
+const RETURN_TAG_PREFIX = 'ae-oracle-return-v1:';
+const QUERY_URL = {
+  stage: 'https://payment-stage.ecpay.com.tw/Cashier/QueryTradeInfo/V5',
+  live: 'https://payment.ecpay.com.tw/Cashier/QueryTradeInfo/V5',
+};
+
+function returnTag(merchantTradeNo) {
+  const key = signingSecret();
+  if (!key) return '';
+  return crypto.createHmac('sha256', key).update(RETURN_TAG_PREFIX + merchantTradeNo).digest('hex').slice(0, 32);
+}
+
+function verifyReturnTag(merchantTradeNo, tag) {
+  const expected = returnTag(merchantTradeNo);
+  const got = String(tag || '').toLowerCase();
+  if (!expected || !/^[a-f0-9]{32}$/.test(got)) return false;
+  return crypto.timingSafeEqual(Buffer.from(got), Buffer.from(expected));
+}
+
+async function queryOraclePaid(merchantTradeNo, creds) {
+  const parsed = parseOracleTradeNo(merchantTradeNo);
+  if (!parsed) return { ok: false, reason: 'NOT_ORACLE' };
+  const payload = {
+    MerchantID: creds.merchantID,
+    MerchantTradeNo: merchantTradeNo,
+    TimeStamp: String(Math.floor(Date.now() / 1000)),
+  };
+  payload.CheckMacValue = createCheckMacValue(payload, creds.hashKey, creds.hashIV);
+  let values;
+  try {
+    const resp = await fetch(QUERY_URL[creds.mode] || QUERY_URL.stage, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(payload).toString(),
+      redirect: 'error',
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!resp.ok) return { ok: false, reason: 'QUERY_HTTP_' + resp.status };
+    const raw = await resp.text();
+    if (raw.length > 16000) return { ok: false, reason: 'QUERY_TOO_LARGE' };
+    values = Object.fromEntries(new URLSearchParams(raw));
+  } catch (_) {
+    return { ok: false, reason: 'QUERY_FAILED' };
+  }
+  const base = { merchantTradeNo, record: parsed.record, id8: parsed.id8 };
+  const mac = String(values.CheckMacValue || '').toUpperCase();
+  if (!/^[A-F0-9]{64}$/.test(mac) || !timingSafeEqualHex(mac, createCheckMacValue(values, creds.hashKey, creds.hashIV))) {
+    return { ok: false, reason: 'QUERY_BAD_MAC', ...base };
+  }
+  if (String(values.MerchantID || '') !== String(creds.merchantID)) return { ok: false, reason: 'MERCHANT_MISMATCH', ...base };
+  if (String(values.MerchantTradeNo || '') !== merchantTradeNo) return { ok: false, reason: 'TRADE_MISMATCH', ...base };
+  if (String(values.TradeStatus) !== '1') return { ok: false, reason: 'NOT_PAID', ...base };
+  if (Number.parseInt(String(values.TradeAmt || ''), 10) !== parsed.record.amount) return { ok: false, reason: 'AMOUNT_MISMATCH', ...base };
+  return { ok: true, reason: 'PAID_VERIFIED_BY_QUERY', ...base };
+}
+
 function isOracleRequest(req) {
   const q = req.query || {};
   if (String(q.route || '') === 'oracle') return true;
@@ -131,8 +193,11 @@ function isOracleRequest(req) {
 }
 
 function isOracleTradeBody(req) {
-  const body = req.method === 'POST' ? parseRequestBody(req) : (req.query || {});
-  return Boolean(parseOracleTradeNo(body && body.MerchantTradeNo));
+  const q = req.query || {};
+  if (parseOracleTradeNo(q.t)) return true;
+  const body = req.method === 'POST' ? parseRequestBody(req) : q;
+  if (parseOracleTradeNo(body && body.MerchantTradeNo)) return true;
+  return Boolean(parseOracleTradeNo(q.MerchantTradeNo));
 }
 
 function pageShell(title, inner, nonce) {
@@ -199,9 +264,10 @@ async function checkout(req, res) {
   if (!baseUrl.startsWith('https://')) return res.status(500).send('ECPay callback URLs must be HTTPS.');
   // Always return to the same deployment that created the order (Preview stays on Preview).
   const returnURL = baseUrl + '/api/ecpay/return';
-  const orderResultURL = baseUrl + '/api/payment/ecpay-v2/order-result';
-
   const merchantTradeNo = makeOracleTradeNo(rec.sku);
+  const orderResultURL = baseUrl + '/api/payment/ecpay-v2/order-result?t=' + encodeURIComponent(merchantTradeNo) +
+    '&s=' + returnTag(merchantTradeNo);
+
   const fields = {
     MerchantID: creds.merchantID,
     MerchantTradeNo: merchantTradeNo,
@@ -262,11 +328,18 @@ async function orderResult(req, res) {
     return sendHtml(res, 200, pageShell('付款未開放', '<h1>付款未開放</h1>'));
   }
   const body = req.method === 'POST' ? parseRequestBody(req) : {};
-  const tradeNo = String(body.MerchantTradeNo || (req.query && req.query.MerchantTradeNo) || '');
+  const tradeNo = String(body.MerchantTradeNo || (req.query && (req.query.MerchantTradeNo || req.query.t)) || '');
   const parsed = parseOracleTradeNo(tradeNo);
 
   // Only a POST carrying ECPay's signed result can reveal the code.
-  const v = req.method === 'POST' ? verifyOraclePaid(body, creds) : { ok: false, reason: 'GET' };
+  let v = req.method === 'POST' ? verifyOraclePaid(body, creds) : { ok: false, reason: 'GET' };
+  const q = req.query || {};
+  const qTrade = String(q.t || '');
+  // ECPay's signed POST is absent (e.g. lost to the Preview protection redirect):
+  // accept only our own HMAC-tagged trade no, then confirm payment with ECPay itself.
+  if (!v.ok && v.reason !== 'NOT_PAID' && v.reason !== 'SIMULATED' && parseOracleTradeNo(qTrade) && verifyReturnTag(qTrade, q.s)) {
+    v = await queryOraclePaid(qTrade, creds);
+  }
   if (!v.ok) {
     const unpaid = v.reason === 'NOT_PAID';
     return sendHtml(res, 200, pageShell('付款結果',
@@ -301,5 +374,5 @@ async function orderResult(req, res) {
 
 module.exports = {
   ORACLE_SKUS, getOracleSku, makeOracleTradeNo, parseOracleTradeNo, makeUnlockCode, unlockUrl,
-  verifyOraclePaid, cardsBaseUrl, isOracleRequest, isOracleTradeBody, checkout, serverReturn, orderResult, signingSecret,
+  verifyOraclePaid, queryOraclePaid, returnTag, verifyReturnTag, cardsBaseUrl, isOracleRequest, isOracleTradeBody, checkout, serverReturn, orderResult, signingSecret,
 };

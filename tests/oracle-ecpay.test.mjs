@@ -83,7 +83,12 @@ for (const [sku, tier, amount] of [['ORACLE-FULL-149', '149', 149], ['ORACLE-BUN
     assert.match(fields.MerchantTradeNo, /^AE(O1|O3)[A-Z0-9]{15}$/);
     assert.ok(fields.MerchantTradeNo.length <= 20);
     assert.equal(fields.ReturnURL, 'https://preview.example.test/api/ecpay/return');
-    assert.equal(fields.OrderResultURL, 'https://preview.example.test/api/payment/ecpay-v2/order-result');
+    {
+      const u = new URL(fields.OrderResultURL);
+      assert.equal(u.origin + u.pathname, 'https://preview.example.test/api/payment/ecpay-v2/order-result');
+      assert.equal(u.searchParams.get('t'), fields.MerchantTradeNo);
+      assert.equal(u.searchParams.get('s'), oracle.returnTag(fields.MerchantTradeNo));
+    }
     assert.equal(fields.CheckMacValue, createCheckMacValue(fields, STAGE_AIO.hashKey, STAGE_AIO.hashIV));
     const parsed = oracle.parseOracleTradeNo(fields.MerchantTradeNo);
     assert.equal(parsed.record.sku, sku);
@@ -305,4 +310,97 @@ test('stage mode on Production stays closed', () => {
   withEnv({ ECPAY_MODE: 'stage', VERCEL_ENV: 'production' }, () => {
     assert.throws(() => getAioCredentials());
   });
+});
+
+// Regression: ECPay's cross-site POST to OrderResultURL is bounced by Vercel Preview
+// Deployment Protection (302 to SSO) and comes back as a GET with no ECPay body.
+// The result page must then verify payment with ECPay QueryTradeInfo, gated by our HMAC tag.
+const STAGE_KEY = 'pwFHCqoQZGmho4w6', STAGE_IV = 'EkRm7iFT261dpevs';
+function mockQuery(reply, capture = {}) {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    capture.url = String(url);
+    capture.req = Object.fromEntries(new URLSearchParams(String(init.body)));
+    const v = { MerchantID: '3002607', MerchantTradeNo: capture.req.MerchantTradeNo, TradeNo: '2601190000000001', TradeAmt: '149', TradeStatus: '1', ...reply };
+    if (!v.noMac && !reply.CheckMacValue) v.CheckMacValue = createCheckMacValue(v, STAGE_KEY, STAGE_IV);
+    delete v.noMac;
+    return new Response(new URLSearchParams(v).toString(), { status: 200 });
+  };
+  return () => { globalThis.fetch = orig; };
+}
+async function landedGet(tradeNo, tag) {
+  // Vercel parses the query string into req.query
+  const res = mockRes();
+  await orderResult({ method: 'GET', query: { t: tradeNo, s: tag }, url: '/api/payment/ecpay-v2/order-result', headers: { host: 'preview.example.test', 'accept-language': 'zh-TW' } }, res);
+  return res;
+}
+const CODE_RE = /AE-(149|399)-[A-Z0-9]{8}-[A-F0-9]{8}/;
+
+test('regression AEO1BF0CEEF3941063F: GET landing with valid tag + ECPay says paid shows the code', async () => {
+  const tradeNo = 'AEO1BF0CEEF3941063F';
+  const cap = {};
+  const restore = mockQuery({}, cap);
+  try {
+    const res = await landedGet(tradeNo, oracle.returnTag(tradeNo));
+    assert.equal(res.statusCode, 200);
+    const code = specCode('149', '941063F'.length === 7 ? tradeNo.slice(-8) : '');
+    assert.ok(res.body.includes('>' + code + '<'), res.body.slice(0, 300));
+    assert.ok(res.body.includes('?code=' + code));
+    assert.equal(cap.url, 'https://payment-stage.ecpay.com.tw/Cashier/QueryTradeInfo/V5');
+    assert.equal(cap.req.MerchantTradeNo, tradeNo);
+    assert.equal(cap.req.CheckMacValue, createCheckMacValue(cap.req, STAGE_KEY, STAGE_IV));
+  } finally { restore(); }
+});
+
+test('regression: GET landing with bad/missing tag never queries ECPay and shows no code', async () => {
+  const tradeNo = 'AEO1BF0CEEF3941063F';
+  let called = false;
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () => { called = true; return new Response('', { status: 500 }); };
+  try {
+    for (const tag of ['', 'f'.repeat(32), oracle.returnTag('AEO1BF0CEEF3941063E')]) {
+      const res = await landedGet(tradeNo, tag);
+      assert.ok(!CODE_RE.test(res.body));
+      assert.ok(!res.body.includes('找不到對應商品'));
+    }
+    assert.equal(called, false);
+  } finally { globalThis.fetch = orig; }
+});
+
+test('regression: valid tag but ECPay query says unpaid / wrong amount / bad MAC / wrong trade shows no code', async () => {
+  const tradeNo = 'AEO3BF0CEEF3941063F';
+  const cases = [
+    { TradeStatus: '0', TradeAmt: '399' },
+    { TradeAmt: '149' },
+    { noMac: true, TradeAmt: '399' },
+    { CheckMacValue: 'A'.repeat(64), TradeAmt: '399' },
+    { MerchantTradeNo: 'AEO3BF0CEEF3941063E', TradeAmt: '399' },
+    { MerchantID: '3999999', TradeAmt: '399' },
+  ];
+  for (const c of cases) {
+    const restore = mockQuery(c);
+    try {
+      const res = await landedGet(tradeNo, oracle.returnTag(tradeNo));
+      assert.ok(!CODE_RE.test(res.body), JSON.stringify(c));
+    } finally { restore(); }
+  }
+  const restore = mockQuery({ TradeAmt: '399' });
+  try {
+    const res = await landedGet(tradeNo, oracle.returnTag(tradeNo));
+    assert.ok(res.body.includes('>' + specCode('399', tradeNo.slice(-8)) + '<'));
+  } finally { restore(); }
+});
+
+test('regression: signed ECPay POST that says unpaid is not overridden by the query fallback', async () => {
+  const { fields } = await checkoutFields('ORACLE-FULL-149');
+  const u = new URL(fields.OrderResultURL);
+  let called = false;
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () => { called = true; return new Response('', { status: 500 }); };
+  try {
+    const res = mockRes();
+    await orderResult(req('POST', { query: { t: u.searchParams.get('t'), s: u.searchParams.get('s') }, body: paidCallback(fields, { RtnCode: '0' }) }), res);
+    assert.ok(!CODE_RE.test(res.body));
+    assert.equal(called, false);
+  } finally { globalThis.fetch = orig; }
 });
