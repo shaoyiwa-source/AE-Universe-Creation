@@ -204,3 +204,45 @@ test('existing wallpaper result page unchanged for non-oracle trade', async () =
   assert.equal(res.statusCode, 200);
   assert.ok(!res.body.includes('認證碼'));
 });
+
+// ORACLE_CARDS_BASE_URL: default Production card site, Preview override, invalid => default.
+async function unlockLinkFor(sku) {
+  const { fields } = await checkoutFields(sku);
+  const res = mockRes();
+  await orderResult(req('POST', { body: paidCallback(fields) }), res);
+  const code = specCode(oracle.getOracleSku(sku).tier, fields.MerchantTradeNo.slice(-8));
+  const m = /id="ae-unlock" href="([^"]+)"/.exec(res.body);
+  return { href: m && m[1], code };
+}
+
+test('unlock link defaults to https://ae-oracle-cards.vercel.app/?code=...', async () => {
+  delete process.env.ORACLE_CARDS_BASE_URL;
+  for (const sku of ['ORACLE-FULL-149', 'ORACLE-BUNDLE-399']) {
+    const { href, code } = await unlockLinkFor(sku);
+    assert.equal(href, 'https://ae-oracle-cards.vercel.app/?code=' + code);
+  }
+  assert.equal(oracle.cardsBaseUrl(), 'https://ae-oracle-cards.vercel.app');
+});
+
+test('unlock link honours ORACLE_CARDS_BASE_URL override (trimmed, trailing slash removed)', async () => {
+  process.env.ORACLE_CARDS_BASE_URL = '  https://ae-oracle-cards-mj6gmdy26-ae-universe-creation.vercel.app/  ';
+  try {
+    for (const sku of ['ORACLE-FULL-149', 'ORACLE-BUNDLE-399']) {
+      const { href, code } = await unlockLinkFor(sku);
+      assert.equal(href, 'https://ae-oracle-cards-mj6gmdy26-ae-universe-creation.vercel.app/?code=' + code);
+    }
+  } finally {
+    delete process.env.ORACLE_CARDS_BASE_URL;
+  }
+});
+
+test('invalid ORACLE_CARDS_BASE_URL falls back to the Production card site', async () => {
+  try {
+    for (const bad of ['http://evil.example', 'javascript:alert(1)', 'not a url', 'https://x.example/?a=1']) {
+      process.env.ORACLE_CARDS_BASE_URL = bad;
+      assert.equal(oracle.cardsBaseUrl(), 'https://ae-oracle-cards.vercel.app', bad);
+    }
+  } finally {
+    delete process.env.ORACLE_CARDS_BASE_URL;
+  }
+});

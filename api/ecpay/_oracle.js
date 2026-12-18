@@ -39,7 +39,21 @@ const ORACLE_SKUS = Object.freeze({
   }),
 });
 
-const UNLOCK_BASE = 'https://ae-oracle-cards.vercel.app/';
+const DEFAULT_CARDS_BASE = 'https://ae-oracle-cards.vercel.app';
+
+// Card-site base for the unlock link. Preview testing can point it at a card-site
+// Preview via ORACLE_CARDS_BASE_URL; unset/invalid => Production card site.
+function cardsBaseUrl() {
+  const raw = String(process.env.ORACLE_CARDS_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return DEFAULT_CARDS_BASE;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash) return DEFAULT_CARDS_BASE;
+    return raw;
+  } catch (_) {
+    return DEFAULT_CARDS_BASE;
+  }
+}
 const SIGN_PREFIX = 'ae-oracle-paid-v1:';
 
 function getOracleSku(sku) {
@@ -82,7 +96,7 @@ function makeUnlockCode(tier, id8, secret) {
 }
 
 function unlockUrl(code) {
-  return UNLOCK_BASE + '?code=' + encodeURIComponent(code);
+  return cardsBaseUrl() + '/?code=' + encodeURIComponent(code);
 }
 
 // Verify an ECPay AIO callback/result payload for an oracle order.
@@ -198,7 +212,7 @@ async function checkout(req, res) {
     ItemName: rec.item_name,
     ReturnURL: returnURL,
     OrderResultURL: orderResultURL,
-    ClientBackURL: UNLOCK_BASE,
+    ClientBackURL: cardsBaseUrl() + '/',
     ChoosePayment: 'ALL',
     EncryptType: '1',
     CustomField1: rec.sku,
@@ -259,7 +273,7 @@ async function orderResult(req, res) {
       '<h1>' + (unpaid ? '付款尚未完成' : '無法確認付款結果') + '</h1>' +
       '<p class="muted">' + (unpaid ? '這筆訂單尚未付款成功，因此不會產生認證碼。' : '這一頁需要從綠界付款完成頁返回才能顯示認證碼。若你已完成付款但沒看到認證碼，請保留綠界的付款通知信並與我們聯絡。') + '</p>' +
       (parsed ? '<p class="muted">訂單編號：' + htmlEscape(tradeNo) + '</p>' : '') +
-      '<p class="row"><a class="btn ghost" href="' + UNLOCK_BASE + '">回到療癒聲光牌組</a></p>'));
+      '<p class="row"><a class="btn ghost" href="' + cardsBaseUrl() + '/">回到療癒聲光牌組</a></p>'));
   }
 
   let code;
@@ -287,5 +301,5 @@ async function orderResult(req, res) {
 
 module.exports = {
   ORACLE_SKUS, getOracleSku, makeOracleTradeNo, parseOracleTradeNo, makeUnlockCode, unlockUrl,
-  verifyOraclePaid, isOracleRequest, isOracleTradeBody, checkout, serverReturn, orderResult, signingSecret,
+  verifyOraclePaid, cardsBaseUrl, isOracleRequest, isOracleTradeBody, checkout, serverReturn, orderResult, signingSecret,
 };
