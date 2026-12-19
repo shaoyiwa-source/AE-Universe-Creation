@@ -40,6 +40,7 @@ const ORACLE_SKUS = Object.freeze({
 });
 
 const DEFAULT_CARDS_BASE = 'https://ae-oracle-cards.vercel.app';
+const CONTACT_EMAIL_LINK = '<a class="order" href="mailto:ae.universe88@gmail.com">ae.universe88@gmail.com</a>';
 
 // Card-site base for the unlock link. Preview testing can point it at a card-site
 // Preview via ORACLE_CARDS_BASE_URL; unset/invalid => Production card site.
@@ -203,15 +204,27 @@ function isOracleTradeBody(req) {
 function pageShell(title, inner, nonce) {
   return '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+    '<meta name="theme-color" content="#0d1424">' +
     '<title>' + htmlEscape(title) + '</title><style>' +
-    'body{font-family:"Noto Serif TC",Georgia,system-ui,sans-serif;background:#0d1424;color:#f3ead6;margin:0;padding:36px 20px}' +
-    'main{max-width:560px;margin:auto}h1{font-size:1.6em;font-weight:600;margin:0 0 .6em}' +
-    '.muted{color:#c9bea6;line-height:1.6}.price{font-size:1.3em;margin:.4em 0 1.2em}' +
-    '.btn{display:inline-block;padding:12px 22px;background:#d8b45a;color:#0d1424;border:0;border-radius:999px;font:inherit;font-size:16px;text-decoration:none;cursor:pointer}' +
-    '.btn.ghost{background:transparent;color:#f3ead6;border:1px solid rgba(243,234,214,.45);margin-left:8px}' +
-    '.code{display:block;font-family:ui-monospace,Menlo,monospace;font-size:1.35em;letter-spacing:.06em;padding:14px 16px;border:1px solid rgba(216,180,90,.6);border-radius:12px;margin:10px 0 14px;user-select:all;word-break:break-all}' +
-    '.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.note{margin-top:1.6em;padding-top:1.2em;border-top:1px solid rgba(243,234,214,.2);line-height:1.7}' +
-    'a{color:inherit}</style></head><body><main>' + inner + '</main></body></html>';
+    '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}' +
+    'body{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",PMingLiU,Georgia,serif;background:#0d1424;color:#f3ead6;margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;' +
+    'background:radial-gradient(120% 80% at 50% 40%,#16203a 0%,#0d1424 55%,#090e1c 100%)}' +
+    'main{width:100%;max-width:480px;margin:auto;padding:40px 22px 48px}' +
+    '.brand{font-size:13px;letter-spacing:.32em;color:#d8b45a;margin:0 0 22px;padding-left:.32em}' +
+    'h1{font-size:1.75em;font-weight:600;letter-spacing:.08em;margin:0 0 .7em}' +
+    'p{line-height:1.7;margin:.5em 0}.muted{color:#c9bea6;line-height:1.7}' +
+    '.item{font-size:1.02em;margin:.2em 0}.price{font-size:1.6em;letter-spacing:.04em;margin:.3em 0 1.1em;color:#ecd292}' +
+    '.stage{display:inline-block;font-size:13px;letter-spacing:.06em;color:#ecd292;border:1px solid rgba(216,180,90,.45);border-radius:999px;padding:4px 12px;margin:.2em 0 1.1em}' +
+    '.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:linear-gradient(180deg,#e6c98a,#c9a04f);color:#1a1408;border:1px solid #f0d9a0;border-radius:999px;font:inherit;font-size:16px;font-weight:600;letter-spacing:.1em;text-decoration:none;cursor:pointer;transition:transform .15s ease,opacity .2s}' +
+    '.btn:active{transform:scale(.98)}.btn:focus-visible{outline:2px solid #ecd292;outline-offset:3px}' +
+    '.btn.ghost{background:rgba(22,32,58,.6);color:#f3ead6;border:1px solid rgba(216,180,90,.55);font-weight:400}' +
+    '.btn.wide{width:100%}' +
+    '.code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(16px,5.1vw,24px);letter-spacing:.03em;text-align:center;white-space:nowrap;padding:16px 10px;border:1px solid rgba(216,180,90,.6);border-radius:14px;margin:8px 0 16px;background:rgba(10,16,32,.55);user-select:all;-webkit-user-select:all}' +
+    '.row{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin:16px 0}.row .btn{width:100%}.btn{white-space:nowrap}' +
+    '.note{margin-top:1.8em;padding:16px 18px;border:1px solid rgba(216,180,90,.3);border-radius:14px;line-height:1.75;background:rgba(22,32,58,.4)}' +
+    '.note p{margin:.2em 0}.order{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#f3ead6;user-select:all}' +
+    '.back{margin-top:1.6em;font-size:14px}.back a{color:#c9bea6;text-underline-offset:3px}' +
+    'a{color:inherit}</style></head><body><main><p class="brand">療癒聲光牌組</p>' + inner + '</main></body></html>';
 }
 
 function sendHtml(res, status, html) {
@@ -223,14 +236,18 @@ function sendHtml(res, status, html) {
 }
 
 function entryPage(rec, mode) {
-  const stage = mode === 'stage' ? '<p class="muted">測試環境（綠界 Stage），不會真的扣款。</p>' : '';
+  const stage = mode === 'stage' ? '<p class="stage">測試付款・不會真的扣款</p>' : '';
+  const includes = rec.tier === '399'
+    ? '<p class="muted">含 24 張牌完整解鎖，以及動態桌布組。</p>'
+    : '<p class="muted">解鎖全部 24 張牌，不限次數抽牌。</p>';
   return pageShell('療癒聲光牌組 · 結帳',
-    '<h1>療癒聲光牌組</h1><p>' + htmlEscape(rec.name_zh) + '</p>' +
-    '<p class="price">NT$' + rec.amount + '</p>' + stage +
+    '<h1>確認訂單</h1><p class="item">' + htmlEscape(rec.name_zh) + '</p>' +
+    '<p class="price">NT$' + rec.amount + '</p>' + includes + stage +
     '<form method="post" action="/api/ecpay/create-order?sku=' + encodeURIComponent(rec.sku) + '">' +
     '<input type="hidden" name="sku" value="' + htmlEscape(rec.sku) + '">' +
-    '<button class="btn" type="submit">前往綠界付款</button></form>' +
-    '<p class="muted" style="margin-top:1.4em">付款完成後會顯示專屬認證碼。</p>');
+    '<button class="btn wide" type="submit">前往綠界付款</button></form>' +
+    '<p class="muted" style="margin-top:1.2em">付款完成後，會顯示你的專屬認證碼。</p>' +
+    '<p class="back"><a href="' + cardsBaseUrl() + '/">回到療癒聲光牌組</a></p>');
 }
 
 async function checkout(req, res) {
@@ -344,31 +361,34 @@ async function orderResult(req, res) {
     const unpaid = v.reason === 'NOT_PAID';
     return sendHtml(res, 200, pageShell('付款結果',
       '<h1>' + (unpaid ? '付款尚未完成' : '無法確認付款結果') + '</h1>' +
-      '<p class="muted">' + (unpaid ? '這筆訂單尚未付款成功，因此不會產生認證碼。' : '這一頁需要從綠界付款完成頁返回才能顯示認證碼。若你已完成付款但沒看到認證碼，請保留綠界的付款通知信並與我們聯絡。') + '</p>' +
-      (parsed ? '<p class="muted">訂單編號：' + htmlEscape(tradeNo) + '</p>' : '') +
-      '<p class="row"><a class="btn ghost" href="' + cardsBaseUrl() + '/">回到療癒聲光牌組</a></p>'));
+      '<p class="muted">' + (unpaid ? '這筆訂單還沒有完成付款。付款完成後，這一頁會顯示你的認證碼。' : '這一頁需要從綠界付款完成頁返回，才能顯示認證碼。若你已完成付款卻沒有看到認證碼，請保留綠界寄來的付款通知信，並來信 ' + CONTACT_EMAIL_LINK + '，我們會協助你。') + '</p>' +
+      (parsed ? '<p class="muted">訂單編號：<span class="order">' + htmlEscape(tradeNo) + '</span></p>' : '') +
+      '<div class="row">' + (unpaid && parsed ? '<a class="btn" href="/api/ecpay/create-order?sku=' + encodeURIComponent(parsed.record.sku) + '">重新付款</a>' : '') +
+      '<a class="btn ghost" href="' + cardsBaseUrl() + '/">回到療癒聲光牌組</a></div>'));
   }
 
   let code;
   try { code = makeUnlockCode(v.record.tier, v.id8); } catch (_) {
     return sendHtml(res, 200, pageShell('認證碼暫時無法產生',
-      '<h1>付款成功</h1><p class="muted">認證碼暫時無法產生，請保留訂單編號並與我們聯絡。</p><p class="muted">訂單編號：' + htmlEscape(tradeNo) + '</p>'));
+      '<h1>付款成功</h1><p class="muted">認證碼暫時無法產生。請保留訂單編號，並來信 ' + CONTACT_EMAIL_LINK + '，我們會協助你。</p><p class="muted">訂單編號：<span class="order">' + htmlEscape(tradeNo) + '</span></p>'));
   }
   const url = unlockUrl(code);
   const bundle = v.record.tier === '399'
-    ? '<div class="note"><p>你購買的是「完整解鎖＋動態桌布組」。動態桌布組會依你的訂單編號提供：</p><p class="muted">訂單編號：' + htmlEscape(tradeNo) + '</p></div>'
+    ? '<div class="note"><p>動態桌布組</p><p class="muted">請將下方訂單編號寄到 ' + CONTACT_EMAIL_LINK + '，我們會依訂單提供你的動態桌布組。</p><p class="muted">訂單編號：<span class="order">' + htmlEscape(tradeNo) + '</span></p></div>'
     : '';
   const html = pageShell('付款成功 · 認證碼',
-    '<h1>付款成功</h1><p>' + htmlEscape(v.record.name_zh) + ' · NT$' + v.record.amount + '</p>' +
-    '<p class="muted">你的認證碼</p><code class="code" id="ae-code">' + htmlEscape(code) + '</code>' +
-    '<div class="row"><button class="btn ghost" type="button" id="ae-copy">複製認證碼</button>' +
-    '<a class="btn" id="ae-unlock" href="' + htmlEscape(url) + '">回到牌組並解鎖</a></div>' +
-    '<p class="muted">請保存這組認證碼；之後也可以在牌組頁輸入它來解鎖。</p>' +
+    '<h1>付款成功</h1><p>' + htmlEscape(v.record.name_zh) + '<br>NT$' + v.record.amount + '</p>' +
+    '<p class="muted" style="margin-bottom:.2em">你的認證碼</p><code class="code" id="ae-code">' + htmlEscape(code) + '</code>' +
+    '<div class="row"><a class="btn" id="ae-unlock" href="' + htmlEscape(url) + '">回到牌組並解鎖</a>' +
+    '<button class="btn ghost" type="button" id="ae-copy">複製認證碼</button></div>' +
+    '<p class="muted">請保存這組認證碼，之後也能在牌組頁輸入它來解鎖。</p>' +
     bundle +
     '<script>(function(){var b=document.getElementById("ae-copy");if(!b)return;b.addEventListener("click",function(){' +
     'var t=document.getElementById("ae-code").textContent;function done(){b.textContent="已複製"}' +
-    'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}else{' +
-    'var r=document.createRange();r.selectNodeContents(document.getElementById("ae-code"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");done()}catch(e){}}});})();<\/script>');
+    'function manual(){var r=document.createRange();r.selectNodeContents(document.getElementById("ae-code"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="請長按複製"}' +
+    'function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById("ae-code"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand("copy")){done()}else{manual()}}catch(e){manual()}}' +
+    'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else{fallback()}' +
+    'setTimeout(function(){b.textContent="複製認證碼"},2600)});})();<\/script>');
   return sendHtml(res, 200, html);
 }
 
