@@ -82,6 +82,25 @@
     body.classList.toggle('ae-bar-tight', db !== null);
     if (db !== null) { root.style.setProperty('--ae-dock-b', db + 'px'); root.style.setProperty('--ae-play', play + 'px'); }
   }
+  /* 2026-12-22 enlarged phone painting: with the address bar shown (~745/720) the dock rises over the mode row.
+     The painting and the heading stay put; the mode row moves up into the free band between the painting switcher and the painting,
+     so the mode row and the dock stay apart and tappable. It returns under the painting as soon as there is room again. */
+  function liftRowForBar1222(row) {
+    if (!document.body.classList.contains('ae-phone-big') || innerWidth >= innerHeight) return;
+    const dock = document.getElementById('dock'), sw = document.getElementById('artsw'), p = (window.__premium || {}).L && window.__premium.L.p;
+    if (!dock || !sw || !p || !p.w || !row.offsetHeight) return;
+    const st = document.getElementById('stage'), top0 = st ? st.getBoundingClientRect().top : 0;
+    const rr = row.getBoundingClientRect(), dr = dock.getBoundingClientRect(), sr = sw.getBoundingClientRect(), GAP = 6;
+    const artTop = top0 + p.y;
+    row.classList.remove('ae-row-lifted');
+    if (!(dr.top < rr.bottom + GAP && dr.bottom > rr.top)) return;
+    if (artTop - sr.bottom >= rr.height + 2 * GAP) {
+      const top = Math.round(sr.bottom + (artTop - sr.bottom - rr.height) / 2);
+      row.style.top = top + 'px'; row.classList.add('ae-row-lifted');
+    } else if (dr.top - GAP - rr.height >= artTop) {
+      row.style.top = Math.round(dr.top - GAP - rr.height) + 'px'; row.classList.add('ae-row-lifted');
+    }
+  }
   function rowFloorTop(row) {
     /* lowest allowed top = the 11/17 fixed slot above the transport controls */
     const sb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
@@ -120,6 +139,8 @@
         const top = Math.round(Math.min(want, rowFloorTop(row)));
         if (row.style.top !== top + 'px') { row.style.top = top + 'px'; row.style.bottom = 'auto'; }
         keepDockClear1222(row);
+        liftRowForBar1222(row);
+        if (document.body.classList.contains('ae-phone-big') && p) { const rs = document.documentElement.style; const sl = (st ? st.getBoundingClientRect().left : 0); rs.setProperty('--ae-side-l', Math.round(sl + p.x) + 'px'); rs.setProperty('--ae-art-r', Math.round(sl + p.x + p.w) + 'px'); }
         /* Owner 11/19 14:55: 經典首頁 "Hand-painted art" sat too high — anchor it (and ✦) just above the painting's bottom edge / the mode row */
         const copy = document.querySelector('#hp89 .hp89-copy'), dock = document.querySelector('#hp89 .ae-fx-dock');
         if (copy && document.body.classList.contains('home-mode')) {
@@ -150,4 +171,53 @@
     document.body.setAttribute('data-ae-preset', (P.S && P.S.preset) || 'calm');
   }
   waitPremium(boot);
+
+  /* 2026-12-22 22:36 Owner: on phones, a few seconds after the music starts with no tool use, the tools fade away gently so only the painting stays;
+     one light tap brings them back with a soft fade. A drag only plays the light. Tools stay while paused, before playback, while zoomed,
+     while settings / panels / help / glow drawing / overview are open, and come back when a tool receives keyboard focus. */
+  (function toolsFade1222() {
+    const IDLE = 4200;
+    const TOOLS = '#artsw,#aeModes,#dock,#open,#openhint,#hp89 .ae-fx-dock,#hint,.ae-site-version-footer';
+    const PANELS = '#panel,#aeHelpSheet,#glowbar,#cardview,#grid83,#ringbar,#ringedit,#aeIntro';
+    const audio = document.getElementById('music');
+    let timer = 0, g = null, lastReveal = -1e9;
+    const phone = () => document.body.classList.contains('ae-phone-big');
+    const hidden = () => document.body.classList.contains('ae-tools-hidden');
+    const shown = el => { if (!el || el.hidden) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05; };
+    const busy = () => {
+      const P = window.__premium || {};
+      if (!audio || audio.paused || audio.ended) return true;
+      if (document.body.classList.contains('ui') || document.body.classList.contains('glow-on') || document.body.classList.contains('grid83-open') || document.body.classList.contains('ringedit')) return true;
+      const z = document.getElementById('zreset'); if (z && !z.hidden) return true;
+      if (P.Z && P.Z.s > 1.01) return true;
+      for (const el of document.querySelectorAll(PANELS)) if (shown(el)) return true;
+      const tray = document.getElementById('aeFxTray'); if (tray && !tray.hidden && shown(tray)) return true;
+      return false;
+    };
+    function arm() { clearTimeout(timer); timer = setTimeout(maybeHide, IDLE); }
+    function maybeHide() { if (!phone() || busy()) { document.body.classList.remove('ae-tools-hidden'); if (phone()) arm(); return; } document.body.classList.add('ae-tools-hidden'); }
+    /* only a tap that really brought hidden tools back arms the click guard; focus / keyboard reveals must leave the tool's own click working */
+    function reveal(byTap) { document.body.classList.remove('ae-tools-hidden'); if (byTap) lastReveal = performance.now(); arm(); }
+    document.addEventListener('pointerdown', e => {
+      if (!e.isPrimary) { g = null; return; }
+      const onTool = !!(e.target && e.target.closest && e.target.closest(TOOLS + ',' + PANELS + ',#zreset,#hp89 .ae-fx-tray'));
+      g = { x: e.clientX, y: e.clientY, t: performance.now(), wasHidden: hidden(), onTool, multi: false, moved: false };
+    }, true);
+    document.addEventListener('pointermove', e => { if (g && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 10) g.moved = true; }, true);
+    document.addEventListener('pointerup', e => {
+      const k = g; g = null; if (!k || !phone()) return;
+      const tap = !k.moved && Math.hypot(e.clientX - k.x, e.clientY - k.y) <= 10 && performance.now() - k.t < 450;
+      if (k.wasHidden) { if (window.__aeTools1222) window.__aeTools1222.swallowTap = true; if (tap) reveal(true); setTimeout(() => { if (window.__aeTools1222) window.__aeTools1222.swallowTap = false; }, 0); return; }   // the revealing tap only brings the tools back
+      if (k.onTool || !tap) { arm(); return; }          // tool use / drags: keep tools, restart the idle timer
+      arm();
+    }, true);
+    document.addEventListener('pointercancel', () => { g = null; }, true);
+    document.addEventListener('click', e => { if (performance.now() - lastReveal < 700 && phone()) { e.stopPropagation(); e.preventDefault(); } }, true);
+    document.addEventListener('focusin', e => { if (phone() && e.target && e.target.closest && e.target.closest(TOOLS + ',' + PANELS)) reveal(); });
+    document.addEventListener('keydown', () => { if (phone()) reveal(); });
+    if (audio) { audio.addEventListener('play', () => { if (phone()) arm(); }); audio.addEventListener('pause', () => { document.body.classList.remove('ae-tools-hidden'); clearTimeout(timer); }); }
+    window.addEventListener('resize', () => { if (!phone()) document.body.classList.remove('ae-tools-hidden'); });
+    setInterval(() => { if (hidden() && (!phone() || busy())) document.body.classList.remove('ae-tools-hidden'); }, 300);
+    window.__aeTools1222 = { reveal, hidden, get revealedAt() { return lastReveal; }, swallowTap: false };
+  })();
 })();

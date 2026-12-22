@@ -451,3 +451,28 @@ body.ae-bar-noname #trackname{display:none!important}
 body.ae-bar-tight #dock{bottom:max(var(--ae-dock-b, 4px),env(safe-area-inset-bottom))!important}
 body.ae-bar-tight #dock .btns button#dplay{width:var(--ae-play, 66px)!important;height:var(--ae-play, 66px)!important;min-height:var(--ae-play, 66px)!important;max-width:var(--ae-play, 66px);max-height:var(--ae-play, 66px)}
 body.ae-bar-tight #open{bottom:calc(max(var(--ae-dock-b, 4px),env(safe-area-inset-bottom)) + 13px)!important}
+
+/* 2026-12-22 22:36 Owner: phones — tools fade away a few seconds after the music starts, one light tap brings them back (visitor-ui.js toolsFade1222) */
+body.ae-phone-big #artsw,body.ae-phone-big #aeModes,body.ae-phone-big #dock,body.ae-phone-big #open,body.ae-phone-big #openhint,body.ae-phone-big #hp89 .ae-fx-dock,body.ae-phone-big #hint,body.ae-phone-big .ae-site-version-footer{transition:opacity .9s ease}
+body.ae-phone-big.ae-tools-hidden #artsw,body.ae-phone-big.ae-tools-hidden #aeModes,body.ae-phone-big.ae-tools-hidden #dock,body.ae-phone-big.ae-tools-hidden #open,body.ae-phone-big.ae-tools-hidden #openhint,body.ae-phone-big.ae-tools-hidden #hp89 .ae-fx-dock,body.ae-phone-big.ae-tools-hidden #hint,body.ae-phone-big.ae-tools-hidden .ae-site-version-footer{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){body.ae-phone-big #artsw,body.ae-phone-big #aeModes,body.ae-phone-big #dock,body.ae-phone-big #open,body.ae-phone-big #openhint,body.ae-phone-big #hp89 .ae-fx-dock,body.ae-phone-big #hint,body.ae-phone-big .ae-site-version-footer{transition:none!important}}
+/* 2026-12-22 landscape phones: the enlarged painting fills the height, so the tools move into the empty side bands instead of covering it */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #artsw{left:calc(var(--ae-side-l, 25%) / 2)!important;top:50%!important;transform:translate(-50%,-50%)!important;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(var(--ae-side-l, 200px) - 16px)!important}
+  body.ae-phone-big #aeModes{left:auto!important;right:calc((100vw - var(--ae-art-r, 75%)) / 2)!important;top:calc(50% - 58px)!important;bottom:auto!important;transform:translateX(50%)!important;flex-wrap:wrap;justify-content:center;width:calc(100vw - var(--ae-art-r, 75%) - 20px);max-width:none!important;border-radius:22px}
+  body.ae-phone-big #dock{left:auto!important;right:calc((100vw - var(--ae-art-r, 75%)) / 2)!important;top:calc(50% + 22px)!important;bottom:auto!important;transform:translateX(50%)!important;width:calc(100vw - var(--ae-art-r, 75%) - 12px)}
+  body.ae-phone-big #dock .btns{gap:8px!important;flex-wrap:wrap;justify-content:center}
+  body.ae-phone-big #open{right:auto!important;left:calc(var(--ae-side-l, 25%) / 2)!important;top:calc(50% + 64px)!important;bottom:auto!important;transform:translateX(-50%)!important}
+}
+
+/* 2026-12-22 landscape phones: keep the side-band tools whole — the switcher keeps its round arrows inside the screen edge, and the hidden spacer no longer pushes the transport buttons onto a second line */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #artsw{gap:4px!important;max-width:calc(var(--ae-side-l, 200px) - 12px)!important}
+  body.ae-phone-big #artsw button{flex:0 0 auto!important}
+  body.ae-phone-big #artsw .lab80{display:none!important}
+  body.ae-phone-big #dock .btns .sp84{display:none!important}
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 720px) {
+  body.ae-phone-big #dock .btns{gap:4px!important;flex-wrap:nowrap!important}
+  body.ae-phone-big #dock{width:calc(100vw - var(--ae-art-r, 75%) - 6px)!important}
+}

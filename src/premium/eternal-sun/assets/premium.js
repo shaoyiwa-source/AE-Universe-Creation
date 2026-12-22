@@ -61,6 +61,8 @@ function updateEngineNote() {
 /* ---------- layout ---------- */
 const L = { W: 0, H: 0, dpr: 1, p: { x: 0, y: 0, w: 0, h: 0 }, F: 10 };
 /* 2026-12-22: the phone browser's address bar showing / hiding changes innerHeight by ~50-110px and re-centred the painting (≈32px jump). On phones the painting's placement uses a steady stage height (the tallest height seen for this width and orientation) while canvases keep the real viewport. Desktop keeps the live height. */
+const PHONE_FRAME_1222 = 5; /* slim gold frame on phones so the painting can fill the width (≈376px at 390) */
+function PHONE1222() { const coarse = matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches; return coarse && Math.min(innerWidth, innerHeight) <= 520 && innerWidth <= 1024; }
 const SH1222 = { w: 0, h: 0, land: null };
 function stageH1222() {
   const coarse = matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches;
@@ -81,10 +83,15 @@ function layout() {
   if (h > availH) { h = availH; w = h * AR; }
   w = Math.round(w); h = Math.round(h);
   L.p = { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h };
-  L.F = Math.max(9, Math.round(w * 0.03));
-  { const r = document.documentElement.style; r.setProperty('--hp-x', L.p.x + 'px'); r.setProperty('--hp-y', L.p.y + 'px'); r.setProperty('--hp-w', w + 'px'); r.setProperty('--hp-h', h + 'px'); document.body.classList.toggle('hp-short', w < 300); } // v91: the 經典首頁 logo / text / ✦ sit INSIDE the painting like the Production hero
+  /* 2026-12-22 22:36 Owner: on phones let the painting fill the small screen; the tools fade away while it plays.
+     Laid out larger from the first frame, sized only by the steady stage height, centred, never cropped; the gold frame (~3% of the width) keeps ~8px from the edges. */
+  const phoneBig = PHONE1222();
+  document.body.classList.toggle('ae-phone-big', phoneBig);
+  if (phoneBig) L.p = phoneRect1222(AR);
+  L.F = phoneBig ? PHONE_FRAME_1222 : Math.max(9, Math.round(w * 0.03));
+  { const r = document.documentElement.style; r.setProperty('--hp-x', L.p.x + 'px'); r.setProperty('--hp-y', L.p.y + 'px'); r.setProperty('--hp-w', L.p.w + 'px'); r.setProperty('--hp-h', L.p.h + 'px'); document.body.classList.toggle('hp-short', w < 300); } // v91: the 經典首頁 logo / text / ✦ sit INSIDE the painting like the Production hero
   const a = $('#art').style;
-  a.left = L.p.x + 'px'; a.top = L.p.y + 'px'; a.width = w + 'px'; a.height = h + 'px';
+  a.left = L.p.x + 'px'; a.top = L.p.y + 'px'; a.width = L.p.w + 'px'; a.height = L.p.h + 'px';
   for (const c of [$('#front'), $('#back'), $('#coin')]) { c.width = L.W * L.dpr; c.height = L.H * L.dpr; }
   if (gl) gl.resize(); 
 }
@@ -1058,7 +1065,7 @@ function bindZoom() {
     else if (Z.pts.size === 1 && Z.s > 1 && !GLOW.on) { Z.x += e.clientX - pr.x; Z.y += e.clientY - pr.y; applyZoom(); } });
   const up = e => { Z.pts.delete(e.pointerId); Z.st = null; if (!Z.pts.size) setTimeout(() => { Z.pinching = false; }, 50); };
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => st.addEventListener(ev, up));
-  st.addEventListener('pointerup', e => { const n = Date.now(), g = Z.g; if (!g || Z.pts.size) return; Z.g = null; const tap = !g.multi && n - g.t < 280 && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12; if (!tap) { Z.lastTap = 0; return; } if (!Z.consumed) { const x = (e.clientX - Z.x) / Z.s, y = (e.clientY - Z.y) / Z.s, p = L.p; if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) artTap(x, y); else if (!S.playing && audio.paused) togglePlay(); else if (Z.s === 1) showUI(); } if (n - Z.lastTap < 320 && Z.s > 1) { resetZoom(); Z.lastTap = 0; } else Z.lastTap = n; });
+  st.addEventListener('pointerup', e => { const n = Date.now(), g = Z.g; if (!g || Z.pts.size) return; Z.g = null; const tap = !g.multi && n - g.t < 280 && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12; if (!tap) { Z.lastTap = 0; return; } if (!Z.consumed && !(window.__aeTools1222 && window.__aeTools1222.swallowTap)) { const x = (e.clientX - Z.x) / Z.s, y = (e.clientY - Z.y) / Z.s, p = L.p; if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) artTap(x, y); else if (!S.playing && audio.paused) togglePlay(); else if (Z.s === 1 && !(window.__aeTools1222 && performance.now() - window.__aeTools1222.revealedAt < 700)) showUI(); } if (n - Z.lastTap < 320 && Z.s > 1) { resetZoom(); Z.lastTap = 0; } else Z.lastTap = n; });
   st.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Z.s * Math.exp(-e.deltaY * 0.002)); }, { passive: false });
   $('#zreset').onclick = e => { e.stopPropagation(); resetZoom(); };
 }
@@ -1723,9 +1730,13 @@ function gridRadius84(r, save) { GR84.r = Math.max(0, Math.min(24, Math.round(+r
 
 /* ---- IG-style sheet swipe: the exhibit follows the finger, the neighbour slides in, spring settle ---- */
 var SH84 = { g: null, drag: false, sheet: null, dir: 0, busy: false, frames: 0 };
-function fitRect84(ar) { const HS = L.HS || L.H, portrait = HS > L.W, sa = safeInsets(), top = sa.t + (portrait ? 96 : 118), bot = Math.max(14, sa.b) + 108 + 46 + 10, mx = portrait ? 0.12 : 0.1; let w = L.W * (1 - mx), h = w / ar; const availH = Math.max(64, HS - top - bot); if (h > availH) { h = availH; w = h * ar; } w = Math.round(w); h = Math.round(h); return { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h }; }
+function phoneRect1222(ar) { const sa = safeInsets(), HS = L.HS || L.H, land = L.W > HS, edge = 2, F = PHONE_FRAME_1222; let bw, bh;
+  const fit = () => { if (!land) { bw = L.W - 2 * (edge + F); bh = bw / ar; const maxH = HS - sa.t - sa.b - 2 * (edge + F); if (bh > maxH) { bh = maxH; bw = bh * ar; } } else { bh = HS - sa.t - sa.b - 2 * (edge + F); bw = bh * ar; const maxW = L.W - 2 * (edge + F); if (bw > maxW) { bw = maxW; bh = bw / ar; } } };
+  fit();
+  bw = Math.round(bw); bh = Math.round(bh); return { x: Math.round((L.W - bw) / 2), y: Math.round(sa.t + (HS - sa.t - sa.b - bh) / 2), w: bw, h: bh }; }
+function fitRect84(ar) { if (PHONE1222()) return phoneRect1222(ar); const HS = L.HS || L.H, portrait = HS > L.W, sa = safeInsets(), top = sa.t + (portrait ? 96 : 118), bot = Math.max(14, sa.b) + 108 + 46 + 10, mx = portrait ? 0.12 : 0.1; let w = L.W * (1 - mx), h = w / ar; const availH = Math.max(64, HS - top - bot); if (h > availH) { h = availH; w = h * ar; } w = Math.round(w); h = Math.round(h); return { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h }; }
 function mkSheet84(dir) { const n = ARTS.length, a = ARTS[(((ARTS.indexOf(ART) + dir) % n) + n) % n]; preload(a); const r = fitRect84((a.w || 1) / (a.h || 1)), s = document.createElement('div'); s.className = 'sheet84'; s.setAttribute('aria-hidden', 'true');
-  Object.assign(s.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); s.style.setProperty('--f', Math.max(9, Math.round(r.w * 0.03)) + 'px'); const im = document.createElement('img'); im.src = a.src; im.alt = ''; im.draggable = false; s.appendChild(im); document.body.appendChild(s); return s; }
+  Object.assign(s.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); s.style.setProperty('--f', (PHONE1222() ? PHONE_FRAME_1222 : Math.max(9, Math.round(r.w * 0.03))) + 'px'); const im = document.createElement('img'); im.src = a.src; im.alt = ''; im.draggable = false; s.appendChild(im); document.body.appendChild(s); return s; }
 function place84(dx) { const st = $('#stage'), W = L.W; st.style.translate = dx ? dx.toFixed(1) + 'px 0' : ''; const s = SH84.sheet; if (s) { const p = Math.min(1, Math.abs(dx) / W); s.style.translate = (dx + SH84.dir * W).toFixed(1) + 'px 0'; s.style.scale = String(0.94 + 0.06 * p); } SH84.frames++; }
 async function settle84(commit) {
   const st = $('#stage'), s = SH84.sheet, dir = SH84.dir, W = L.W, from = parseFloat(st.style.translate) || 0; SH84.busy = true; SH84.drag = false;
