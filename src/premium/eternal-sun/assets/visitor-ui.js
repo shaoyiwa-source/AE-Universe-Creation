@@ -61,10 +61,32 @@
   hideOldChrome();
 
   let ve = null;
+  /* 2026-12-22: page loaded with the address bar hidden, then the bar appears (viewport ~745/720): the bottom dock rises into the mode row.
+     Keep them apart without moving the painting or the mode row: first tuck away the small song name above the dock buttons, then, only if still tight,
+     lower the dock toward the bottom edge and shrink the play button just enough (never below 44px). Restored as soon as there is room again. */
+  function keepDockClear1222(row) {
+    const dock = document.getElementById('dock'); if (!dock || !row.offsetHeight) return;
+    const root = document.documentElement, body = document.body;
+    const coarse = matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches;
+    const sb = parseFloat(getComputedStyle(root).getPropertyValue('--sab')) || 0, base = Math.max(14, sb), GAP = 6;
+    const rowB = row.getBoundingClientRect().bottom;
+    let noname = false, db = null, play = null;
+    if (coarse && innerWidth <= 1024 && innerHeight < (parseFloat(getComputedStyle(root).getPropertyValue('--ae-sh')) || innerHeight)) {
+      if (innerHeight - base - 89 < rowB + GAP) noname = true;
+      if (noname && innerHeight - base - 66 < rowB + GAP) {
+        db = 4;
+        play = Math.max(44, Math.min(66, Math.floor(innerHeight - db - (rowB + GAP))));
+      }
+    }
+    body.classList.toggle('ae-bar-noname', noname);
+    body.classList.toggle('ae-bar-tight', db !== null);
+    if (db !== null) { root.style.setProperty('--ae-dock-b', db + 'px'); root.style.setProperty('--ae-play', play + 'px'); }
+  }
   function rowFloorTop(row) {
     /* lowest allowed top = the 11/17 fixed slot above the transport controls */
     const sb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
-    return innerHeight - Math.max(14, sb) - 108 - row.offsetHeight;
+    const SH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ae-sh')) || innerHeight; /* 2026-12-22: follow the steady stage height so the mode row stays with the painting when the address bar moves */
+    return SH - Math.max(14, sb) - 108 - row.offsetHeight;
   }
   function boot() {
     const P = window.__premium || {};
@@ -97,6 +119,7 @@
         const want = top0 + p.y + p.h + 8;
         const top = Math.round(Math.min(want, rowFloorTop(row)));
         if (row.style.top !== top + 'px') { row.style.top = top + 'px'; row.style.bottom = 'auto'; }
+        keepDockClear1222(row);
         /* Owner 11/19 14:55: 經典首頁 "Hand-painted art" sat too high — anchor it (and ✦) just above the painting's bottom edge / the mode row */
         const copy = document.querySelector('#hp89 .hp89-copy'), dock = document.querySelector('#hp89 .ae-fx-dock');
         if (copy && document.body.classList.contains('home-mode')) {

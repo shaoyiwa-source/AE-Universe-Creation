@@ -333,10 +333,10 @@ html[lang="zh-Hant"] #hp89 .ae-fx-dock .ae-fx .ae-fx-label{letter-spacing:.14em;
    kicker + 2-line title in the painting's darkened bottom, ✦ bottom-right inside the painting (tray opens to its left like the homepage) ===== */
 #hp89 .hp89-logo{position:fixed;top:calc(var(--hp-y) + var(--hp-h) * .035);left:calc(var(--hp-x) + var(--hp-w) / 2);transform:translateX(-50%)}
 #hp89 .brand-mark{width:clamp(52px,calc(var(--hp-w) * .2),84px);height:auto;aspect-ratio:76/44}
-#hp89 .hp89-copy{position:fixed;top:auto;left:calc(var(--hp-x) + var(--hp-w) * .06);bottom:calc(100vh - var(--hp-y) - var(--hp-h) + var(--hp-h) * .05);width:calc(var(--hp-w) * .7)}
+#hp89 .hp89-copy{position:fixed;top:auto;left:calc(var(--hp-x) + var(--hp-w) * .06);bottom:calc(var(--ae-sh, 100vh) - var(--hp-y) - var(--hp-h) + var(--hp-h) * .05);width:calc(var(--hp-w) * .7)}
 #hp89 .kicker{font-size:clamp(11px,calc(var(--hp-w) * .042),22px);letter-spacing:.2em;margin:0 0 .45em}
 #hp89 h1{font-size:clamp(22px,calc(var(--hp-w) * .1),60px);line-height:1.02}
-#hp89 .ae-fx-dock{position:fixed;z-index:23;left:auto;top:auto;right:calc(100vw - var(--hp-x) - var(--hp-w) + var(--hp-w) * .045);bottom:calc(100vh - var(--hp-y) - var(--hp-h) + var(--hp-h) * .05);width:44px;height:44px;display:block}
+#hp89 .ae-fx-dock{position:fixed;z-index:23;left:auto;top:auto;right:calc(100vw - var(--hp-x) - var(--hp-w) + var(--hp-w) * .045);bottom:calc(var(--ae-sh, 100vh) - var(--hp-y) - var(--hp-h) + var(--hp-h) * .05);width:44px;height:44px;display:block}
 #hp89 .ae-fx-dock .ae-fx-tray{top:-3px;bottom:auto}
 #hp89 .hp89-copy,#hp89 .ae-fx-dock,#hp89 .hp89-logo,#hp89 .kicker{transition:opacity .25s ease}
 body.ui #hp89 .hp89-copy,body.ui #hp89 .ae-fx-dock{opacity:0;pointer-events:none}
@@ -445,3 +445,9 @@ html:not(.ae-intro-seen) #aeHelp{opacity:.45}
 body.glow-on #aeModes,body.glow-on #aeHelp{opacity:.25}
 
 body.ui #aeModes,html:not(.ae-intro-seen) #aeModes,html:not(.ae-intro-seen) #aeCues{opacity:0;pointer-events:none}
+
+/* 2026-12-22 address bar appears after load: keep the bottom dock clear of the mode row (see visitor-ui.js keepDockClear1222) */
+body.ae-bar-noname #trackname{display:none!important}
+body.ae-bar-tight #dock{bottom:max(var(--ae-dock-b, 4px),env(safe-area-inset-bottom))!important}
+body.ae-bar-tight #dock .btns button#dplay{width:var(--ae-play, 66px)!important;height:var(--ae-play, 66px)!important;min-height:var(--ae-play, 66px)!important;max-width:var(--ae-play, 66px);max-height:var(--ae-play, 66px)}
+body.ae-bar-tight #open{bottom:calc(max(var(--ae-dock-b, 4px),env(safe-area-inset-bottom)) + 13px)!important}

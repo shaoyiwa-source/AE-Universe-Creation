@@ -60,13 +60,24 @@ function updateEngineNote() {
 
 /* ---------- layout ---------- */
 const L = { W: 0, H: 0, dpr: 1, p: { x: 0, y: 0, w: 0, h: 0 }, F: 10 };
+/* 2026-12-22: the phone browser's address bar showing / hiding changes innerHeight by ~50-110px and re-centred the painting (≈32px jump). On phones the painting's placement uses a steady stage height (the tallest height seen for this width and orientation) while canvases keep the real viewport. Desktop keeps the live height. */
+const SH1222 = { w: 0, h: 0, land: null };
+function stageH1222() {
+  const coarse = matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches;
+  if (!coarse || innerWidth > 1024) return innerHeight;
+  const land = innerWidth > innerHeight;
+  if (SH1222.w !== innerWidth || SH1222.land !== land) { SH1222.w = innerWidth; SH1222.land = land; SH1222.h = innerHeight; }
+  document.documentElement.style.setProperty('--ae-sh', SH1222.h + 'px');
+  return SH1222.h;
+}
 function safeInsets() { let d = $('#sa80'); if (!d) { d = document.createElement('div'); d.id = 'sa80'; d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0'; document.body.appendChild(d); } const cs = getComputedStyle(d); return { t: parseFloat(cs.paddingTop) || 0, b: parseFloat(cs.paddingBottom) || 0 }; }
 function layout() {
   L.W = innerWidth; L.H = innerHeight; L.dpr = Math.min(devicePixelRatio || 1, 2);
-  const portrait = L.H > L.W, sa = safeInsets();
+  const HS = L.HS = stageH1222();
+  const portrait = HS > L.W, sa = safeInsets();
   // v80: reserve the top (painting switcher) and bottom (play dock) bands so the painting's tap area never sits under a control
   const top = sa.t + (portrait ? 96 : 118), bot = Math.max(14, sa.b) + 108 + 46 + 10, mx = portrait ? 0.12 : 0.1; // v2476.100: reserve dock 108 + mode row 46 + 8-10px gap (was 156/158, which let the row overlap the painting on landscape/desktop)
-  let w = L.W * (1 - mx), h = w / AR; const availH = Math.max(64, L.H - top - bot);
+  let w = L.W * (1 - mx), h = w / AR; const availH = Math.max(64, HS - top - bot);
   if (h > availH) { h = availH; w = h * AR; }
   w = Math.round(w); h = Math.round(h);
   L.p = { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h };
@@ -1712,7 +1723,7 @@ function gridRadius84(r, save) { GR84.r = Math.max(0, Math.min(24, Math.round(+r
 
 /* ---- IG-style sheet swipe: the exhibit follows the finger, the neighbour slides in, spring settle ---- */
 var SH84 = { g: null, drag: false, sheet: null, dir: 0, busy: false, frames: 0 };
-function fitRect84(ar) { const portrait = L.H > L.W, sa = safeInsets(), top = sa.t + (portrait ? 96 : 118), bot = Math.max(14, sa.b) + 108 + 46 + 10, mx = portrait ? 0.12 : 0.1; let w = L.W * (1 - mx), h = w / ar; const availH = Math.max(64, L.H - top - bot); if (h > availH) { h = availH; w = h * ar; } w = Math.round(w); h = Math.round(h); return { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h }; }
+function fitRect84(ar) { const HS = L.HS || L.H, portrait = HS > L.W, sa = safeInsets(), top = sa.t + (portrait ? 96 : 118), bot = Math.max(14, sa.b) + 108 + 46 + 10, mx = portrait ? 0.12 : 0.1; let w = L.W * (1 - mx), h = w / ar; const availH = Math.max(64, HS - top - bot); if (h > availH) { h = availH; w = h * ar; } w = Math.round(w); h = Math.round(h); return { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h }; }
 function mkSheet84(dir) { const n = ARTS.length, a = ARTS[(((ARTS.indexOf(ART) + dir) % n) + n) % n]; preload(a); const r = fitRect84((a.w || 1) / (a.h || 1)), s = document.createElement('div'); s.className = 'sheet84'; s.setAttribute('aria-hidden', 'true');
   Object.assign(s.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); s.style.setProperty('--f', Math.max(9, Math.round(r.w * 0.03)) + 'px'); const im = document.createElement('img'); im.src = a.src; im.alt = ''; im.draggable = false; s.appendChild(im); document.body.appendChild(s); return s; }
 function place84(dx) { const st = $('#stage'), W = L.W; st.style.translate = dx ? dx.toFixed(1) + 'px 0' : ''; const s = SH84.sheet; if (s) { const p = Math.min(1, Math.abs(dx) / W); s.style.translate = (dx + SH84.dir * W).toFixed(1) + 'px 0'; s.style.scale = String(0.94 + 0.06 * p); } SH84.frames++; }
