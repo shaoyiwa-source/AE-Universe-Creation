@@ -16,7 +16,7 @@
       '這是可以互動的聲光畫作：碰畫面會發光，並播放音樂。',
       '下面這排可以切換光效模式。',
       '跟著節拍點畫面，光會更亮。',
-      '雙指可以放大；左右滑可以換畫。',
+      '雙指可以放大。',
       '右下角 ⚙ 可以調整更多設定。',
       '請打開聲音或戴上耳機。'
     ],
@@ -24,7 +24,7 @@
       'An interactive light-and-sound painting: touching it makes light and plays music.',
       'Use the row below to switch light modes.',
       'Tap on the beat for stronger light.',
-      'Pinch to zoom; swipe left or right to change the painting.',
+      'Pinch to zoom.',
       'The ⚙ button (bottom right) has more settings.',
       'Turn the sound on or use headphones.'
     ]

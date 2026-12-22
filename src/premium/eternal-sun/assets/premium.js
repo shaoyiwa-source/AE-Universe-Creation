@@ -1526,7 +1526,7 @@ async function goArt83(i, dir, tr) {
   artc.innerHTML = '<span class="lab" data-zh="瀏覽" data-en="Browse"></span><button class="pr b81" id="gridbtn83" data-zh="▦ 總覽" data-en="▦ Overview"></button><button class="pr b81" id="sson83" aria-pressed="false" data-zh="▶ 自動播放" data-en="▶ Slideshow"></button>' +
     '<div class="seg83" id="ssiv83" role="group"><button data-v="8">8s</button><button data-v="15">15s</button><button data-v="30">30s</button></div>' +
     '<div class="seg83" id="sstr83" role="group"><button data-v="fade" data-zh="淡入淡出" data-en="Crossfade"></button><button data-v="slide" data-zh="滑動" data-en="Slide"></button><button data-v="zoom" data-zh="縮放漸變" data-en="Zoom fade"></button><button data-v="glow" data-zh="光暈過場" data-en="Glow"></button></div>' +
-    '<div class="note81" data-zh="手機：在畫上左右滑動換畫 · 電腦：畫作兩側 ‹ › 或鍵盤 ← →" data-en="Phone: swipe left/right on the art · Desktop: ‹ › beside the art or ← → keys"></div>';
+    '<div class="note81" data-zh="換畫：上方 ‹ › 或鍵盤 ← →" data-en="Change painting: ‹ › above or ← → keys"></div>';
   const artrow = $('#panel .artrow'); if (artrow) artrow.after(artc); else panel.appendChild(artc);
   const imp = $('#improw'); if (imp) { imp.before(songs); const ib = $('#iimg'); if (ib) artc.querySelector('#sson83').before(ib); const lb = imp.querySelector('.lab'); if (lb) { lb.dataset.zh = '匯入'; lb.dataset.en = 'Import'; } const sb = $('#isong'); if (sb) { sb.dataset.zh = '🎵 匯入歌曲（可多選）'; sb.dataset.en = '🎵 Import songs (multi-select)'; } } else panel.appendChild(songs);
   const set = (sel, k) => document.querySelectorAll(sel).forEach(r => { r.dataset.t83 = k; });
@@ -1730,8 +1730,10 @@ async function settle84(commit) {
 function sheetGo84(dir) { if (SH84.busy || SH84.drag || V83.busy || ARTS.length < 2) return; SH84.dir = dir; SH84.sheet = mkSheet84(dir); document.body.classList.add('drag84'); place84(0); return settle84(true); }
 (function sheet84() {
   const st = $('#stage'); if (!st) return;
+  /* 2026-12-22 Owner (real phone): sliding left/right on the painting dragged the whole exhibit (換畫 sheet). On this page a slide now only moves the light; the painting, text and page stay still. The ‹ › / grid / arrow-key ways to change painting are unchanged. */
+  const SWIPE_CHANGE_OFF_1222 = true;
   const blocked = () => RE81.on || GLOW.on || Z.s > 1.01 || Z.pinching || Z.pts.size > 1 || (SPIN82 && SPIN82.s) || SH84.busy || V83.busy || document.body.classList.contains('grid83-open') || ARTS.length < 2;
-  st.addEventListener('pointerdown', e => { if (!e.isPrimary || blocked()) { if (SH84.drag) settle84(false); SH84.g = null; return; } SH84.g = { x: e.clientX, y: e.clientY, h: [[performance.now(), e.clientX]] }; });
+  st.addEventListener('pointerdown', e => { if (SWIPE_CHANGE_OFF_1222) return; if (!e.isPrimary || blocked()) { if (SH84.drag) settle84(false); SH84.g = null; return; } SH84.g = { x: e.clientX, y: e.clientY, h: [[performance.now(), e.clientX]] }; });
   st.addEventListener('pointermove', e => { const g = SH84.g; if (!g || !e.isPrimary) return; if (Z.pts.size > 1 || Z.pinching || (SPIN82 && SPIN82.s)) { if (SH84.drag) settle84(false); SH84.g = null; return; }
     const dx = e.clientX - g.x, dy = e.clientY - g.y; g.h.push([performance.now(), e.clientX]); if (g.h.length > 8) g.h.shift();
     if (!SH84.drag) { if (Math.abs(dx) > 12 && Math.abs(dx) > 1.3 * Math.abs(dy)) { SH84.drag = true; SH84.dir = dx < 0 ? 1 : -1; SH84.sheet = mkSheet84(SH84.dir); document.body.classList.add('drag84'); } else return; }
