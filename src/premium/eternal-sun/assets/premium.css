@@ -476,3 +476,9 @@ body.ae-phone-big.ae-tools-hidden #artsw,body.ae-phone-big.ae-tools-hidden #aeMo
   body.ae-phone-big #dock .btns{gap:4px!important;flex-wrap:nowrap!important}
   body.ae-phone-big #dock{width:calc(100vw - var(--ae-art-r, 75%) - 6px)!important}
 }
+
+/* 2026-12-22 landscape phones: the song name keeps clear space below the light-mode pill and above the player row */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #aeModes{top:calc(50% - 70px)!important}
+  body.ae-phone-big #dock{top:calc(50% + 30px)!important}
+}
