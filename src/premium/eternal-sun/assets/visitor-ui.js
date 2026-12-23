@@ -308,7 +308,7 @@
 
   /* 2026-12-23 v6 Owner: one-tap full-screen playback. The button hides every control and shows only the painting with its sound and light.
      Desktop / Android / iPad also enter real full screen; iPhone Safari (no element full screen) uses the same in-page full-bleed view.
-     A short tap (or Esc / leaving real full screen) brings the controls back; a drag only plays the light. */
+     v9: only the × button, Esc or leaving real full screen brings the controls back; taps and drags on the painting only play the light. */
   (function fullscreen1223() {
     const btn = document.createElement('button');
     btn.id = 'aeFsBtn'; btn.type = 'button';
@@ -405,7 +405,18 @@
       relayout();
       if (window.__aeTools1222) window.__aeTools1222.reveal();
     }
+    /* 2026-12-23 v9 Owner: full screen stays until he chooses to leave, so he can tap the painting and enjoy the light there.
+       A small translucent × rests in the top-right corner (inside the safe area) and is the way out, together with Esc. */
+    const close = document.createElement('button');
+    close.id = 'aeFsClose'; close.type = 'button';
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+    document.body.appendChild(close);
+    const labelX = () => { const en = isEn(); close.setAttribute('aria-label', en ? 'Leave full screen' : '離開全螢幕'); close.title = en ? 'Leave full screen' : '離開全螢幕'; };
+    labelX(); setInterval(labelX, 500);
     btn.addEventListener('click', e => { e.stopPropagation(); if (!on()) enter(); });
+    close.addEventListener('pointerdown', e => { e.stopPropagation(); }, true);
+    close.addEventListener('pointerup', e => { e.stopPropagation(); }, true);
+    close.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); exit(); });
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && on()) exit(); });
     document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement && on()) exit(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && on()) exit(); });
@@ -414,8 +425,7 @@
     document.addEventListener('pointermove', e => { if (g && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 10) g.moved = true; }, true);
     document.addEventListener('pointerup', e => {
       const k = g; g = null; if (!k || !on()) return;
-      const tap = !k.moved && Math.hypot(e.clientX - k.x, e.clientY - k.y) <= 10 && performance.now() - k.t < 450;
-      if (tap) { exit(); if (window.__aeTools1222) window.__aeTools1222.swallowTap = true; setTimeout(() => { if (window.__aeTools1222) window.__aeTools1222.swallowTap = false; }, 50); }
+      /* v9: a tap or drag on the painting in full screen only plays the light; full screen stays open until × or Esc. */
     }, true);
     document.addEventListener('pointercancel', () => { g = null; }, true);
   })();

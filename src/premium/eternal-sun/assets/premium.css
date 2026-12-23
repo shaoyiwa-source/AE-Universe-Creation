@@ -594,3 +594,11 @@ body:not(.ae-pro) .pro-only{display:none!important}
 body[data-ae-preset="pulse"] #aeCues{opacity:0!important;visibility:hidden!important;display:none!important}
 /* 2026-12-23 v8.1: 脈衝 Core Pulse shows Super Man's render_v6 light untouched — the 夜店 night vignette stays off in pulse so the lavender ground and golden core keep their true brightness */
 body[data-ae-preset="pulse"] #homeveil{display:none!important}
+
+/* 2026-12-23 v9 Owner: full screen stays open; a quiet translucent × in the top-right corner (safe-area aware, 44px tap target) is the way out */
+#aeFsClose{position:fixed;z-index:60;top:calc(env(safe-area-inset-top, 0px) + 12px);right:calc(env(safe-area-inset-right, 0px) + 12px);width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:none;place-items:center;background:rgba(10,8,6,.42);border:1px solid rgba(255,255,255,.38);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 6px rgba(0,0,0,.28);opacity:.82;transition:opacity .3s ease}
+#aeFsClose svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.6))}
+body.ae-fs #aeFsClose{display:grid}
+body.ae-fs #aeFsClose:active{opacity:1;background:rgba(10,8,6,.6)}
+/* 2026-12-23 v9: on the narrowest phones (320px) in English the full-screen button in its top-right berth touched the painting switcher; the switcher now keeps tighter inner spacing there so a clear gap stays between them */
+@media (max-width:339px){ body.ae-phone-big #artsw{gap:3px!important;padding:3px 2px!important} }

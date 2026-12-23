@@ -1333,6 +1333,39 @@ function pulseAnalyzePainting8(img) {
     const psB = pulseGauss2(paintUnion, w, h, Math.max(0.6, 9 * ks));
     paintSoft = new Float32Array(N);
     for (let i = 0; i < N; i++) paintSoft[i] = Math.min(1, Math.max(paintUnion[i], psB[i] * 1.1)) * gate[i];
+    /* 2026-12-23 v9 Owner: in Core Pulse the lower half of Eternal Sun — the bowl under the golden core, the softer
+       brushstrokes and the small figures toward the bottom — stayed unlit. Two rules had left them out:
+       (1) strokes only counted above the title line (y < 3360/3884 h), so the bottom ~13.5% had no mask at all;
+       (2) outside the fan, strokes within ~0.39 w of the core were faded by the radial gate and by the fan halo,
+           which erased the painted bowl directly below the core (petals/dots are only gathered above the core).
+       v9 adds the painted marks of those two missed zones: colour that clearly differs from the pale ground
+       (chroma distance) or darker drawn marks, soft-edged, joined into flow + paint so they breathe with the pulse
+       and answer taps. The upper fan and the already-lit strokes keep their v8 look. */
+    {
+      const bgS = [], bgR = [], bgG = [], bgB = [];
+      for (let i = 0; i < N; i++) if (Sv[i] < 0.18) { bgR.push(srcRGB[i * 3]); bgG.push(srcRGB[i * 3 + 1]); bgB.push(srcRGB[i * 3 + 2]); }
+      const med = a => { if (!a.length) return 0.75; a.sort((x, y) => x - y); return a[a.length >> 1]; };
+      const br = med(bgR), bgc = med(bgG), bb = med(bgB), bs = br + bgc + bb + 1e-4;
+      const lower = new Float32Array(N);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        const rr = srcRGB[i * 3], gg = srcRGB[i * 3 + 1], bbv = srcRGB[i * 3 + 2], ss = rr + gg + bbv + 1e-4;
+        const cd = Math.hypot(rr / ss - br / bs, gg / ss - bgc / bs, bbv / ss - bb / bs);
+        const soft = Math.max(pulseSmooth((cd - 0.05) / 0.11), pulseSmooth((0.55 - Vv[i]) / 0.25) * 0.8, G.strokes[i]);
+        const r = Math.hypot(x - cx, y - cy);
+        const below = pulseSmooth((y - cy) / (0.035 * h));
+        const inner = 1 - pulseSmooth((r - 0.40 * w) / (0.06 * w));
+        const bottomBand = pulseSmooth((y - 0.845 * h) / (0.025 * h));
+        const zone = Math.max(below * inner, bottomBand);
+        lower[i] = soft * zone * (1 - G.core[i]);
+      }
+      const lb = pulseGauss2(lower, w, h, Math.max(0.6, 2.2 * ks * 5));
+      for (let i = 0; i < N; i++) {
+        const lv = Math.min(1, Math.max(lower[i], lb[i] * 1.05)) * 0.88;
+        flowMask[i] = Math.max(flowMask[i], lv);
+        paintSoft[i] = Math.max(paintSoft[i], lv);
+      }
+    }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = y * w + x;
       const r = Math.hypot(x - cx, y - cy);
