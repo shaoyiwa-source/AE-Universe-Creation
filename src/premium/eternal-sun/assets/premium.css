@@ -531,6 +531,9 @@ html.ae-help-on body.ae-phone-big #artsw,html.ae-help-on body.ae-phone-big #dock
 html.ae-help-on body.home-mode #hp89 .hp89-copy,html.ae-help-on body.home-mode #hp89 .hp89-logo{opacity:0!important}
 /* 2026-12-23 v6: before the visitor starts the painting, the controls rest out of sight and cannot be tapped; the first tap on the painting starts it and shows them */
 body.ae-prestart #artsw,body.ae-prestart #aeModes,body.ae-prestart #dock,body.ae-prestart #open,body.ae-prestart #openhint,body.ae-prestart #hp89 .ae-fx-dock,body.ae-prestart #aeFsBtn,body.ae-prestart .ae-site-version-footer{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+body.ae-prestart #dock *,body.ae-prestart #aeModes *,body.ae-prestart #artsw *{pointer-events:none!important}
+/* 2026-12-23 v6: full-screen playback keeps the side arrows and their children out of reach too */
+body.ae-fs .side83 *{pointer-events:none!important}
 /* 2026-12-23 v6: full-screen playback — only the painting and its light remain */
 #aeFsBtn{position:fixed;z-index:25;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(8,7,5,.6);color:#e8d9b0;border:1px solid rgba(201,168,92,.45);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease}
 #aeFsBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
