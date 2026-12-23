@@ -101,6 +101,59 @@
       row.style.top = Math.round(dr.top - GAP - rr.height) + 'px'; row.classList.add('ae-row-lifted');
     }
   }
+  /* 2026-12-23 Owner: on a real phone the play circle's top cut into the painting's bottom edge. On portrait phones the bottom controls now form one
+     stack that follows the live bottom edge (song name, player row), with the mode row just above it, always >= 12px below the painting frame.
+     When the bars leave too little room under the painting, the mode row rests in the free band between the switcher and the painting instead. */
+  function stackPortrait1223(row) {
+    if (!document.body.classList.contains('ae-phone-big') || innerWidth >= innerHeight) return;
+    const dock = document.getElementById('dock'), sw = document.getElementById('artsw'), P = window.__premium || {}, p = P.L && P.L.p;
+    if (!dock || !sw || !p || !p.w || !row.offsetHeight) return;
+    const st = document.getElementById('stage'), top0 = st ? st.getBoundingClientRect().top : 0, F = 5, GAP = 12;
+    const root = document.documentElement, sb = parseFloat(getComputedStyle(root).getPropertyValue('--sab')) || 0;
+    const short = innerHeight <= 700;
+    document.body.classList.toggle('ae-short-noname', short);
+    const play = short ? 52 : 66;
+    root.style.setProperty('--ae-play2', play + 'px');
+    document.body.classList.toggle('ae-short-play', short);
+    const base = Math.max(short ? 10 : 14, sb);
+    const dockH = (short ? 0 : 23) + play;
+    const dockTop = innerHeight - base - dockH;
+    const tn = document.getElementById('trackname');
+    const rh = row.offsetHeight;
+    const frameB = top0 + p.y + p.h + F, frameT = top0 + p.y - F;
+    const sr = sw.getBoundingClientRect();
+    row.classList.remove('ae-row-lifted');
+    const belowTop = dockTop - 10 - rh;
+    if (belowTop >= frameB + GAP) {
+      row.style.top = Math.round(belowTop) + 'px';
+    } else {
+      const top = Math.round(sr.bottom + Math.max(6, (frameT - GAP - rh - sr.bottom) / 2));
+      row.style.top = top + 'px'; row.classList.add('ae-row-lifted');
+    }
+    row.style.bottom = 'auto';
+  }
+  /* 2026-12-23: the ~3 s opening note keeps clear of the heading; on landscape phones it overlapped "Hand-painted art". If it touches the heading or a control,
+     it moves to the free spot inside the painting nearest its place, keeping >= 10px from the frame. */
+  function placeToastClear1223() {
+    const t = document.getElementById('aeToast'); if (!t || t.classList.contains('gone') || !document.body.classList.contains('ae-phone-big')) return;
+    const P = window.__premium || {}, p = P.L && P.L.p; if (!p || !p.w) return;
+    const st = document.getElementById('stage'), sr = st ? st.getBoundingClientRect() : { left: 0, top: 0 };
+    const copy = document.querySelector('#hp89 .hp89-copy');
+    const obs = [];
+    if (copy && document.body.classList.contains('home-mode')) { for (const e of copy.querySelectorAll('h1,.kicker')) { const r = e.getBoundingClientRect(); if (r.height > 2 && getComputedStyle(e).display !== 'none') obs.push(r); } }
+    for (const e of document.querySelectorAll('#artsw,#aeModes,#dock,#open,#hp89 .ae-fx-dock')) { const r = e.getBoundingClientRect(); if (r.width > 2) obs.push(r); }
+    const host = t.offsetParent || t.parentNode, hr = host.getBoundingClientRect();
+    const tr = t.getBoundingClientRect(), G = 10;
+    const hit = T => obs.some(o => o.right + 6 > tr.left && o.left - 6 < tr.right && o.bottom + 6 > T && o.top - 6 < T + tr.height);
+    if (!hit(tr.top)) return;
+    const top0 = sr.top + p.y + 5 + G, bot0 = sr.top + p.y + p.h - 5 - G - tr.height;
+    let best = null;
+    for (let T = top0; T <= bot0; T += 3) { if (!hit(T) && (best === null || Math.abs(T - tr.top) < Math.abs(best - tr.top))) best = T; }
+    if (best !== null) t.style.top = Math.round(best - hr.top) + 'px';
+  }
+  setInterval(placeToastClear1223, 60);
+  /* 2026-12-23: the About sheet title follows the interface language (English showed the Chinese title) */
+  setInterval(() => { const h = document.getElementById('aeHelpTitle'); if (!h) return; const want = isEn() ? 'Eternal Sun Light & Sound Exhibition System' : '盛明聲光展演系統'; if (h.textContent !== want) h.textContent = want; }, 150);
   function rowFloorTop(row) {
     /* lowest allowed top = the 11/17 fixed slot above the transport controls */
     const sb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
@@ -140,6 +193,7 @@
         if (row.style.top !== top + 'px') { row.style.top = top + 'px'; row.style.bottom = 'auto'; }
         keepDockClear1222(row);
         liftRowForBar1222(row);
+        stackPortrait1223(row);
         if (document.body.classList.contains('ae-phone-big') && p) { const rs = document.documentElement.style; const sl = (st ? st.getBoundingClientRect().left : 0); rs.setProperty('--ae-side-l', Math.round(sl + p.x) + 'px'); rs.setProperty('--ae-art-r', Math.round(sl + p.x + p.w) + 'px'); }
         /* Owner 11/19 14:55: 經典首頁 "Hand-painted art" sat too high — anchor it (and ✦) just above the painting's bottom edge / the mode row */
         const copy = document.querySelector('#hp89 .hp89-copy'), dock = document.querySelector('#hp89 .ae-fx-dock');
@@ -148,7 +202,7 @@
           const land = innerWidth > innerHeight && innerHeight <= 520, h1 = copy.querySelector('h1'), kk = copy.querySelector('.kicker');
           const want = land ? [Math.round((st ? st.getBoundingClientRect().left : 0) + p.x + 12) + 'px', Math.round(p.w - 24) + 'px', Math.round(p.w * 0.105) + 'px', Math.max(9, Math.round(p.w * 0.042)) + 'px'] : ['', '', '', ''];
           if (copy.style.width !== want[1] || copy.style.left !== want[0]) { copy.style.left = want[0]; copy.style.width = want[1]; if (h1) h1.style.fontSize = want[2]; if (kk) kk.style.display = land ? 'none' : ''; }
-          if (dock && land) { const sl = st ? st.getBoundingClientRect().left : 0, l = Math.round(sl + p.x + p.w + 10) + 'px', t2 = Math.round(top0 + p.y + p.h - 52) + 'px'; if (dock.style.left !== l || dock.style.top !== t2) { dock.style.left = l; dock.style.top = t2; dock.style.right = 'auto'; dock.style.bottom = 'auto'; } }
+          if (dock && land) { /* 2026-12-23: the fx button rests in the left band under the settings button, clear of the player row on the right */ const op = document.getElementById('open').getBoundingClientRect(), l = Math.round(op.left + op.width / 2 - 22) + 'px', t2 = Math.round(op.bottom + 12) + 'px'; if (dock.style.left !== l || dock.style.top !== t2) { dock.style.left = l; dock.style.top = t2; dock.style.right = 'auto'; dock.style.bottom = 'auto'; } }
           else if (dock && dock.style.left) { dock.style.left = ''; dock.style.top = ''; dock.style.right = ''; dock.style.bottom = ''; }
           const edge = Math.min(top0 + p.y + p.h, top) - (land ? 8 : 6), cr = copy.getBoundingClientRect();
           if (cr.height && Math.abs(cr.bottom - edge) > 1) {

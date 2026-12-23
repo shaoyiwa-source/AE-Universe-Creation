@@ -482,3 +482,42 @@ body.ae-phone-big.ae-tools-hidden #artsw,body.ae-phone-big.ae-tools-hidden #aeMo
   body.ae-phone-big #aeModes{top:calc(50% - 70px)!important}
   body.ae-phone-big #dock{top:calc(50% + 30px)!important}
 }
+
+/* 2026-12-23 Owner: breathing room around the painting; controls never touch the frame */
+body.ae-short-noname #trackname{display:none!important}
+body.ae-short-play #dock .btns button#dplay{width:var(--ae-play2, 52px)!important;height:var(--ae-play2, 52px)!important;min-height:var(--ae-play2, 52px)!important;max-width:var(--ae-play2, 52px);max-height:var(--ae-play2, 52px)}
+/* settings panel: was z-index auto, so the painting switcher (24), player row (24) and mode row (26) drew on top of it in landscape */
+body.ae-phone-big #panel{z-index:70!important;background:rgba(8,7,5,.94)!important}
+body.ui.ae-phone-big #artsw,body.ui.ae-phone-big #dock,body.ui.ae-phone-big #aeModes,body.ui.ae-phone-big #hp89 .ae-fx-dock{opacity:0!important;pointer-events:none!important}
+/* landscape phones: the switcher stays on one neat line, side tools keep >= 12px from the screen edge and from the frame */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #artsw{flex-wrap:nowrap!important;max-width:none!important}
+}
+
+/* 2026-12-23 landscape phones: the side tools are sized by their content and centred in the band between a 12px screen margin and a 12px gap to the frame */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #aeModes{right:calc((100vw - var(--ae-art-r, 75%) - 5px) / 2)!important;width:max-content!important;max-width:calc(100vw - var(--ae-art-r, 75%) - 29px)!important}
+  body.ae-phone-big #dock{right:calc((100vw - var(--ae-art-r, 75%) + 5px) / 2)!important;width:max-content!important}
+  body.ae-phone-big #dock .btns{flex-wrap:nowrap!important}
+}
+/* 2026-12-23 phones only: the fx tray opens toward the screen from the left band in landscape; the overview radius slider keeps its value label on screen */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #hp89 .ae-fx-dock .ae-fx-tray{right:auto;left:calc(100% + 8px);flex-direction:row}
+}
+@media (max-width: 520px), (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big .gr84{flex-wrap:nowrap}
+  body.ae-phone-big .gr84 label{flex:1 1 auto;min-width:0}
+  body.ae-phone-big .gr84 input{width:auto;flex:1 1 60px;min-width:60px}
+  body.ae-phone-big #rep84{flex-wrap:wrap;justify-content:center;border-radius:18px}
+}
+/* 2026-12-23 phones only: while the About sheet is open, the tools behind its dim backdrop step aside so nothing shows through beside the card */
+html.ae-help-on body.ae-phone-big #artsw,html.ae-help-on body.ae-phone-big #dock,html.ae-help-on body.ae-phone-big #aeModes,html.ae-help-on body.ae-phone-big #open,html.ae-help-on body.ae-phone-big #hp89 .ae-fx-dock{opacity:0!important;pointer-events:none!important}
+/* 2026-12-23 landscape phones: the settings sheet uses the height the hidden player row reserved, so every tab shows its rows with 12px screen margins and roomy inner padding */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #panel{top:12px!important;bottom:12px!important;max-height:none!important;padding:14px 18px 12px!important}
+}
+/* 2026-12-23 portrait phones: the English tab row keeps clear of the round close button */
+@media (max-width: 480px) {
+  body.ae-phone-big #panel{padding-top:46px!important}
+  body.ae-phone-big #panel .tabs83{margin-left:0;margin-right:0}
+}

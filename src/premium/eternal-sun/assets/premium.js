@@ -1730,10 +1730,27 @@ function gridRadius84(r, save) { GR84.r = Math.max(0, Math.min(24, Math.round(+r
 
 /* ---- IG-style sheet swipe: the exhibit follows the finger, the neighbour slides in, spring settle ---- */
 var SH84 = { g: null, drag: false, sheet: null, dir: 0, busy: false, frames: 0 };
-function phoneRect1222(ar) { const sa = safeInsets(), HS = L.HS || L.H, land = L.W > HS, edge = 2, F = PHONE_FRAME_1222; let bw, bh;
-  const fit = () => { if (!land) { bw = L.W - 2 * (edge + F); bh = bw / ar; const maxH = HS - sa.t - sa.b - 2 * (edge + F); if (bh > maxH) { bh = maxH; bw = bh * ar; } } else { bh = HS - sa.t - sa.b - 2 * (edge + F); bw = bh * ar; const maxW = L.W - 2 * (edge + F); if (bw > maxW) { bw = maxW; bh = bw / ar; } } };
-  fit();
-  bw = Math.round(bw); bh = Math.round(bh); return { x: Math.round((L.W - bw) / 2), y: Math.round(sa.t + (HS - sa.t - sa.b - bh) / 2), w: bw, h: bh }; }
+function phoneMinH1223(HS) { /* shortest viewport this phone can reach when the browser bars are fully shown (screen px); the painting is sized for it so the bars never push the controls onto the painting */
+  const w = L.W; let m;
+  if (w <= 340) m = 450; else if (w <= 370) m = 550; else if (w <= 385) m = 540; else if (w <= 405) m = 625; else if (w <= 420) m = 640; else m = 720;
+  return Math.min(HS, m); }
+function phoneRect1222(ar) { const sa = safeInsets(), HS = L.HS || L.H, land = L.W > HS, F = PHONE_FRAME_1222; let bw, bh;
+  /* 2026-12-23 Owner: leave breathing room around the painting and keep every control off the frame.
+     Portrait: ~16px from the screen sides to the gold frame; vertically the painting stays inside the band between the switcher and the
+     bottom controls as they stand at the shortest bar height. Landscape: ~12px above / below the frame, side bands wide enough for the tools. */
+  if (!land) {
+    const side = 16 + F, top = sa.t + 84 + F, Hmin = phoneMinH1223(HS), bottom = Hmin - Math.max(14, sa.b) - 112 - F;
+    bw = L.W - 2 * side; bh = bw / ar; const availH = Math.max(80, bottom - top);
+    if (bh > availH) { bh = availH; bw = bh * ar; }
+    bw = Math.round(bw); bh = Math.round(bh);
+    return { x: Math.round((L.W - bw) / 2), y: Math.round(top + (availH - bh) / 2), w: bw, h: bh };
+  }
+  const vm = 12 + F, left = 246, right = 240;
+  bh = HS - sa.t - sa.b - 2 * vm; bw = bh * ar; const maxW = L.W - left - right;
+  if (bw > maxW) { bw = maxW; bh = bw / ar; }
+  bw = Math.round(bw); bh = Math.round(bh);
+  let x = Math.round((L.W - bw) / 2); if (x < left) x = left; if (x + bw > L.W - right) x = L.W - right - bw;
+  return { x, y: Math.round(sa.t + (HS - sa.t - sa.b - bh) / 2), w: bw, h: bh }; }
 function fitRect84(ar) { if (PHONE1222()) return phoneRect1222(ar); const HS = L.HS || L.H, portrait = HS > L.W, sa = safeInsets(), top = sa.t + (portrait ? 96 : 118), bot = Math.max(14, sa.b) + 108 + 46 + 10, mx = portrait ? 0.12 : 0.1; let w = L.W * (1 - mx), h = w / ar; const availH = Math.max(64, HS - top - bot); if (h > availH) { h = availH; w = h * ar; } w = Math.round(w); h = Math.round(h); return { x: Math.round((L.W - w) / 2), y: Math.round(top + (availH - h) / 2), w, h }; }
 function mkSheet84(dir) { const n = ARTS.length, a = ARTS[(((ARTS.indexOf(ART) + dir) % n) + n) % n]; preload(a); const r = fitRect84((a.w || 1) / (a.h || 1)), s = document.createElement('div'); s.className = 'sheet84'; s.setAttribute('aria-hidden', 'true');
   Object.assign(s.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); s.style.setProperty('--f', (PHONE1222() ? PHONE_FRAME_1222 : Math.max(9, Math.round(r.w * 0.03))) + 'px'); const im = document.createElement('img'); im.src = a.src; im.alt = ''; im.draggable = false; s.appendChild(im); document.body.appendChild(s); return s; }
