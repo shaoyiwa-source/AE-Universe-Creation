@@ -544,9 +544,10 @@ body.ae-fs .side83,body.ae-fs #zreset,body.ae-fs #glowbar{opacity:0!important;po
 body.ui #aeFsBtn,html.ae-help-on #aeFsBtn,body.grid83-open #aeFsBtn,body[data-fx-tray="open"] #aeFsBtn,body.ae-tools-hidden #aeFsBtn{opacity:0!important;pointer-events:none!important}
 
 /* 2026-12-23 v7: single-version internal settings gate (?pro=1 or 5 taps on version footer) */
-body:not(.ae-pro) .pro-only,
+body.tabs83:not(.ae-pro) #panel[data-tab] .row[data-t83].pro-only,
 body.tabs83:not(.ae-pro) #panel .row.pro-only,
-body:not(.ae-pro) #panel .pro-only{display:none!important}
+body:not(.ae-pro) #panel .pro-only,
+body:not(.ae-pro) .pro-only{display:none!important}
 .ae-site-version-footer{pointer-events:auto!important;padding:6px 10px 4px 2px!important;z-index:30!important;cursor:default;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 /* 2026-12-23 v7: compact #aeModes for 7 pills (incl. Pulse) on narrow portrait phones (ZH & EN single clean row) */
 @media(max-width:420px){
