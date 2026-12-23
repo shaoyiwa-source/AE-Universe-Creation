@@ -318,16 +318,77 @@
     label(); setInterval(label, 500);
     const on = () => document.body.classList.contains('ae-fs');
     const relayout = () => { try { dispatchEvent(new Event('resize')); } catch (e) {} };
+    /* 2026-12-23 v8: Owner — on shorter portrait phones (address bar shown, iPhone SE) the full-screen button resting above the gear
+       reached up into the right end of the mode row. The button now keeps its familiar place above the gear whenever that place has a clear
+       12px berth on every side; when the mode row comes close, it glides to the top-right corner beside the painting switcher, and on the
+       narrowest phones the switcher glides left just enough to keep that 12px berth. Every placement respects the safe-area insets. */
+    const FS_S = 40, FS_GAP = 12;
+    function safeIns() {
+      let d = document.getElementById('aeFsSafe');
+      if (!d) { d = document.createElement('div'); d.id = 'aeFsSafe'; d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(d); }
+      const cs = getComputedStyle(d);
+      return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+    }
+    const shown = e => { let n = e; while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return false; n = n.parentElement; } const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    function obstacles() {
+      const out = [];
+      const add = e => { if (e && shown(e)) { const r = e.getBoundingClientRect(); out.push([r.left, r.top, r.right, r.bottom]); } };
+      const art = document.getElementById('art');
+      if (art) { const r = art.getBoundingClientRect(); if (r.width > 0 && r.height > 0) out.push([r.left, r.top, r.right, r.bottom]); }
+      ['#open', '#aeModes', '#artsw', '#aeTop', '#trackname', '#drep84', '#dprev', '#dplay', '#dnext', '#hp89 .hp89-copy', '#hp89 .hp89-logo', '.ae-site-version-footer', '#aeFxButton', '#openhint', '#hint', '#zreset', '#brand', '#glowbar'].forEach(s => document.querySelectorAll(s).forEach(add));
+      return out;
+    }
     function place() {
       if (on()) return;
       const open = document.getElementById('open'); if (!open) return;
+      const swEl = document.getElementById('artsw');
+      if (swEl && swEl.style.translate) swEl.style.removeProperty('translate');
+      const si = safeIns();
+      const mT = Math.max(FS_GAP, si.t), mR = Math.max(FS_GAP, si.r), mB = Math.max(FS_GAP, si.b), mL = Math.max(FS_GAP, si.l);
+      const obs = obstacles();
+      const clear = (l, t) => {
+        if (l < mL - 0.5 || t < mT - 0.5 || l + FS_S > innerWidth - mR + 0.5 || t + FS_S > innerHeight - mB + 0.5) return false;
+        for (const [L, T, R, B] of obs) {
+          if (!(R <= l || L >= l + FS_S || B <= t || T >= t + FS_S)) return false;
+          const gx = Math.max(l - R, L - (l + FS_S), 0), gy = Math.max(t - B, T - (t + FS_S), 0);
+          if (Math.hypot(gx, gy) < FS_GAP - 0.5) return false;
+        }
+        return true;
+      };
       const land = innerWidth > innerHeight && document.body.classList.contains('ae-phone-big');
-      let l, t;
-      if (land) { /* landscape phones: centred in the left band above the painting switcher, clear of the mode pill on the right */
-        const sw = document.getElementById('artsw').getBoundingClientRect(); l = sw.left + sw.width / 2 - 20; t = Math.max(12, Math.round((sw.top - 40) / 2)); }
-      else { const o = open.getBoundingClientRect(); l = o.left + o.width / 2 - 20; t = o.top - 12 - 40; }
+      let l, t, slot = 'default';
+      if (land && swEl) { /* landscape phones: centred in the left band above the painting switcher, clear of the mode pill on the right */
+        const sw = swEl.getBoundingClientRect(); l = sw.left + sw.width / 2 - 20; t = Math.max(mT, Math.round((sw.top - FS_S) / 2));
+      } else {
+        const o = open.getBoundingClientRect();
+        l = o.left + o.width / 2 - 20; t = o.top - FS_GAP - FS_S;
+        const bad = !(o.width > 0 && o.height > 0 && o.top > 0 && o.top < innerHeight) || !clear(l, t);
+        if (bad && swEl) {
+          const sw = swEl.getBoundingClientRect();
+          const tl = innerWidth - mR - FS_S, tt = Math.max(mT, Math.round(sw.top + sw.height / 2 - FS_S / 2));
+          if (sw.width > 0 && clear(tl, tt)) { l = tl; t = tt; slot = 'top-right'; }
+          else if (sw.width > 0 && clear(mL, tt)) { l = mL; t = tt; slot = 'top-left'; }
+          else if (sw.width > 0) {
+            const need = Math.ceil(sw.right - (tl - FS_GAP));
+            const room = Math.max(0, Math.floor(sw.left - mL - FS_GAP));
+            const shift = Math.max(0, Math.min(need, room));
+            if (shift > 0) swEl.style.setProperty('translate', (-shift) + 'px 0');
+            l = tl; t = tt; slot = 'top-right';
+          }
+        }
+      }
+      l = Math.max(mL, Math.min(l, innerWidth - mR - FS_S));
+      t = Math.max(mT, Math.min(t, innerHeight - mB - FS_S));
       btn.style.left = Math.round(l) + 'px'; btn.style.top = Math.round(t) + 'px'; btn.style.right = 'auto'; btn.style.bottom = 'auto';
+      btn.dataset.slot = slot;
     }
+    const placeSoon = () => { place(); requestAnimationFrame(place); };
+    window.addEventListener('resize', placeSoon);
+    window.addEventListener('orientationchange', () => { placeSoon(); setTimeout(place, 350); });
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', placeSoon); window.visualViewport.addEventListener('scroll', placeSoon); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSoon).catch(() => {});
+    window.addEventListener('load', placeSoon);
+    document.addEventListener('click', () => setTimeout(place, 60), true);
     setInterval(place, 250);
     function enter() {
       document.body.classList.add('ae-fs');

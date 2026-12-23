@@ -588,3 +588,9 @@ body:not(.ae-pro) .pro-only{display:none!important}
   opacity:1;
   transform:scale(1.06);
 }
+
+/* 2026-12-23 v8: dedicated WebGL canvas for true render_sl.py Core Pulse + hide competing diamond glint cues in pulse mode */
+#pulsegl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+body[data-ae-preset="pulse"] #aeCues{opacity:0!important;visibility:hidden!important;display:none!important}
+/* 2026-12-23 v8.1: 脈衝 Core Pulse shows Super Man's render_v6 light untouched — the 夜店 night vignette stays off in pulse so the lavender ground and golden core keep their true brightness */
+body[data-ae-preset="pulse"] #homeveil{display:none!important}

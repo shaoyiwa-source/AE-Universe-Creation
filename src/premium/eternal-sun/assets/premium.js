@@ -488,15 +488,12 @@ function artTap(x, y) { // x,y in stage (un-zoomed) coordinates
   if (S.look === 'pulse' && L.p && L.p.w > 0 && L.p.h > 0) {
     const u = Math.max(0.02, Math.min(0.98, (x - L.p.x) / L.p.w));
     const v = Math.max(0.02, Math.min(0.98, (y - L.p.y) / L.p.h));
-    const tNow = performance.now();
-    pulseSpawn7(u, v, tNow, { dur: 1250, strength: 1.25, isTap: true });
-    const [cx, cy] = pulseCore7();
-    pulseSpawn7(cx, cy, tNow + 55, { dur: 1500, strength: 0.85, isTap: false });
+    pulseFireTap8(u, v, performance.now(), 1.12);
   }
   V75.focus = { x, y, t: performance.now() }; V75.foci = (V75.foci || 0) + 1; // v76: searchlights swing to the tap point
-  spots.push({ x, y, born: performance.now() });
+  if (S.look !== 'pulse') spots.push({ x, y, born: performance.now() });
   try { document.dispatchEvent(new CustomEvent('ae-premium-tap', { detail: { x, y } })); } catch (e) {}
-  if (window.aeHomeReplica && document.body.dataset.original !== '1') window.aeHomeReplica.tap(x, y); // v70: homepage tap beams + gold ripple in ALL modes
+  if (window.aeHomeReplica && document.body.dataset.original !== '1' && S.look !== 'pulse') window.aeHomeReplica.tap(x, y); // v70: homepage tap beams + gold ripple in ALL modes
   if (S.home && window.aeHomeReplica) { if (!S.playing && audio.paused) togglePlay(); RG.taps = (RG.taps || 0) + 1; tapSound(x); return; } // v2476.69: homepage tap (beams + gold ripples)
   if (!S.playing && audio.paused) { togglePlay(); tapSound(x); return; } // v2476.65: first tap on the painting starts the music
   if (S.playing) beatTap(x, y);
@@ -721,7 +718,7 @@ function saveGlowCard() {
   return cv;
 }
 function setGlow(on) { GLOW.on = on; if (!on) { GLOW.strokes.length = 0; GLOW.cur = null; } document.body.classList.toggle('glow-on', on); $('#glowbtn') && $('#glowbtn').classList.toggle('on', on); frontVis(); }
-function gameTrail(e) { if (!S.playing || Z.pts.size !== 1) return; const x = (e.clientX - Z.x) / Z.s, y = (e.clientY - Z.y) / Z.s, p = L.p; if (x < p.x || x > p.x + p.w || y < p.y || y > p.y + p.h) return; GAME.trail.push({ x, y, t: performance.now() }); if (S.look === 'pulse' && L.p && L.p.w > 0 && performance.now() - PULSE7.lastDragAt > 75) { PULSE7.lastDragAt = performance.now(); const u = Math.max(0.02, Math.min(0.98, (x - L.p.x) / L.p.w)), v = Math.max(0.02, Math.min(0.98, (y - L.p.y) / L.p.h)); pulseSpawn7(u, v, PULSE7.lastDragAt, { dur: 950, strength: 0.85, isTap: true }); } if (GAME.trail.length > 40) GAME.trail.shift(); }
+function gameTrail(e) { if (!S.playing || Z.pts.size !== 1) return; const x = (e.clientX - Z.x) / Z.s, y = (e.clientY - Z.y) / Z.s, p = L.p; if (x < p.x || x > p.x + p.w || y < p.y || y > p.y + p.h) return; GAME.trail.push({ x, y, t: performance.now() }); if (S.look === 'pulse' && L.p && L.p.w > 0 && performance.now() - PULSE8.lastDragMs > 90) { PULSE8.lastDragMs = performance.now(); const u = Math.max(0.02, Math.min(0.98, (x - L.p.x) / L.p.w)), v = Math.max(0.02, Math.min(0.98, (y - L.p.y) / L.p.h)); pulseFireTap8(u, v, PULSE8.lastDragMs, 0.92); } if (GAME.trail.length > 40) GAME.trail.shift(); }
 /* sun bloom (restored from Light Player 'glow' / homepage tap bloom): tap the painting or press ✦ */
 let blooms = [];
 function bloom(now, x, y) { blooms.push({ t: now, x, y }); if (blooms.length > 4) blooms.shift(); if (S.laser) fireBolts(now, { x, y }, 6); }
@@ -1020,158 +1017,725 @@ function showUI() { document.body.classList.add('ui'); $('#panel').hidden = fals
    above the painting; phase flows continuously and surges on every beat. 原畫 hides the canvas -> painting pixels untouched. */
 const LK = { ph: 0, ready: false, draws: 0, idx: { gem: 1, amber: 2 } };
 
-/* ---------- v7 核心脈衝 Core Pulse (inspired by Super Man's 12/22-12/23 sound-and-light pulse) ----------
-   Quiet dark resting painting (rest ~ 0.45), luminous radial waves & core bloom illuminating the painting's
-   own brushstrokes with vivid painting-matched saturation (elem_gain ~ 2.1 feel), synced to beat + touch. */
-const PULSE7 = {
-  cacheId: '', dim: null, bright: null, mask: null, lit: null, w: 0, h: 0,
-  waves: [], lastBeatAt: -1e9, prevKick: 0, lastAutoAt: -1e9, lastDragAt: -1e9
+/* ---------- v8 核心脈衝 Core Pulse — True Real-Time render_sl.py Engine (WebGL1 + Canvas2D fallback) ----------
+   Faithful real-time port of Super Man's 12/22-12/23 sound-light pulse (render_sl.py / v2-eternal-sun/render_v6.py):
+   - Linear-light rest = 0.45 (~0.72 sRGB), luminance-preserving sat_boost = 0.14
+   - Per-pixel paint_mask (auto-classified dark_ground / light_ground / blue_ground + rim & spill halo)
+   - Sequential organic propagation: core -> inner ring/fan -> noise-warped outward flow + painted accents
+   - Linear-light gain lit = b * (1 + elem_gain * A) with elem_sat = 0.30 & exponential shoulder knee = 0.84 -> lin_to_srgb
+   - Interactive tap/drag triggers noise-warped brushstroke ripples strictly masked to painted strokes (no blank-canvas rings). */
+const PULSE8 = {
+  glCv: null, gl: null, prog: null, u: null, posBuf: null, glFailed: false,
+  texArt: null, texMasks: null, texPaint: null,
+  cacheKey: '', mw: 0, mh: 0, groundKind: 'light_ground',
+  // CPU fallback buffers (used only if WebGL unavailable)
+  fbLin: null, fbMasks: null, fbPaint: null, fbImg: null,
+  // Dynamic wave state (times in seconds relative to performance.now()/1000)
+  mains: [],      // active main sequence start times (sec)
+  accents: [],    // active painted accent flares: { x, y, sigma, born, weight }
+  taps: [],       // active interactive tap/drag brushstroke ripples: { x, y, born, strength }
+  lastMainS: -99, lastBeatAccS: -99, prevKick: 0, lastDragMs: -1e9, accIdx: 0,
+  demoTau: null   // optional deterministic phase override for frame-exact comparison
 };
-function pulseCore7() {
+
+function pulseCore8() {
   const c = (ART && (ART.core || ART.sun)) || [0.5, 0.5];
   return [c[0], c[1]];
 }
-function pulseSpawn7(u, v, now, opts) {
-  const o = opts || {};
-  PULSE7.waves.push({
-    x: u, y: v, born: now,
-    dur: o.dur || (1650 / Math.max(0.45, S.speed || 1)),
-    strength: o.strength != null ? o.strength : 1.0,
-    isTap: !!o.isTap
-  });
-  if (PULSE7.waves.length > 10) PULSE7.waves.splice(0, PULSE7.waves.length - 10);
+function pulseSmooth(x) {
+  x = x < 0 ? 0 : x > 1 ? 1 : x;
+  return x * x * (3 - 2 * x);
 }
-function pulseEnsureCache7(img, w, h) {
-  const key = (ART ? ART.id : '') + ':' + w + 'x' + h + ':' + (img.naturalWidth || 0);
-  if (PULSE7.cacheId === key && PULSE7.dim && PULSE7.bright) return true;
-  if (!img || !img.complete || !img.naturalWidth) return false;
-  const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const dim = mk(), bright = mk(), mask = mk(), lit = mk();
-  const dc = dim.getContext('2d'), bc = bright.getContext('2d');
-  dc.filter = 'brightness(0.45) saturate(1.18) contrast(1.06)';
-  dc.drawImage(img, 0, 0, w, h);
-  dc.filter = 'none';
-  bc.filter = 'brightness(2.08) saturate(1.58) contrast(1.14)';
-  bc.drawImage(img, 0, 0, w, h);
-  bc.filter = 'none';
-  PULSE7.cacheId = key; PULSE7.dim = dim; PULSE7.bright = bright; PULSE7.mask = mask; PULSE7.lit = lit;
-  PULSE7.w = w; PULSE7.h = h;
+function pulseEnv(dt, att, dec) {
+  if (dt <= 0) return 0;
+  const s = pulseSmooth(dt / att);
+  const d = dt > att ? Math.exp(-(dt - att) / dec) : 1;
+  return s * d;
+}
+function pulseBoxBlur(src, dst, tmp, w, h, rad) {
+  const r = Math.max(1, Math.round(rad));
+  const inv = 1 / (2 * r + 1);
+  // horizontal pass
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let sum = src[row] * (r + 1);
+    for (let x = 1; x <= r; x++) sum += src[row + Math.min(w - 1, x)];
+    for (let x = 0; x < w; x++) {
+      tmp[row + x] = sum * inv;
+      sum += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
+    }
+  }
+  // vertical pass
+  for (let x = 0; x < w; x++) {
+    let sum = tmp[x] * (r + 1);
+    for (let y = 1; y <= r; y++) sum += tmp[Math.min(h - 1, y) * w + x];
+    for (let y = 0; y < h; y++) {
+      dst[y * w + x] = sum * inv;
+      sum += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
+    }
+  }
+}
+function pulseGauss2(src, w, h, sigma) {
+  const n = w * h;
+  const a = new Float32Array(n), b = new Float32Array(n), tmp = new Float32Array(n);
+  const rad = Math.max(1, Math.round(sigma * 1.15));
+  pulseBoxBlur(src, a, tmp, w, h, rad);
+  pulseBoxBlur(a, b, tmp, w, h, rad);
+  return b;
+}
+function pulseSoftWithSpill(m, w, h, rimPx, spillPx, spillW) {
+  const s = pulseGauss2(m, w, h, rimPx);
+  const sp = pulseGauss2(m, w, h, spillPx);
+  const out = new Float32Array(w * h);
+  for (let i = 0; i < out.length; i++) {
+    const sv = Math.min(1, Math.max(m[i], s[i] * 1.18));
+    out[i] = Math.min(1, sv + sp[i] * spillW * (1 - sv));
+  }
+  return out;
+}
+function pulseBuildNoise(w, h, seed) {
+  // Deterministic low-frequency smooth 2D value noise in [-1, 1], matching render_sl.py's cubic+blur noise
+  const gw = Math.max(6, Math.round(w / 30) + 3), gh = Math.max(6, Math.round(h / 30) + 3);
+  const grid = new Float32Array(gw * gh);
+  let st = (seed || 7) * 2654435761 >>> 0;
+  for (let i = 0; i < grid.length; i++) {
+    st = (Math.imul(st, 1664525) + 1013904223) >>> 0;
+    const u1 = ((st >>> 8) / 16777216) || 1e-6;
+    st = (Math.imul(st, 1664525) + 1013904223) >>> 0;
+    const u2 = (st >>> 8) / 16777216;
+    grid[i] = Math.sqrt(-2 * Math.log(u1)) * Math.cos(6.2831853 * u2);
+  }
+  const raw = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const fy = (y / Math.max(1, h - 1)) * (gh - 3) + 1;
+    const y0 = Math.floor(fy), ty = pulseSmooth(fy - y0);
+    for (let x = 0; x < w; x++) {
+      const fx = (x / Math.max(1, w - 1)) * (gw - 3) + 1;
+      const x0 = Math.floor(fx), tx = pulseSmooth(fx - x0);
+      const a = grid[y0 * gw + x0] * (1 - tx) + grid[y0 * gw + x0 + 1] * tx;
+      const b = grid[(y0 + 1) * gw + x0] * (1 - tx) + grid[(y0 + 1) * gw + x0 + 1] * tx;
+      raw[y * w + x] = a * (1 - ty) + b * ty;
+    }
+  }
+  const nz = pulseGauss2(raw, w, h, Math.max(3, w * 0.022));
+  let mx = 1e-6;
+  for (let i = 0; i < nz.length; i++) { const a = Math.abs(nz[i]); if (a > mx) mx = a; }
+  for (let i = 0; i < nz.length; i++) nz[i] /= mx;
+  return nz;
+}
+/* v8.1 Eternal Sun: the site's canonical jpg carries a warmer grade than the scan Super Man's
+   render_v6.py used (blank ground reads peach instead of lavender). This fitted polynomial maps the
+   canonical sRGB back to that scan's colours, so 脈衝 shows the same lavender ground and golden core. */
+function pulseGradeSun8(r, g, b) {
+  const rr = r * r, gg = g * g, bb = b * b, rg = r * g, gb = g * b, rb = r * b;
+  const o0 = 0.74692 * r - 0.12855 * g + 0.04804 * b + 0.35784 * rr + 0.15603 * gg - 0.04409 * bb - 0.12821 * rg + 0.04272 * gb - 0.05826 * rb - 0.03001;
+  const o1 = -0.05536 * r + 0.62897 * g - 0.04295 * b + 0.06233 * rr + 0.24008 * gg + 0.01173 * bb - 0.05449 * rg + 0.01693 * gb + 0.03579 * rb + 0.15776;
+  const o2 = -0.10912 * r - 0.11564 * g + 1.05273 * b + 0.11512 * rr + 0.12784 * gg - 0.04790 * bb + 0.00419 * rg - 0.01578 * gb - 0.02802 * rb + 0.16006;
+  return [o0 < 0 ? 0 : o0 > 1 ? 1 : o0, o1 < 0 ? 0 : o1 > 1 ? 1 : o1, o2 < 0 ? 0 : o2 > 1 ? 1 : o2];
+}
+function pulseMorph8(m, w, h, r, dilate) {
+  if (r < 1) return m;
+  const t = new Float32Array(w * h), o = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = dilate ? 0 : 1;
+    for (let k = -r; k <= r; k++) { const xx = Math.min(w - 1, Math.max(0, x + k)); const s = m[y * w + xx]; v = dilate ? Math.max(v, s) : Math.min(v, s); }
+    t[y * w + x] = v;
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = dilate ? 0 : 1;
+    for (let k = -r; k <= r; k++) { const yy = Math.min(h - 1, Math.max(0, y + k)); const s = t[yy * w + x]; v = dilate ? Math.max(v, s) : Math.min(v, s); }
+    o[y * w + x] = v;
+  }
+  return o;
+}
+function pulseClean8(m, w, h, kOpen, kClose) {
+  const bin = new Float32Array(w * h);
+  for (let i = 0; i < bin.length; i++) bin[i] = m[i] > 0.5 ? 1 : 0;
+  const ro = Math.floor(kOpen / 2), rc = Math.floor(kClose / 2);
+  let o = pulseMorph8(pulseMorph8(bin, w, h, ro, false), w, h, ro, true);
+  o = pulseMorph8(pulseMorph8(o, w, h, rc, true), w, h, rc, false);
+  return o;
+}
+function pulseDropSmall8(m, w, h, minArea) {
+  const N = w * h, lab = new Int32Array(N), stack = new Int32Array(N), out = new Float32Array(N);
+  let cur = 0;
+  for (let s = 0; s < N; s++) {
+    if (m[s] <= 0.5 || lab[s]) continue;
+    cur++;
+    let sp = 0, cnt = 0; stack[sp++] = s; lab[s] = cur;
+    const members = [];
+    while (sp > 0) {
+      const p = stack[--sp]; members.push(p); cnt++;
+      const px = p % w, py = (p / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const x = px + dx, y = py + dy;
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        const q = y * w + x;
+        if (m[q] > 0.5 && !lab[q]) { lab[q] = cur; stack[sp++] = q; }
+      }
+    }
+    if (cnt >= minArea) for (const p of members) out[p] = 1;
+  }
+  return out;
+}
+function pulseDilate8(m, w, h, k) {
+  const bin = new Float32Array(w * h);
+  for (let i = 0; i < bin.length; i++) bin[i] = m[i] > 0.5 ? 1 : 0;
+  return pulseMorph8(bin, w, h, Math.floor(k / 2), true);
+}
+/* Eternal Sun masks built like render_v6.py build_groups(): golden core disc, yellow dot rings
+   (inner / mid / outer by dot centroid), purple petals, and saturated strokes outside the fan.
+   Returns group masks with their own start delays so the fan lights dot ring -> petals -> outer dots. */
+function pulseSunGroups8(Hh, Sv, Vv, w, h, cx, cy) {
+  const N = w * h, kk = w / 2807;
+  const odd = v => Math.max(1, Math.round(v) | 1);
+  const k5 = odd(5 * kk), c15 = odd(15 * kk), k3 = odd(3 * kk), c7 = odd(7 * kk), c11 = odd(11 * kk);
+  const coreR = 250 / 2807 * w;
+  const coreB = new Float32Array(N), yel = new Uint8Array(N), dotB = new Float32Array(N), petB = new Float32Array(N), strB = new Float32Array(N);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, hh = Hh[i], s = Sv[i], v = Vv[i];
+    const r = Math.hypot(x - cx, y - cy);
+    const notitle = y < 3360 / 3884 * h;
+    const isYel = hh >= 17 && hh < 40 && s > 0.38 && v > 0.45;
+    yel[i] = isYel ? 1 : 0;
+    if (hh >= 12 && hh < 42 && s > 0.30 && v > 0.35 && r < coreR) coreB[i] = 1;
+    if (isYel && y < cy - 0.008 * h && r < 1050 / 2807 * w && r > 230 / 2807 * w) dotB[i] = 1;
+    if (hh >= 120 && hh < 158 && s > 0.33 && v < 0.86 && y < cy + 0.018 * h && r < 1250 / 2807 * w && r > 300 / 2807 * w) petB[i] = 1;
+    const stroke = (hh >= 86 && hh < 120 && s > 0.35 && v > 0.3) || (isYel && s > 0.40 && v > 0.5) || (hh >= 36 && hh < 85 && s > 0.40 && v > 0.35) || ((hh >= 150 || hh < 10) && s > 0.4 && v > 0.4) || (hh >= 120 && hh < 158 && s > 0.33);
+    if (stroke && notitle) strB[i] = 1;
+  }
+  const core = pulseClean8(coreB, w, h, k5, c15);
+  const dots = pulseDropSmall8(pulseClean8(dotB, w, h, k3, c7), w, h, Math.max(4, Math.round(250 * kk * kk)));
+  const petals = pulseDropSmall8(pulseClean8(petB, w, h, k5, c11), w, h, Math.max(6, Math.round(600 * kk * kk)));
+  const strokes = pulseDropSmall8(pulseClean8(strB, w, h, k5, c11), w, h, Math.max(6, Math.round(600 * kk * kk)));
+  // split dots into rings by component centroid distance from the core
+  const lab = new Int32Array(N), stack = new Int32Array(N);
+  const dIn = new Float32Array(N), dMid = new Float32Array(N), dOut = new Float32Array(N);
+  for (let s = 0; s < N; s++) {
+    if (dots[s] <= 0.5 || lab[s]) continue;
+    let sp = 0; stack[sp++] = s; lab[s] = 1;
+    const mem = [];
+    while (sp > 0) {
+      const p = stack[--sp]; mem.push(p);
+      const px = p % w, py = (p / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = px + dx, y = py + dy;
+        if ((!dx && !dy) || x < 0 || y < 0 || x >= w || y >= h) continue;
+        const q = y * w + x;
+        if (dots[q] > 0.5 && !lab[q]) { lab[q] = 1; stack[sp++] = q; }
+      }
+    }
+    let sx = 0, sy = 0;
+    for (const p of mem) { sx += p % w; sy += (p / w) | 0; }
+    const rc = Math.hypot(sx / mem.length - cx, sy / mem.length - cy) / w;
+    const tgt = rc < 560 / 2807 ? dIn : rc < 800 / 2807 ? dMid : dOut;
+    for (const p of mem) tgt[p] = 1;
+  }
+  const fan = new Float32Array(N);
+  for (let i = 0; i < N; i++) fan[i] = Math.max(core[i], dots[i], petals[i]);
+  const fanDil = pulseDilate8(fan, w, h, odd(25 * kk));
+  const fanSoft = pulseGauss2(fanDil, w, h, 40 * kk);
+  const outside = new Float32Array(N);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    const r = Math.hypot(x - cx, y - cy);
+    const fs = Math.min(1, fanSoft[i]);
+    outside[i] = strokes[i] * (1 - fs) * pulseSmooth((r - 650 / 2807 * w) / (450 / 2807 * w));
+  }
+  return { core, dIn, dMid, dOut, petals, strokes, outside, fan };
+}
+
+function pulseAnalyzePainting8(img) {
+  const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+  const isSun = ART && ART.id === 'sun';
+  const maxDim = isSun ? 768 : 260; // v8.1: Eternal Sun analysed at higher resolution so stroke gaps stay open
+  const sc = Math.min(1, maxDim / Math.max(nw, nh));
+  const w = Math.max(64, Math.round(nw * sc)), h = Math.max(64, Math.round(nh * sc));
+  const tmpCv = document.createElement('canvas'); tmpCv.width = w; tmpCv.height = h;
+  const tc = tmpCv.getContext('2d', { willReadFrequently: true });
+  tc.drawImage(img, 0, 0, w, h);
+  const px = tc.getImageData(0, 0, w, h).data;
+  const N = w * h;
+  const Hh = new Float32Array(N), Sv = new Float32Array(N), Vv = new Float32Array(N);
+  const srcRGB = new Float32Array(N * 3); // graded sRGB used for the light computation (fallback) and masks
+  const vHist = new Uint32Array(64), sHist = new Uint32Array(64);
+  let blueCnt = 0;
+
+  for (let i = 0, p = 0; i < N; i++, p += 4) {
+    let r = px[p] / 255, g = px[p + 1] / 255, b = px[p + 2] / 255;
+    if (isSun) { const q = pulseGradeSun8(r, g, b); r = q[0]; g = q[1]; b = q[2]; }
+    srcRGB[i * 3] = r; srcRGB[i * 3 + 1] = g; srcRGB[i * 3 + 2] = b;
+    const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+    const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+    const d = mx - mn;
+    let hDeg = 0;
+    if (d > 1e-5) {
+      if (mx === r) hDeg = 60 * (((g - b) / d) % 6);
+      else if (mx === g) hDeg = 60 * ((b - r) / d + 2);
+      else hDeg = 60 * ((r - g) / d + 4);
+      if (hDeg < 0) hDeg += 360;
+    }
+    const s = mx > 1e-5 ? d / mx : 0;
+    const hCv = hDeg * 0.5; // OpenCV 0..180 scale
+    Hh[i] = hCv; Sv[i] = s; Vv[i] = mx;
+    vHist[Math.min(63, (mx * 63) | 0)]++;
+    sHist[Math.min(63, (s * 63) | 0)]++;
+    if (hCv >= 95 && hCv < 135 && s > 0.35 && mx < 0.65) blueCnt++;
+  }
+  const pct = (hist, q) => {
+    let acc = 0, tgt = N * q;
+    for (let i = 0; i < 64; i++) { acc += hist[i]; if (acc >= tgt) return i / 63; }
+    return 1;
+  };
+  const v20 = pct(vHist, 0.20), v50 = pct(vHist, 0.50), s25 = pct(sHist, 0.25);
+  let kind = 'light_ground';
+  if (!isSun) {
+    if (v50 < 0.30) kind = 'dark_ground';
+    else if (blueCnt / N > 0.38) kind = 'blue_ground';
+  }
+  PULSE8.groundKind = kind;
+  PULSE8.sunSeq = !!isSun;
+
+  const [cxN, cyN] = pulseCore8();
+  const cx = cxN * w, cy = cyN * h;
+  const refS = Math.min(w, h);
+  const coreRaw = new Float32Array(N), ringRaw = new Float32Array(N), outRaw = new Float32Array(N), delay = new Float32Array(N);
+  const ringDelay = new Float32Array(N);
+  const nz = pulseBuildNoise(w, h, 7);
+  let coreMask, ringMask, flowMask, paintSoft;
+
+  if (isSun) {
+    const G = pulseSunGroups8(Hh, Sv, Vv, w, h, cx, cy);
+    const ks = w / 2807;
+    const sws = (m, rim, spill, sw) => pulseSoftWithSpill(m, w, h, Math.max(0.6, rim * ks), Math.max(1.0, spill * ks), sw);
+    coreMask = sws(G.core, 11, 40, 0.10);
+    // fan sequence packed into one mask + per-pixel start delay (render_v6.py seq delays)
+    const seqDelay = new Float32Array(N), best = new Float32Array(N);
+    const put = (m, d) => { for (let i = 0; i < N; i++) if (m[i] > best[i]) { best[i] = m[i]; seqDelay[i] = d; } };
+    const sIn = sws(G.dIn, 11, 40, 0.10), sMid = sws(G.dMid, 11, 40, 0.10), sPet = sws(G.petals, 11, 40, 0.10), sOut = sws(G.dOut, 11, 40, 0.10);
+    put(sOut, 1.25); put(sPet, 1.05); put(sMid, 0.75); put(sIn, 0.40);
+    ringMask = new Float32Array(N);
+    for (let i = 0; i < N; i++) { ringMask[i] = Math.max(sIn[i], sMid[i], sPet[i], sOut[i]); ringDelay[i] = best[i] > 0 ? seqDelay[i] : 0.75; }
+    // smooth the packed delay a little so neighbouring blurred edges don't jump
+    const rdB = pulseGauss2(ringDelay, w, h, Math.max(0.8, 6 * ks));
+    for (let i = 0; i < N; i++) ringDelay[i] = rdB[i];
+    const so = pulseGauss2(G.outside, w, h, Math.max(0.6, 9 * ks));
+    flowMask = new Float32Array(N);
+    for (let i = 0; i < N; i++) flowMask[i] = Math.min(1, Math.max(G.outside[i], so[i] * 1.1));
+    // background gate: spill/blur may not light the pale ground between strokes
+    const paintUnion = new Float32Array(N);
+    for (let i = 0; i < N; i++) paintUnion[i] = Math.max(G.strokes[i], G.fan[i]);
+    const gateB = pulseGauss2(paintUnion, w, h, Math.max(0.8, 12 * ks));
+    const gate = new Float32Array(N);
+    for (let i = 0; i < N; i++) gate[i] = Math.pow(Math.min(1, gateB[i] * 1.6), 1.2);
+    for (let i = 0; i < N; i++) flowMask[i] *= gate[i];
+    const psB = pulseGauss2(paintUnion, w, h, Math.max(0.6, 9 * ks));
+    paintSoft = new Float32Array(N);
+    for (let i = 0; i < N; i++) paintSoft[i] = Math.min(1, Math.max(paintUnion[i], psB[i] * 1.1)) * gate[i];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const r = Math.hypot(x - cx, y - cy);
+      const dBase = 1.55 + (4.0 - 1.55) * Math.max(0, Math.min(1, (r - 800 / 2807 * w) / ((2350 - 800) / 2807 * w)));
+      delay[i] = Math.max(0.2, Math.min(5.4, dBase + 0.35 * nz[i]));
+    }
+  } else {
+    const paintRaw = new Float32Array(N);
+    if (kind === 'dark_ground') {
+      const v0 = Math.max(0.09, v20 + 0.04), v1 = Math.min(0.72, v0 + 0.34);
+      for (let i = 0; i < N; i++) paintRaw[i] = Math.max(0, Math.min(1, (Vv[i] - v0) / Math.max(0.08, v1 - v0)));
+    } else if (kind === 'blue_ground') {
+      for (let i = 0; i < N; i++) {
+        const isBlue = Hh[i] >= 95 && Hh[i] < 135 && Sv[i] > 0.35 && Vv[i] < 0.68;
+        paintRaw[i] = isBlue ? 0 : 1;
+      }
+    } else {
+      const s0 = Math.max(0.24, s25 + 0.07), s1 = Math.min(0.68, s0 + 0.22);
+      for (let i = 0; i < N; i++) {
+        const ms = Math.max(0, Math.min(1, (Sv[i] - s0) / Math.max(0.08, s1 - s0)));
+        const md = Math.max(0, Math.min(1, (0.46 - Vv[i]) / 0.22));
+        paintRaw[i] = Math.max(ms, md);
+      }
+    }
+    const paint = pulseGauss2(paintRaw, w, h, Math.max(1.1, w * 0.0045));
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        const r = Math.hypot(x - cx, y - cy) / refS;
+        const pm = paint[i];
+        coreRaw[i] = (1 - pulseSmooth((r - 0.105) / 0.055)) * pm;
+        ringRaw[i] = pulseSmooth((r - 0.13) / 0.065) * (1 - pulseSmooth((r - 0.30) / 0.085)) * pm;
+        const gate = pulseSmooth((r - 0.22) / 0.14);
+        const excl = Math.min(1, (coreRaw[i] + ringRaw[i]) * 1.2);
+        outRaw[i] = pm * gate * (1 - excl);
+        const dBase = 1.15 + (3.45 - 1.15) * Math.max(0, Math.min(1, (r - 0.24) / (0.86 - 0.24)));
+        delay[i] = Math.max(0.2, Math.min(5.4, dBase + 0.35 * nz[i]));
+        ringDelay[i] = 0.65;
+      }
+    }
+    const k = w / 2807;
+    coreMask = pulseSoftWithSpill(coreRaw, w, h, Math.max(0.8, 10 * k), Math.max(2.0, 32 * k), 0.16);
+    ringMask = pulseSoftWithSpill(ringRaw, w, h, Math.max(0.8, 10 * k), Math.max(2.0, 32 * k), 0.15);
+    flowMask = pulseSoftWithSpill(outRaw, w, h, Math.max(0.8, 8 * k), Math.max(2.2, 36 * k), 0.16);
+    paintSoft = pulseSoftWithSpill(paint, w, h, Math.max(0.8, 8 * k), Math.max(2.2, 34 * k), 0.20);
+    if (kind === 'light_ground') {
+      // v8.1: light grounds keep their pale canvas quiet — tighten the mask curve and hold spill to painted strokes
+      const gb = pulseGauss2(paintRaw, w, h, Math.max(1.0, w * 0.012));
+      for (let i = 0; i < N; i++) {
+        const g = Math.pow(Math.min(1, gb[i] * 1.5), 1.2);
+        flowMask[i] *= g; paintSoft[i] *= g; ringMask[i] *= Math.min(1, g + 0.15);
+      }
+    }
+  }
+
+  const masksRGBA = new Uint8Array(N * 4);
+  const paintRGBA = new Uint8Array(N * 4);
+  for (let i = 0, p = 0; i < N; i++, p += 4) {
+    masksRGBA[p] = Math.round(Math.max(0, Math.min(1, coreMask[i])) * 255);
+    masksRGBA[p + 1] = Math.round(Math.max(0, Math.min(1, ringMask[i])) * 255);
+    masksRGBA[p + 2] = Math.round(Math.max(0, Math.min(1, flowMask[i])) * 255);
+    masksRGBA[p + 3] = Math.round(Math.max(0, Math.min(1, delay[i] / 5.5)) * 255);
+    paintRGBA[p] = Math.round(Math.max(0, Math.min(1, paintSoft[i])) * 255);
+    paintRGBA[p + 1] = Math.round(Math.max(0, Math.min(1, nz[i] * 0.5 + 0.5)) * 255);
+    paintRGBA[p + 2] = Math.round(Math.max(0, Math.min(1, ringDelay[i] / 2.0)) * 255);
+    paintRGBA[p + 3] = 255;
+  }
+
+  const fbLin = new Float32Array(N * 3);
+  for (let i = 0, q = 0; i < N; i++, q += 3) {
+    for (let c = 0; c < 3; c++) {
+      const s = srcRGB[q + c];
+      fbLin[q + c] = s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    }
+  }
+  return { w, h, masksRGBA, paintRGBA, fbLin, coreMask, ringMask, flowMask, delay, paintSoft, nz, ringDelay };
+}
+
+function pulseInitGL8() {
+  if (PULSE8.gl) return true;
+  if (PULSE8.glFailed) return false;
+  let cv = $('#pulsegl');
+  if (!cv) {
+    cv = document.createElement('canvas');
+    cv.id = 'pulsegl';
+    cv.setAttribute('aria-hidden', 'true');
+    const lk = $('#look');
+    if (lk && lk.parentNode) lk.parentNode.insertBefore(cv, lk.nextSibling);
+    else $('#art').appendChild(cv);
+  }
+  PULSE8.glCv = cv;
+  const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true });
+  if (!gl) { PULSE8.glFailed = true; return false; }
+
+  const vsSrc = `attribute vec2 aPos; varying vec2 vUv;
+    void main() { vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5); gl_Position = vec4(aPos, 0.0, 1.0); }`;
+  const fsSrc = `precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uArt;
+    uniform sampler2D uMasks;
+    uniform sampler2D uPaint;
+    uniform float uRest, uSatBoost, uElemGain, uElemSat, uKnee, uAttack, uDecay, uFlowGain, uAspect;
+    uniform float uCoreE, uRingE, uSun, uSunSeq;
+    uniform float uFlowT[4];
+    uniform vec4 uAcc[2];     // xy=pos, z=sigma, w=env*weight
+    uniform vec4 uTap[4];     // xy=pos, z=elapsedSec (-1 inactive), w=strength
+
+    vec3 srgbToLin(vec3 x) {
+      vec3 lo = x / 12.92;
+      vec3 hi = pow((x + 0.055) / 1.055, vec3(2.4));
+      return mix(hi, lo, step(x, vec3(0.04045)));
+    }
+    vec3 linToSrgb(vec3 x) {
+      x = clamp(x, 0.0, 1.0);
+      vec3 lo = x * 12.92;
+      vec3 hi = 1.055 * pow(x, vec3(1.0 / 2.4)) - 0.055;
+      return mix(hi, lo, step(x, vec3(0.0031308)));
+    }
+    float env(float dt, float att, float dec) {
+      if (dt <= 0.0) return 0.0;
+      float s = smoothstep(0.0, att, dt);
+      float d = exp(-max(dt - att, 0.0) / dec);
+      return s * d;
+    }
+    vec3 gradeSun(vec3 c) {
+      float r = c.r, g = c.g, b = c.b;
+      float rr = r * r, gg = g * g, bb = b * b, rg = r * g, gb = g * b, rb = r * b;
+      vec3 o = vec3(
+        0.74692 * r - 0.12855 * g + 0.04804 * b + 0.35784 * rr + 0.15603 * gg - 0.04409 * bb - 0.12821 * rg + 0.04272 * gb - 0.05826 * rb - 0.03001,
+        -0.05536 * r + 0.62897 * g - 0.04295 * b + 0.06233 * rr + 0.24008 * gg + 0.01173 * bb - 0.05449 * rg + 0.01693 * gb + 0.03579 * rb + 0.15776,
+        -0.10912 * r - 0.11564 * g + 1.05273 * b + 0.11512 * rr + 0.12784 * gg - 0.04790 * bb + 0.00419 * rg - 0.01578 * gb - 0.02802 * rb + 0.16006);
+      return clamp(o, 0.0, 1.0);
+    }
+    void main() {
+      vec3 src = texture2D(uArt, vUv).rgb;
+      if (uSun > 0.5) src = gradeSun(src);
+      vec4 m = texture2D(uMasks, vUv);
+      vec4 pm = texture2D(uPaint, vUv);
+      float paintSoft = pm.r;
+      float nz = pm.g * 2.0 - 1.0;
+
+      // Exact render_sl.py linear-light base
+      vec3 lin = srgbToLin(src);
+      vec3 b = lin * uRest;
+      float Yb = dot(b, vec3(0.2126, 0.7152, 0.0722));
+      b = max(vec3(Yb) + (b - vec3(Yb)) * (1.0 + uSatBoost), 0.0);
+
+      // Activation field A (core -> ring -> noise-warped outward flow)
+      float A = max(uCoreE * m.r, uRingE * m.g);
+      float delay = m.a * 5.5;
+      float ringDelay = pm.b * 2.0;
+      for (int i = 0; i < 4; i++) {
+        float tau = uFlowT[i];
+        if (tau >= 0.0) {
+          if (uSunSeq > 0.5) {
+            // Eternal Sun fan sequence: inner dots 0.40 -> mid dots 0.75 -> petals 1.05 -> outer dots 1.25 (render_v6.py)
+            float er = env(tau - ringDelay, uAttack, uDecay) * 1.05;
+            A = max(A, min(er, 1.15) * m.g);
+          }
+          float ef = env(tau - delay, uAttack, uDecay) * uFlowGain;
+          A = max(A, min(ef, 1.15) * m.b);
+        }
+      }
+      // Localized painted accent flares (gaussian * paint_mask)
+      vec2 aspectScale = vec2(uAspect, 1.0);
+      for (int i = 0; i < 2; i++) {
+        float aw = uAcc[i].w;
+        if (aw > 0.002) {
+          vec2 d = (vUv - uAcc[i].xy) * aspectScale;
+          float g = exp(-dot(d, d) / max(0.0004, 2.0 * uAcc[i].z * uAcc[i].z));
+          A = max(A, min(aw, 1.15) * g * paintSoft);
+        }
+      }
+      // Interactive noise-warped brushstroke tap ripples (strictly masked to painted strokes)
+      for (int i = 0; i < 4; i++) {
+        float tt = uTap[i].z;
+        if (tt >= 0.0) {
+          vec2 d = (vUv - uTap[i].xy) * aspectScale;
+          float dist = length(d);
+          float tapDelay = dist * 2.1 + 0.14 * nz;
+          float et = env(tt - tapDelay, 0.18, 0.42) * uTap[i].w * exp(-dist * 1.45);
+          A = max(A, min(et, 1.15) * paintSoft);
+        }
+      }
+
+      // Exact render_sl.py linear-light gain + luminance-preserving saturation + shoulder knee
+      vec3 lit = b * (1.0 + uElemGain * A);
+      float Yl = dot(lit, vec3(0.2126, 0.7152, 0.0722));
+      lit = max(vec3(Yl) + (lit - vec3(Yl)) * (1.0 + uElemSat * A), 0.0);
+      float mx = max(lit.r, max(lit.g, lit.b));
+      if (mx > uKnee) {
+        float mc = uKnee + (1.0 - uKnee) * (1.0 - exp(-(mx - uKnee) / (1.0 - uKnee)));
+        lit *= mc / max(mx, 1e-6);
+      }
+      gl_FragColor = vec4(linToSrgb(lit), 1.0);
+    }`;
+
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
+    return sh;
+  };
+  const vs = compile(gl.VERTEX_SHADER, vsSrc), fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+  if (!vs || !fs) { PULSE8.glFailed = true; return false; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { PULSE8.glFailed = true; return false; }
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const mkTex = () => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return t;
+  };
+  PULSE8.gl = gl; PULSE8.prog = prog; PULSE8.posBuf = buf;
+  PULSE8.texArt = mkTex(); PULSE8.texMasks = mkTex(); PULSE8.texPaint = mkTex();
+  const uNames = ['uArt','uMasks','uPaint','uRest','uSatBoost','uElemGain','uElemSat','uKnee','uAttack','uDecay','uFlowGain','uAspect','uCoreE','uRingE','uFlowT','uAcc','uTap','uSun','uSunSeq'];
+  PULSE8.u = {};
+  for (const n of uNames) PULSE8.u[n] = gl.getUniformLocation(prog, n);
   return true;
 }
+
+function pulseEnsureData8(img) {
+  if (!img || !img.complete || !img.naturalWidth) return false;
+  const key = (ART ? ART.id : '') + ':' + img.naturalWidth + 'x' + img.naturalHeight;
+  if (PULSE8.cacheKey === key) return true;
+  const d = pulseAnalyzePainting8(img);
+  PULSE8.cacheKey = key; PULSE8.mw = d.w; PULSE8.mh = d.h;
+  PULSE8.fbLin = d.fbLin; PULSE8.fbMasks = { core: d.coreMask, ring: d.ringMask, flow: d.flowMask, delay: d.delay, ringDelay: d.ringDelay };
+  PULSE8.fbPaint = { soft: d.paintSoft, nz: d.nz };
+  if (pulseInitGL8()) {
+    const gl = PULSE8.gl;
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, PULSE8.texArt);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, PULSE8.texMasks);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, d.w, d.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, d.masksRGBA);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, PULSE8.texPaint);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, d.w, d.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, d.paintRGBA);
+  }
+  return true;
+}
+
+function pulseFireMain8(nowS) {
+  PULSE8.mains.push(nowS);
+  if (PULSE8.mains.length > 4) PULSE8.mains.shift();
+  PULSE8.lastMainS = nowS;
+}
+function pulseFireAccent8(nowS) {
+  // Organic localized painted accent points (matching render_v6.py's outer flower/swirl accents)
+  const pts = (ART && ART.id === 'sun')
+    ? [[0.18, 0.34, 0.17], [0.64, 0.15, 0.18], [0.74, 0.33, 0.17], [0.84, 0.38, 0.18], [0.45, 0.25, 0.17], [0.16, 0.68, 0.19]]
+    : [[0.22, 0.28, 0.18], [0.78, 0.30, 0.18], [0.24, 0.72, 0.18], [0.76, 0.70, 0.18]];
+  const p = pts[(PULSE8.accIdx++) % pts.length];
+  PULSE8.accents.push({ x: p[0], y: p[1], sigma: p[2], born: nowS, weight: 0.88 });
+  if (PULSE8.accents.length > 2) PULSE8.accents.shift();
+  PULSE8.lastBeatAccS = nowS;
+}
+function pulseFireTap8(u, v, nowMs, strength) {
+  PULSE8.taps.push({ x: u, y: v, born: nowMs / 1000, strength: strength != null ? strength : 1.05 });
+  if (PULSE8.taps.length > 4) PULSE8.taps.shift();
+}
+
 function drawPulseLook(cv, now, dt) {
   void dt;
   const img = $('#painting');
-  const maxD = L.W < 600 ? 480 : 560;
-  const scale = Math.min(1, maxD / Math.max(L.p.w * L.dpr, L.p.h * L.dpr, 1));
-  const w = Math.max(120, Math.round(L.p.w * L.dpr * scale));
-  const h = Math.max(120, Math.round(w / AR));
-  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  if (!pulseEnsureCache7(img, w, h)) return;
+  if (!pulseEnsureData8(img)) return;
+  const nowS = now / 1000;
+  const k = A.kick || 0;
+  const spd = Math.max(0.5, S.speed || 1);
 
-  const [cx, cy] = pulseCore7();
-  const k = A.kick || 0, lvl = A.level || 0;
-  const I = 0.65 + 0.55 * (S.intensity != null ? S.intensity : 0.85);
-
-  if (S.playing && k > 0.32 && (k - PULSE7.prevKick > 0.08 || k > 0.55) && now - PULSE7.lastBeatAt > 260) {
-    PULSE7.lastBeatAt = now;
-    pulseSpawn7(cx, cy, now, { dur: 1550 / Math.max(0.5, S.speed || 1), strength: Math.min(1.25, (0.82 + 0.42 * k) * I) });
-  } else if (now - Math.max(PULSE7.lastBeatAt, PULSE7.lastAutoAt) > (S.playing ? 1800 : 1950)) {
-    PULSE7.lastAutoAt = now;
-    pulseSpawn7(cx, cy, now, { dur: 2250, strength: 0.92 * I });
+  if (PULSE8.demoTau == null) {
+    // Lyrical musical pacing: main core->ring->flow sequence every ~4.2-5.0s on beat (or automatic 5.2s cycle when paused/calm)
+    const minGap = S.playing ? (TR && TR.calm ? 4.8 : 4.1) : 5.2;
+    if (S.playing && k > 0.34 && (k - PULSE8.prevKick > 0.06 || k > 0.55) && nowS - PULSE8.lastMainS > minGap) {
+      pulseFireMain8(nowS);
+    } else if (nowS - PULSE8.lastMainS > (S.playing ? 5.6 : 5.2)) {
+      pulseFireMain8(nowS);
+    } else if (S.playing && k > 0.30 && nowS - PULSE8.lastMainS > 1.6 && nowS - PULSE8.lastBeatAccS > 1.55) {
+      pulseFireAccent8(nowS);
+    }
+    PULSE8.prevKick = k;
   }
-  PULSE7.prevKick = k;
 
-  PULSE7.waves = PULSE7.waves.filter(wv => now - wv.born < wv.dur);
+  // Prune finished waves
+  PULSE8.mains = PULSE8.mains.filter(t0 => nowS - t0 < 8.5);
+  PULSE8.accents = PULSE8.accents.filter(a => nowS - a.born < 3.6);
+  PULSE8.taps = PULSE8.taps.filter(tp => nowS - tp.born < 3.2);
 
-  const diag = Math.hypot(w, h);
-  const mc = PULSE7.mask.getContext('2d');
-  mc.globalCompositeOperation = 'source-over';
-  mc.clearRect(0, 0, w, h);
+  const att = 0.40, dec = 0.56;
+  const elemGain = 1.25 + 1.15 * (S.intensity != null ? S.intensity : 0.85); // at 0.85 -> ~2.10 exact match!
+  const rest = 0.45, satBoost = 0.14, elemSat = 0.30, knee = 0.84;
 
-  // 1) Living core glow (gentle breath at rest, strong bloom on beat)
-  const breath = 0.5 + 0.5 * Math.sin(now * 0.0024);
-  const coreAlpha = Math.min(1, (0.32 + 0.20 * breath + 0.82 * k + 0.28 * lvl) * I);
-  const coreR = diag * (0.19 + 0.13 * k + 0.04 * breath);
-  const cg = mc.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, coreR);
-  cg.addColorStop(0, `rgba(255,255,255,${coreAlpha.toFixed(3)})`);
-  cg.addColorStop(0.45, `rgba(255,255,255,${(coreAlpha * 0.55).toFixed(3)})`);
-  cg.addColorStop(1, 'rgba(255,255,255,0)');
-  mc.fillStyle = cg;
-  mc.fillRect(0, 0, w, h);
-
-  // 2) Expanding radial waves illuminating the painting's own brushstrokes outward
-  mc.globalCompositeOperation = 'lighter';
-  for (const wv of PULSE7.waves) {
-    const p = Math.max(0, Math.min(1, (now - wv.born) / wv.dur));
-    const ease = 1 - Math.pow(1 - p, 1.75);
-    const fade = p < 0.12 ? p / 0.12 : Math.pow(1 - (p - 0.12) / 0.88, 1.35);
-    const a = Math.min(1, wv.strength * fade);
-    if (a < 0.01) continue;
-    const ux = wv.x * w, uy = wv.y * h;
-    const rOuter = diag * (0.10 + (wv.isTap ? 0.56 : 0.76) * ease);
-    const band = diag * (wv.isTap ? 0.14 : 0.18) * (0.75 + 0.45 * p);
-    const rIn = Math.max(0, rOuter - band);
-    const rPeak = Math.max(0.001, rOuter - band * 0.42);
-    const rg = mc.createRadialGradient(ux, uy, rIn, ux, uy, rOuter);
-    const stopPeak = Math.max(0.05, Math.min(0.95, (rPeak - rIn) / Math.max(1, rOuter - rIn)));
-    rg.addColorStop(0, 'rgba(255,255,255,0)');
-    rg.addColorStop(stopPeak, `rgba(255,255,255,${a.toFixed(3)})`);
-    rg.addColorStop(1, 'rgba(255,255,255,0)');
-    mc.fillStyle = rg;
-    mc.fillRect(0, 0, w, h);
+  // Compute sequential core & ring envelopes across active main waves (exact render_v6.py timing)
+  let coreE = 0, ringE = 0;
+  const flowT = new Float32Array([-1, -1, -1, -1]);
+  const activeTaus = PULSE8.demoTau != null ? (PULSE8.demoTau < 0 ? [] : [PULSE8.demoTau]) : PULSE8.mains.map(t0 => (nowS - t0) * spd);
+  for (let i = 0; i < Math.min(4, activeTaus.length); i++) {
+    const tau = activeTaus[i];
+    flowT[i] = tau;
+    coreE = Math.max(coreE, Math.min(1.15, pulseEnv(tau - 0.00, att, dec) * 1.05));
+    ringE = Math.max(ringE, Math.min(1.15, pulseEnv(tau - 0.65, att, dec) * 1.05));
   }
-  mc.globalCompositeOperation = 'source-over';
 
-  // 3) Composite bright brushstrokes through wave mask onto dark resting base
-  const lc = PULSE7.lit.getContext('2d');
-  lc.globalCompositeOperation = 'source-over';
-  lc.clearRect(0, 0, w, h);
-  lc.drawImage(PULSE7.mask, 0, 0);
-  lc.globalCompositeOperation = 'source-in';
-  lc.drawImage(PULSE7.bright, 0, 0);
-  lc.globalCompositeOperation = 'source-over';
-
-  const c = cv.getContext('2d');
-  c.globalCompositeOperation = 'source-over';
-  c.globalAlpha = 1;
-  c.drawImage(PULSE7.dim, 0, 0);
-  c.drawImage(PULSE7.lit, 0, 0);
-
-  // 4) Luminous warm-gold core & expanding wave crest accents
-  c.globalCompositeOperation = 'screen';
-  const haloA = Math.min(0.65, (0.14 + 0.10 * breath + 0.36 * k) * I);
-  const hg = c.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, diag * (0.20 + 0.10 * k));
-  hg.addColorStop(0, `rgba(255,236,168,${haloA.toFixed(3)})`);
-  hg.addColorStop(0.45, `rgba(255,198,96,${(haloA * 0.42).toFixed(3)})`);
-  hg.addColorStop(1, 'rgba(255,180,70,0)');
-  c.fillStyle = hg;
-  c.fillRect(0, 0, w, h);
-
-  for (const wv of PULSE7.waves) {
-    const p = Math.max(0, Math.min(1, (now - wv.born) / wv.dur));
-    const ease = 1 - Math.pow(1 - p, 1.75);
-    const fade = (p < 0.10 ? p / 0.10 : Math.pow(1 - (p - 0.10) / 0.90, 1.45));
-    const ra = Math.min(0.55, wv.strength * fade * (wv.isTap ? 0.52 : 0.36));
-    if (ra < 0.015) continue;
-    const ux = wv.x * w, uy = wv.y * h;
-    const r = diag * (0.04 + (wv.isTap ? 0.50 : 0.68) * ease);
-    c.save();
-    c.strokeStyle = wv.isTap ? `rgba(255,246,204,${ra.toFixed(3)})` : `rgba(255,222,138,${ra.toFixed(3)})`;
-    c.lineWidth = Math.max(1.5, diag * (wv.isTap ? 0.008 : 0.0065) * (1.2 - 0.5 * p));
-    c.beginPath();
-    c.arc(ux, uy, r, 0, Math.PI * 2);
-    c.stroke();
-    c.restore();
+  const accArr = new Float32Array(8);
+  for (let i = 0; i < Math.min(2, PULSE8.accents.length); i++) {
+    const a = PULSE8.accents[i];
+    const ev = pulseEnv((nowS - a.born) * spd, att, dec) * a.weight;
+    accArr[i * 4] = a.x; accArr[i * 4 + 1] = a.y; accArr[i * 4 + 2] = a.sigma; accArr[i * 4 + 3] = ev;
   }
-  c.globalCompositeOperation = 'source-over';
-  c.globalAlpha = 1;
+  const tapArr = new Float32Array(16);
+  for (let i = 0; i < 4; i++) tapArr[i * 4 + 2] = -1;
+  for (let i = 0; i < Math.min(4, PULSE8.taps.length); i++) {
+    const tp = PULSE8.taps[i];
+    tapArr[i * 4] = tp.x; tapArr[i * 4 + 1] = tp.y; tapArr[i * 4 + 2] = (nowS - tp.born); tapArr[i * 4 + 3] = tp.strength;
+  }
+
+  if (PULSE8.gl && !PULSE8.glFailed) {
+    const glCv = PULSE8.glCv;
+    if (cv.style.display !== 'none') cv.style.display = 'none';
+    if (glCv.style.display !== 'block') glCv.style.display = 'block';
+    const maxD = L.W < 600 ? 780 : 1080;
+    const sc = Math.min(1, maxD / Math.max(L.p.w * L.dpr, L.p.h * L.dpr, 1));
+    const w = Math.max(160, Math.round(L.p.w * L.dpr * sc));
+    const h = Math.max(160, Math.round(w / AR));
+    if (glCv.width !== w || glCv.height !== h) { glCv.width = w; glCv.height = h; }
+    const gl = PULSE8.gl, u = PULSE8.u;
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(PULSE8.prog);
+    gl.uniform1i(u.uArt, 0); gl.uniform1i(u.uMasks, 1); gl.uniform1i(u.uPaint, 2);
+    gl.uniform1f(u.uRest, rest); gl.uniform1f(u.uSatBoost, satBoost);
+    gl.uniform1f(u.uElemGain, elemGain); gl.uniform1f(u.uElemSat, elemSat);
+    gl.uniform1f(u.uKnee, knee); gl.uniform1f(u.uAttack, att); gl.uniform1f(u.uDecay, dec);
+    gl.uniform1f(u.uFlowGain, 1.0); gl.uniform1f(u.uAspect, AR);
+    gl.uniform1f(u.uCoreE, coreE); gl.uniform1f(u.uRingE, PULSE8.sunSeq ? 0.0 : ringE);
+    gl.uniform1f(u.uSun, ART && ART.id === 'sun' ? 1.0 : 0.0); gl.uniform1f(u.uSunSeq, PULSE8.sunSeq ? 1.0 : 0.0);
+    gl.uniform1fv(u.uFlowT, flowT);
+    gl.uniform4fv(u.uAcc, accArr);
+    gl.uniform4fv(u.uTap, tapArr);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    return;
+  }
+
+  // Clean Canvas2D CPU fallback (exact same linear-light + knee math at mask resolution)
+  const w = PULSE8.mw, h = PULSE8.mh;
+  if (cv.style.display !== 'block') cv.style.display = 'block';
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; PULSE8.fbImg = null; }
+  const c2 = cv.getContext('2d');
+  if (!PULSE8.fbImg) PULSE8.fbImg = c2.createImageData(w, h);
+  const out = PULSE8.fbImg.data, lin = PULSE8.fbLin;
+  const cm = PULSE8.fbMasks.core, rm = PULSE8.fbMasks.ring, fm = PULSE8.fbMasks.flow, dl = PULSE8.fbMasks.delay;
+  const ps = PULSE8.fbPaint.soft, nz = PULSE8.fbPaint.nz, rd = PULSE8.fbMasks.ringDelay;
+  const N = w * h;
+  for (let i = 0, q = 0, p = 0; i < N; i++, q += 3, p += 4) {
+    let A = Math.max(coreE * cm[i], PULSE8.sunSeq ? 0 : ringE * rm[i]);
+    for (let j = 0; j < 4; j++) {
+      if (flowT[j] >= 0) {
+        if (PULSE8.sunSeq && rd) A = Math.max(A, Math.min(1.15, pulseEnv(flowT[j] - rd[i], att, dec) * 1.05) * rm[i]);
+        A = Math.max(A, Math.min(1.15, pulseEnv(flowT[j] - dl[i], att, dec)) * fm[i]);
+      }
+    }
+    let br = lin[q] * rest, bg = lin[q + 1] * rest, bb = lin[q + 2] * rest;
+    const Yb = 0.2126 * br + 0.7152 * bg + 0.0722 * bb;
+    br = Math.max(0, Yb + (br - Yb) * (1 + satBoost));
+    bg = Math.max(0, Yb + (bg - Yb) * (1 + satBoost));
+    bb = Math.max(0, Yb + (bb - Yb) * (1 + satBoost));
+    const g = 1 + elemGain * A;
+    let lr = br * g, lg = bg * g, lb = bb * g;
+    const Yl = 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+    const es = 1 + elemSat * A;
+    lr = Math.max(0, Yl + (lr - Yl) * es);
+    lg = Math.max(0, Yl + (lg - Yl) * es);
+    lb = Math.max(0, Yl + (lb - Yl) * es);
+    const mx = Math.max(lr, lg, lb);
+    if (mx > knee) {
+      const mc = knee + (1 - knee) * (1 - Math.exp(-(mx - knee) / (1 - knee)));
+      const s = mc / mx; lr *= s; lg *= s; lb *= s;
+    }
+    const toS = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return Math.round((x <= 0.0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - 0.055) * 255); };
+    out[p] = toS(lr); out[p + 1] = toS(lg); out[p + 2] = toS(lb); out[p + 3] = 255;
+  }
+  void ps; void nz;
+  c2.putImageData(PULSE8.fbImg, 0, 0);
 }
 
 function drawLook(now, dt) {
-  const cv = $('#look'), isPulse = S.look === 'pulse' && document.body.dataset.original !== '1';
-  const on = isPulse || (!!S.look && LK.ready && !!ART.looks); // v7: pulse works on ALL paintings; gem/amber masks exist for 盛明 only
-  if (cv.style.display !== (on ? 'block' : 'none')) cv.style.display = on ? 'block' : 'none';
-  if (!on) return;
+  const cv = $('#look'), glCv = $('#pulsegl');
+  const isPulse = S.look === 'pulse' && document.body.dataset.original !== '1';
+  const on = isPulse || (!!S.look && LK.ready && !!ART.looks);
+  if (!isPulse && glCv && glCv.style.display !== 'none') glCv.style.display = 'none';
+  if (!on) { if (cv.style.display !== 'none') cv.style.display = 'none'; return; }
   if (isPulse) { drawPulseLook(cv, now, dt); return; }
   const w = Math.round(L.p.w * L.dpr * (L.W < 600 ? 0.8 : 0.7)), h = Math.round(w / AR); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const k = A.kick || 0, hv = S.impact ? Math.max(0, 1 - (now - IMP.t) / 500) : 0;
@@ -1284,7 +1848,7 @@ const PRESETS = { // v2476.100: default is 聲光/Show (home). 原畫/Art last i
   gem:    { ...BASE, mode: 'natural', look: 'gem', frame: true, led: true, glint: true, impact: true, spots3: false, idle: false, intensity: 0.75, speed: 1, night: false } // 尊榮寶石 ☀: bright, gold frame + gem/pearl sparkle + gallery light, no lasers
 };
 function applyPreset(k) { if (!PRESETS[k]) k = 'home'; saved = null; Object.assign(S, PRESETS[k]); S.preset = k; S.home = k === 'home'; // v70: 歡樂派對 is a base layer that stays on under every other preset/toggle; 只留燈光 turns it off
-  $('#int').value = S.intensity; syncButtons(); if (k === 'pulse') { const [cx, cy] = pulseCore7(); PULSE7.waves.length = 0; pulseSpawn7(cx, cy, performance.now(), { dur: 1900, strength: 1.1 }); } }
+  $('#int').value = S.intensity; syncButtons(); document.body.setAttribute('data-ae-preset', S.preset); if (k === 'pulse') { PULSE8.demoTau = null; PULSE8.mains.length = 0; PULSE8.accents.length = 0; PULSE8.taps.length = 0; pulseFireMain8(performance.now() / 1000); } }
 function homeSync() { const orig = document.body.dataset.original === '1', on = S.home && !orig; if (document.body.classList.contains('home-mode') !== on) { document.body.classList.toggle('home-mode', on); setTimeout(() => { layout(); dispatchEvent(new Event('resize')); }, 0); } /* v72: 三光點/待機漣漪 work in every mode */ const R = window.aeHomeReplica; if (!R) return; if (R.active === orig) R.setActive(!orig); if (R.ambient !== on) R.setAmbient(on); if (R.setLasers && R.lasers !== !!S.laser) R.setLasers(!!S.laser); if (R.setClubLasers) R.setClubLasers(!orig && S.preset === 'club' && !!S.laser); if (R.setSpots && R.spots3 !== !!S.spots3) R.setSpots(!!S.spots3); if (R.setIdle && R.idle !== !!S.idle) R.setIdle(!!S.idle); if (R.setTapBeams && R.tapBeams !== (S.tapfx !== false)) R.setTapBeams(S.tapfx !== false); if (!R.ready83) R.ready83 = R.setReady && R.setReady(true); document.body.classList.toggle('look-night', !orig && !!S.night); document.body.classList.toggle('look-day', !orig && !S.night); } // v70: tap-beam layer global in every mode; homepage ambient show only while 歡樂派對 is on
 
 /* ---------- loop ---------- */
@@ -1328,7 +1892,7 @@ audio.addEventListener('play', syncGlyph); addEventListener('resize', () => setT
 $('#adv').addEventListener('click', e => { e.stopPropagation(); const on = document.body.classList.toggle('adv-open'); $('#adv').setAttribute('aria-expanded', String(on)); });
 document.querySelectorAll('.ts').forEach(b => b.classList.toggle('on', b.dataset.s === TAPSND.mode));
 document.querySelectorAll('.lw').forEach(b => b.onclick = e => { e.stopPropagation(); setLw(b.dataset.w); }); setLw(S.lw, true);
-window.__premium = { setProMode: (...a) => window.__aePro7 && window.__aePro7.setProMode(...a), triggerPulse: (...a) => window.__aePro7 && window.__aePro7.triggerPulse(...a), clearPulseWaves: () => window.__aePro7 && window.__aePro7.clearPulseWaves(),  BPM90, bpm90, PB89, PC89, clock89: () => { const now = performance.now(), c = audio.currentTime; let t = prodTrackTime89(now) + Math.min(0.032, Math.max(0.012, PC89.present / 1000)); if (isFinite(c)) t = Math.min(t, c + 0.04); if (LAT.override != null) t -= LAT.override; return Math.max(0, t - SYNC.off / 1000); }, ARTS, TRACKS, setArt: (...a) => setArt(...a), setTrack: (...a) => setTrack(...a), art: () => ART, track: () => TR, liveBeat: () => (TR.beats !== 'timeline' && S.playing ? A.lb : null), USER, MUSICVOL, KV, PERF, DUCK, KICKS, V75, setLw, TAPSND, kick, setTapSound, hideUI, L, S, PT, partyBurst, laserShow, LSW, FX, GLOW, setGlow, saveGlowCard, drawCoin, ting, TONE, OM, GAME, SYNC, beatErr, beatTap, sheen, SH, LAT, latency, artTap, spotsN: () => spots.length, tapStarsN: () => tapStars.length, boltsN: () => bolts.length, Z, zoomAt, resetZoom, A, IMP, LK, LZ, audio, CUE, RG, beatTimeline: !!RH, S, setOriginal, syncButtons, engine: () => S.engine, applyPreset, PRESETS, CK, stats: () => ({ sparks: sparks.length, bolts: bolts.length, blooms: blooms.length, rings: rings.length, lamp: RG.cur, rgbReady: !!RG.masks.red, playing: S.playing, t: audio.currentTime, looksOk: LK.ready, lookDraws: LK.draws, impacts: IMP.n }) };
+window.__premium = { setProMode: (...a) => window.__aePro7 && window.__aePro7.setProMode(...a), triggerPulse: (...a) => window.__aePro7 && window.__aePro7.triggerPulse(...a), clearPulseWaves: () => window.__aePro7 && window.__aePro7.clearPulseWaves(), setPulseDemoTau: t => window.__aePro7 && window.__aePro7.setPulseDemoTau(t), getPulseInfo: () => window.__aePro7 && window.__aePro7.getPulseInfo(),  BPM90, bpm90, PB89, PC89, clock89: () => { const now = performance.now(), c = audio.currentTime; let t = prodTrackTime89(now) + Math.min(0.032, Math.max(0.012, PC89.present / 1000)); if (isFinite(c)) t = Math.min(t, c + 0.04); if (LAT.override != null) t -= LAT.override; return Math.max(0, t - SYNC.off / 1000); }, ARTS, TRACKS, setArt: (...a) => setArt(...a), setTrack: (...a) => setTrack(...a), art: () => ART, track: () => TR, liveBeat: () => (TR.beats !== 'timeline' && S.playing ? A.lb : null), USER, MUSICVOL, KV, PERF, DUCK, KICKS, V75, setLw, TAPSND, kick, setTapSound, hideUI, L, S, PT, partyBurst, laserShow, LSW, FX, GLOW, setGlow, saveGlowCard, drawCoin, ting, TONE, OM, GAME, SYNC, beatErr, beatTap, sheen, SH, LAT, latency, artTap, spotsN: () => spots.length, tapStarsN: () => tapStars.length, boltsN: () => bolts.length, Z, zoomAt, resetZoom, A, IMP, LK, LZ, audio, CUE, RG, beatTimeline: !!RH, S, setOriginal, syncButtons, engine: () => S.engine, applyPreset, PRESETS, CK, stats: () => ({ sparks: sparks.length, bolts: bolts.length, blooms: blooms.length, rings: rings.length, lamp: RG.cur, rgbReady: !!RG.masks.red, playing: S.playing, t: audio.currentTime, looksOk: LK.ready, lookDraws: LK.draws, impacts: IMP.n }) };
   document.body.dataset.ready = '1';
   requestAnimationFrame(loop);
 }
@@ -1763,8 +2327,10 @@ async function goArt83(i, dir, tr) {
   }, true);
   const api7 = {
     setProMode,
-    triggerPulse: (u, v, str) => { const [cx, cy] = pulseCore7(); pulseSpawn7(u != null ? u : cx, v != null ? v : cy, performance.now(), { strength: str || 1.15, isTap: u != null }); },
-    clearPulseWaves: () => { PULSE7.waves.length = 0; PULSE7.lastBeatAt = performance.now(); PULSE7.lastAutoAt = performance.now(); }
+    triggerPulse: (u, v, str) => { if (u != null && v != null) pulseFireTap8(u, v, performance.now(), str || 1.12); else { PULSE8.demoTau = null; pulseFireMain8(performance.now() / 1000); } },
+    setPulseDemoTau: (tau) => { PULSE8.demoTau = tau; },
+    getPulseInfo: () => ({ gl: !!(PULSE8.gl && !PULSE8.glFailed), ground: PULSE8.groundKind, mw: PULSE8.mw, mh: PULSE8.mh }),
+    clearPulseWaves: () => { PULSE8.demoTau = -1; PULSE8.mains.length = 0; PULSE8.accents.length = 0; PULSE8.taps.length = 0; }
   };
   if (window.__premium) Object.assign(window.__premium, api7);
   else window.__aePro7 = api7;
