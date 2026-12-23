@@ -287,7 +287,9 @@
       arm();
     }, true);
     document.addEventListener('pointercancel', () => { g = null; }, true);
-    document.addEventListener('click', e => { if (performance.now() - lastReveal < 700 && phone()) { e.stopPropagation(); e.preventDefault(); } }, true);
+    /* 2026-12-23 v9b: the full-screen × is always a deliberate way out. While the phone tools rest hidden, the tap on × also brings them back,
+       and that reveal used to swallow the very same click for 700 ms, so the first tap on × did nothing. The × now always receives its click. */
+    document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('#aeFsClose')) return; if (performance.now() - lastReveal < 700 && phone()) { e.stopPropagation(); e.preventDefault(); } }, true);
     document.addEventListener('focusin', e => { if (phone() && e.target && e.target.closest && e.target.closest(TOOLS + ',' + PANELS)) reveal(); });
     document.addEventListener('keydown', () => { if (phone()) reveal(); });
     if (audio) { audio.addEventListener('play', () => { if (phone()) arm(); }); audio.addEventListener('pause', () => { document.body.classList.remove('ae-tools-hidden'); clearTimeout(timer); }); }
