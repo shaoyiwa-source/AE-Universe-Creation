@@ -6,6 +6,7 @@
   const Q = new URLSearchParams(location.search);
   const MODES = [
     { id: 'home', zh: '聲光', en: 'Show' },
+    { id: 'pulse', zh: '脈衝', en: 'Pulse' },
     { id: 'club', zh: '夜店', en: 'Club' },
     { id: 'breath', zh: '柔光', en: 'Soft' },
     { id: 'gem', zh: '寶石', en: 'Gem' },

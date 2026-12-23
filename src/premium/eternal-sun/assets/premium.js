@@ -8,22 +8,22 @@ const SUN = { x: 0.515, y: 0.50 };            // sun focal point of the painting
 const AR0 = 1110 / 1536; let AR = AR0;
 /* v2476.80 換畫 / 換歌: real AE works already hosted on the site (artwall works list, names as published there). No new / generated art or music. */
 const ARTS = [
-  { id: 'sun', zh: '盛明', en: 'Eternal Sun', src: '/assets/eternal-sun-canonical-1110x1536.jpg', thumb: '/assets/artwall/t-4e0991885a9649ea.webp', w: 1110, h: 1536, sun: [0.515, 0.5], looks: true },
-  { id: 'flower-heart-bloom', en: 'Flower Heart Bloom', src: '/assets/selected-works-v2/flower-heart-bloom.webp', w: 1106, h: 1536,
+  { id: 'sun', core: [0.515, 0.5], zh: '盛明', en: 'Eternal Sun', src: '/assets/eternal-sun-canonical-1110x1536.jpg', thumb: '/assets/artwall/t-4e0991885a9649ea.webp', w: 1110, h: 1536, sun: [0.515, 0.5], looks: true },
+  { id: 'flower-heart-bloom', core: [0.35, 0.51], en: 'Flower Heart Bloom', src: '/assets/selected-works-v2/flower-heart-bloom.webp', w: 1106, h: 1536,
     // v81 signature effect (data-driven): ♾️ ribbon joining the two hearts. a/b = heart centres located by eye on the original (fraction of width/height)
     fx: [{ type: 'infinity', a: [0.335, 0.508], b: [0.778, 0.41], sy: 1.15 }] },
-  { id: 'heart-energy', en: 'Heart Energy', src: '/assets/selected-works-v2/heart-energy.webp', w: 1098, h: 1536 },
-  { id: 'infinite-love-strength', en: 'Infinite Love Strength', src: '/assets/selected-works-v2/infinite-love-strength.webp', w: 1152, h: 1536 },
-  { id: 'natures-strength', en: 'Nature’s Strength', src: '/assets/selected-works-v2/natures-strength.webp', w: 1096, h: 1536 },
-  { id: 'heart-recovery', en: 'Heart Recovery', src: '/assets/selected-works-v2/heart-recovery.webp', w: 1040, h: 1536 },
-  { id: 'love-embrace', en: 'Love Embrace', src: '/assets/selected-works-v2/love-embrace.webp', w: 1536, h: 1120 },
-  { id: 'colorful-flow', en: 'Colorful Flow', src: '/assets/selected-works-v2/colorful-flow.webp', w: 1536, h: 1035 },
-  { id: 'fun-universe', en: 'Fun Universe', src: '/assets/selected-works-v2/fun-universe.webp', w: 1536, h: 1025 },
-  { id: 'marvellous-energy-world', en: 'Marvellous Energy World', src: '/assets/selected-works-v2/marvellous-energy-world.webp', w: 1536, h: 1043 },
-  { id: 'expansion', en: 'Expansion', src: '/assets/selected-works-v2/expansion.webp', w: 1536, h: 1018 },
-  { id: 'heart-rebuild', en: 'Heart Rebuild', src: '/assets/selected-works-v2/heart-rebuild.webp', w: 1536, h: 1014 },
-  { id: 'heart-fly', en: 'Heart Fly', src: '/assets/selected-works-v2/heart-fly.webp', w: 1536, h: 1027 },
-  { id: 'love-energy-field', en: 'Love Energy Field', src: '/assets/selected-works-v2/love-energy-field.webp', w: 1536, h: 1055 }
+  { id: 'heart-energy', core: [0.47, 0.51], en: 'Heart Energy', src: '/assets/selected-works-v2/heart-energy.webp', w: 1098, h: 1536 },
+  { id: 'infinite-love-strength', core: [0.5, 0.65], en: 'Infinite Love Strength', src: '/assets/selected-works-v2/infinite-love-strength.webp', w: 1152, h: 1536 },
+  { id: 'natures-strength', core: [0.49, 0.5], en: 'Nature’s Strength', src: '/assets/selected-works-v2/natures-strength.webp', w: 1096, h: 1536 },
+  { id: 'heart-recovery', core: [0.53, 0.46], en: 'Heart Recovery', src: '/assets/selected-works-v2/heart-recovery.webp', w: 1040, h: 1536 },
+  { id: 'love-embrace', core: [0.44, 0.48], en: 'Love Embrace', src: '/assets/selected-works-v2/love-embrace.webp', w: 1536, h: 1120 },
+  { id: 'colorful-flow', core: [0.65, 0.42], en: 'Colorful Flow', src: '/assets/selected-works-v2/colorful-flow.webp', w: 1536, h: 1035 },
+  { id: 'fun-universe', core: [0.5, 0.46], en: 'Fun Universe', src: '/assets/selected-works-v2/fun-universe.webp', w: 1536, h: 1025 },
+  { id: 'marvellous-energy-world', core: [0.46, 0.46], en: 'Marvellous Energy World', src: '/assets/selected-works-v2/marvellous-energy-world.webp', w: 1536, h: 1043 },
+  { id: 'expansion', core: [0.58, 0.5], en: 'Expansion', src: '/assets/selected-works-v2/expansion.webp', w: 1536, h: 1018 },
+  { id: 'heart-rebuild', core: [0.49, 0.46], en: 'Heart Rebuild', src: '/assets/selected-works-v2/heart-rebuild.webp', w: 1536, h: 1014 },
+  { id: 'heart-fly', core: [0.46, 0.47], en: 'Heart Fly', src: '/assets/selected-works-v2/heart-fly.webp', w: 1536, h: 1027 },
+  { id: 'love-energy-field', core: [0.65, 0.46], en: 'Love Energy Field', src: '/assets/selected-works-v2/love-energy-field.webp', w: 1536, h: 1055 }
 ].map(a => ({ thumb: '/assets/artwall/t-' + a.id + '.webp', zh: a.en, ...a }));
 const TRACKS = [ // only one distinct song is hosted (the homepage /media/aurelia-techno-eternal-148bpm.m4a is the same audio, sample-identical loudness curve)
   { id: 'eternal', zh: '盛明 Eternal Sun · Techno', en: 'Eternal Sun · Techno', src: '/player/eternal-sun/assets/ae-eternal-stream.m4a', beats: 'timeline', cue: 58.3, bpm: 148 },
@@ -485,6 +485,14 @@ function drawTaps(ctx, now) {
   ctx.restore(); ctx.globalAlpha = 1;
 }
 function artTap(x, y) { // x,y in stage (un-zoomed) coordinates
+  if (S.look === 'pulse' && L.p && L.p.w > 0 && L.p.h > 0) {
+    const u = Math.max(0.02, Math.min(0.98, (x - L.p.x) / L.p.w));
+    const v = Math.max(0.02, Math.min(0.98, (y - L.p.y) / L.p.h));
+    const tNow = performance.now();
+    pulseSpawn7(u, v, tNow, { dur: 1250, strength: 1.25, isTap: true });
+    const [cx, cy] = pulseCore7();
+    pulseSpawn7(cx, cy, tNow + 55, { dur: 1500, strength: 0.85, isTap: false });
+  }
   V75.focus = { x, y, t: performance.now() }; V75.foci = (V75.foci || 0) + 1; // v76: searchlights swing to the tap point
   spots.push({ x, y, born: performance.now() });
   try { document.dispatchEvent(new CustomEvent('ae-premium-tap', { detail: { x, y } })); } catch (e) {}
@@ -713,7 +721,7 @@ function saveGlowCard() {
   return cv;
 }
 function setGlow(on) { GLOW.on = on; if (!on) { GLOW.strokes.length = 0; GLOW.cur = null; } document.body.classList.toggle('glow-on', on); $('#glowbtn') && $('#glowbtn').classList.toggle('on', on); frontVis(); }
-function gameTrail(e) { if (!S.playing || Z.pts.size !== 1) return; const x = (e.clientX - Z.x) / Z.s, y = (e.clientY - Z.y) / Z.s, p = L.p; if (x < p.x || x > p.x + p.w || y < p.y || y > p.y + p.h) return; GAME.trail.push({ x, y, t: performance.now() }); if (GAME.trail.length > 40) GAME.trail.shift(); }
+function gameTrail(e) { if (!S.playing || Z.pts.size !== 1) return; const x = (e.clientX - Z.x) / Z.s, y = (e.clientY - Z.y) / Z.s, p = L.p; if (x < p.x || x > p.x + p.w || y < p.y || y > p.y + p.h) return; GAME.trail.push({ x, y, t: performance.now() }); if (S.look === 'pulse' && L.p && L.p.w > 0 && performance.now() - PULSE7.lastDragAt > 75) { PULSE7.lastDragAt = performance.now(); const u = Math.max(0.02, Math.min(0.98, (x - L.p.x) / L.p.w)), v = Math.max(0.02, Math.min(0.98, (y - L.p.y) / L.p.h)); pulseSpawn7(u, v, PULSE7.lastDragAt, { dur: 950, strength: 0.85, isTap: true }); } if (GAME.trail.length > 40) GAME.trail.shift(); }
 /* sun bloom (restored from Light Player 'glow' / homepage tap bloom): tap the painting or press ✦ */
 let blooms = [];
 function bloom(now, x, y) { blooms.push({ t: now, x, y }); if (blooms.length > 4) blooms.shift(); if (S.laser) fireBolts(now, { x, y }, 6); }
@@ -1011,10 +1019,160 @@ function showUI() { document.body.classList.add('ui'); $('#panel').hidden = fals
 /* 琥珀 Amber / 寶石 Gem (v2476.61): AE Living Wallpaper looks (琉璃 glass + 寶石 gem shaders, looks.js) on their own canvas
    above the painting; phase flows continuously and surges on every beat. 原畫 hides the canvas -> painting pixels untouched. */
 const LK = { ph: 0, ready: false, draws: 0, idx: { gem: 1, amber: 2 } };
+
+/* ---------- v7 核心脈衝 Core Pulse (inspired by Super Man's 12/22-12/23 sound-and-light pulse) ----------
+   Quiet dark resting painting (rest ~ 0.45), luminous radial waves & core bloom illuminating the painting's
+   own brushstrokes with vivid painting-matched saturation (elem_gain ~ 2.1 feel), synced to beat + touch. */
+const PULSE7 = {
+  cacheId: '', dim: null, bright: null, mask: null, lit: null, w: 0, h: 0,
+  waves: [], lastBeatAt: -1e9, prevKick: 0, lastAutoAt: -1e9, lastDragAt: -1e9
+};
+function pulseCore7() {
+  const c = (ART && (ART.core || ART.sun)) || [0.5, 0.5];
+  return [c[0], c[1]];
+}
+function pulseSpawn7(u, v, now, opts) {
+  const o = opts || {};
+  PULSE7.waves.push({
+    x: u, y: v, born: now,
+    dur: o.dur || (1650 / Math.max(0.45, S.speed || 1)),
+    strength: o.strength != null ? o.strength : 1.0,
+    isTap: !!o.isTap
+  });
+  if (PULSE7.waves.length > 10) PULSE7.waves.splice(0, PULSE7.waves.length - 10);
+}
+function pulseEnsureCache7(img, w, h) {
+  const key = (ART ? ART.id : '') + ':' + w + 'x' + h + ':' + (img.naturalWidth || 0);
+  if (PULSE7.cacheId === key && PULSE7.dim && PULSE7.bright) return true;
+  if (!img || !img.complete || !img.naturalWidth) return false;
+  const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const dim = mk(), bright = mk(), mask = mk(), lit = mk();
+  const dc = dim.getContext('2d'), bc = bright.getContext('2d');
+  dc.filter = 'brightness(0.45) saturate(1.18) contrast(1.06)';
+  dc.drawImage(img, 0, 0, w, h);
+  dc.filter = 'none';
+  bc.filter = 'brightness(2.08) saturate(1.58) contrast(1.14)';
+  bc.drawImage(img, 0, 0, w, h);
+  bc.filter = 'none';
+  PULSE7.cacheId = key; PULSE7.dim = dim; PULSE7.bright = bright; PULSE7.mask = mask; PULSE7.lit = lit;
+  PULSE7.w = w; PULSE7.h = h;
+  return true;
+}
+function drawPulseLook(cv, now, dt) {
+  void dt;
+  const img = $('#painting');
+  const maxD = L.W < 600 ? 480 : 560;
+  const scale = Math.min(1, maxD / Math.max(L.p.w * L.dpr, L.p.h * L.dpr, 1));
+  const w = Math.max(120, Math.round(L.p.w * L.dpr * scale));
+  const h = Math.max(120, Math.round(w / AR));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  if (!pulseEnsureCache7(img, w, h)) return;
+
+  const [cx, cy] = pulseCore7();
+  const k = A.kick || 0, lvl = A.level || 0;
+  const I = 0.65 + 0.55 * (S.intensity != null ? S.intensity : 0.85);
+
+  if (S.playing && k > 0.32 && (k - PULSE7.prevKick > 0.08 || k > 0.55) && now - PULSE7.lastBeatAt > 260) {
+    PULSE7.lastBeatAt = now;
+    pulseSpawn7(cx, cy, now, { dur: 1550 / Math.max(0.5, S.speed || 1), strength: Math.min(1.25, (0.82 + 0.42 * k) * I) });
+  } else if (now - Math.max(PULSE7.lastBeatAt, PULSE7.lastAutoAt) > (S.playing ? 1800 : 1950)) {
+    PULSE7.lastAutoAt = now;
+    pulseSpawn7(cx, cy, now, { dur: 2250, strength: 0.92 * I });
+  }
+  PULSE7.prevKick = k;
+
+  PULSE7.waves = PULSE7.waves.filter(wv => now - wv.born < wv.dur);
+
+  const diag = Math.hypot(w, h);
+  const mc = PULSE7.mask.getContext('2d');
+  mc.globalCompositeOperation = 'source-over';
+  mc.clearRect(0, 0, w, h);
+
+  // 1) Living core glow (gentle breath at rest, strong bloom on beat)
+  const breath = 0.5 + 0.5 * Math.sin(now * 0.0024);
+  const coreAlpha = Math.min(1, (0.32 + 0.20 * breath + 0.82 * k + 0.28 * lvl) * I);
+  const coreR = diag * (0.19 + 0.13 * k + 0.04 * breath);
+  const cg = mc.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, coreR);
+  cg.addColorStop(0, `rgba(255,255,255,${coreAlpha.toFixed(3)})`);
+  cg.addColorStop(0.45, `rgba(255,255,255,${(coreAlpha * 0.55).toFixed(3)})`);
+  cg.addColorStop(1, 'rgba(255,255,255,0)');
+  mc.fillStyle = cg;
+  mc.fillRect(0, 0, w, h);
+
+  // 2) Expanding radial waves illuminating the painting's own brushstrokes outward
+  mc.globalCompositeOperation = 'lighter';
+  for (const wv of PULSE7.waves) {
+    const p = Math.max(0, Math.min(1, (now - wv.born) / wv.dur));
+    const ease = 1 - Math.pow(1 - p, 1.75);
+    const fade = p < 0.12 ? p / 0.12 : Math.pow(1 - (p - 0.12) / 0.88, 1.35);
+    const a = Math.min(1, wv.strength * fade);
+    if (a < 0.01) continue;
+    const ux = wv.x * w, uy = wv.y * h;
+    const rOuter = diag * (0.10 + (wv.isTap ? 0.56 : 0.76) * ease);
+    const band = diag * (wv.isTap ? 0.14 : 0.18) * (0.75 + 0.45 * p);
+    const rIn = Math.max(0, rOuter - band);
+    const rPeak = Math.max(0.001, rOuter - band * 0.42);
+    const rg = mc.createRadialGradient(ux, uy, rIn, ux, uy, rOuter);
+    const stopPeak = Math.max(0.05, Math.min(0.95, (rPeak - rIn) / Math.max(1, rOuter - rIn)));
+    rg.addColorStop(0, 'rgba(255,255,255,0)');
+    rg.addColorStop(stopPeak, `rgba(255,255,255,${a.toFixed(3)})`);
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    mc.fillStyle = rg;
+    mc.fillRect(0, 0, w, h);
+  }
+  mc.globalCompositeOperation = 'source-over';
+
+  // 3) Composite bright brushstrokes through wave mask onto dark resting base
+  const lc = PULSE7.lit.getContext('2d');
+  lc.globalCompositeOperation = 'source-over';
+  lc.clearRect(0, 0, w, h);
+  lc.drawImage(PULSE7.mask, 0, 0);
+  lc.globalCompositeOperation = 'source-in';
+  lc.drawImage(PULSE7.bright, 0, 0);
+  lc.globalCompositeOperation = 'source-over';
+
+  const c = cv.getContext('2d');
+  c.globalCompositeOperation = 'source-over';
+  c.globalAlpha = 1;
+  c.drawImage(PULSE7.dim, 0, 0);
+  c.drawImage(PULSE7.lit, 0, 0);
+
+  // 4) Luminous warm-gold core & expanding wave crest accents
+  c.globalCompositeOperation = 'screen';
+  const haloA = Math.min(0.65, (0.14 + 0.10 * breath + 0.36 * k) * I);
+  const hg = c.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, diag * (0.20 + 0.10 * k));
+  hg.addColorStop(0, `rgba(255,236,168,${haloA.toFixed(3)})`);
+  hg.addColorStop(0.45, `rgba(255,198,96,${(haloA * 0.42).toFixed(3)})`);
+  hg.addColorStop(1, 'rgba(255,180,70,0)');
+  c.fillStyle = hg;
+  c.fillRect(0, 0, w, h);
+
+  for (const wv of PULSE7.waves) {
+    const p = Math.max(0, Math.min(1, (now - wv.born) / wv.dur));
+    const ease = 1 - Math.pow(1 - p, 1.75);
+    const fade = (p < 0.10 ? p / 0.10 : Math.pow(1 - (p - 0.10) / 0.90, 1.45));
+    const ra = Math.min(0.55, wv.strength * fade * (wv.isTap ? 0.52 : 0.36));
+    if (ra < 0.015) continue;
+    const ux = wv.x * w, uy = wv.y * h;
+    const r = diag * (0.04 + (wv.isTap ? 0.50 : 0.68) * ease);
+    c.save();
+    c.strokeStyle = wv.isTap ? `rgba(255,246,204,${ra.toFixed(3)})` : `rgba(255,222,138,${ra.toFixed(3)})`;
+    c.lineWidth = Math.max(1.5, diag * (wv.isTap ? 0.008 : 0.0065) * (1.2 - 0.5 * p));
+    c.beginPath();
+    c.arc(ux, uy, r, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+  }
+  c.globalCompositeOperation = 'source-over';
+  c.globalAlpha = 1;
+}
+
 function drawLook(now, dt) {
-  const cv = $('#look'), on = !!S.look && LK.ready && !!ART.looks; // v80: gem/amber masks exist for 盛明 only -> other works keep frame/LED/lasers/searchlights
+  const cv = $('#look'), isPulse = S.look === 'pulse' && document.body.dataset.original !== '1';
+  const on = isPulse || (!!S.look && LK.ready && !!ART.looks); // v7: pulse works on ALL paintings; gem/amber masks exist for 盛明 only
   if (cv.style.display !== (on ? 'block' : 'none')) cv.style.display = on ? 'block' : 'none';
   if (!on) return;
+  if (isPulse) { drawPulseLook(cv, now, dt); return; }
   const w = Math.round(L.p.w * L.dpr * (L.W < 600 ? 0.8 : 0.7)), h = Math.round(w / AR); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const k = A.kick || 0, hv = S.impact ? Math.max(0, 1 - (now - IMP.t) / 500) : 0;
   LK.ph = (LK.ph + Math.min(50, dt) / 12000 * S.speed * (1 + 2.5 * k + 3 * hv)) % 1;
@@ -1119,13 +1277,14 @@ function bindUI() {
 const BASE = { tapfx: true, search: false, dip: true, party: false, frame: true, led: false, aura: false, glint: false, bloom: false, laser: false, look: '', impact: false, rgbStyle: 'bar', lamp: 'auto' };
 const PRESETS = { // v2476.100: default is 聲光/Show (home). 原畫/Art last in the visitor row.
   calm:   { ...BASE, mode: 'natural', frame: true, dip: false, laser: false, search: false, spots3: false, idle: false, tapfx: true, look: '', intensity: 0.6, speed: 0.5, night: false }, // 原畫風情 ✧: soft backlight + visible tap cues / burst (2026-11-17 visitor cue)
-  home:   { ...BASE, mode: 'natural', frame: true, laser: true, search: false, dip: false, spots3: true, idle: true, look: '', intensity: 0.7, speed: 1, night: false },                        // 歡樂派對 ☀: homepage sound-light replica
+  home:   { ...BASE, mode: 'natural', frame: true, laser: true, search: false, dip: false, spots3: true, idle: true, look: '', intensity: 0.7, speed: 1, night: false },
+  pulse:  { ...BASE, mode: 'natural', look: 'pulse', frame: true, dip: false, laser: false, search: false, spots3: false, idle: false, aura: false, led: false, glint: false, tapfx: true, intensity: 0.85, speed: 1, night: true }, // v7 核心脈衝: quiet dark rest + luminous radial wave blooming outward from painting core                        // 歡樂派對 ☀: homepage sound-light replica
   club:   { ...BASE, mode: 'rgb', rgbStyle: 'bar', lamp: 'auto', frame: true, laser: true, led: true, spots3: false, idle: false, intensity: 0.85, speed: 1.1, night: true }, // 沈浸夜店 ☾: dark club, clean lasers + RGB light bar on beat
   breath: { ...BASE, mode: 'rgb', rgbStyle: 'even', lamp: 'blue', frame: true, aura: true, spots3: false, idle: false, intensity: 0.55, speed: 0.45, night: true },   // 柔光呼吸 ☾: calm dark, soft breathing wash + aura, gentle frame light, no lasers
   gem:    { ...BASE, mode: 'natural', look: 'gem', frame: true, led: true, glint: true, impact: true, spots3: false, idle: false, intensity: 0.75, speed: 1, night: false } // 尊榮寶石 ☀: bright, gold frame + gem/pearl sparkle + gallery light, no lasers
 };
 function applyPreset(k) { if (!PRESETS[k]) k = 'home'; saved = null; Object.assign(S, PRESETS[k]); S.preset = k; S.home = k === 'home'; // v70: 歡樂派對 is a base layer that stays on under every other preset/toggle; 只留燈光 turns it off
-  $('#int').value = S.intensity; syncButtons(); }
+  $('#int').value = S.intensity; syncButtons(); if (k === 'pulse') { const [cx, cy] = pulseCore7(); PULSE7.waves.length = 0; pulseSpawn7(cx, cy, performance.now(), { dur: 1900, strength: 1.1 }); } }
 function homeSync() { const orig = document.body.dataset.original === '1', on = S.home && !orig; if (document.body.classList.contains('home-mode') !== on) { document.body.classList.toggle('home-mode', on); setTimeout(() => { layout(); dispatchEvent(new Event('resize')); }, 0); } /* v72: 三光點/待機漣漪 work in every mode */ const R = window.aeHomeReplica; if (!R) return; if (R.active === orig) R.setActive(!orig); if (R.ambient !== on) R.setAmbient(on); if (R.setLasers && R.lasers !== !!S.laser) R.setLasers(!!S.laser); if (R.setClubLasers) R.setClubLasers(!orig && S.preset === 'club' && !!S.laser); if (R.setSpots && R.spots3 !== !!S.spots3) R.setSpots(!!S.spots3); if (R.setIdle && R.idle !== !!S.idle) R.setIdle(!!S.idle); if (R.setTapBeams && R.tapBeams !== (S.tapfx !== false)) R.setTapBeams(S.tapfx !== false); if (!R.ready83) R.ready83 = R.setReady && R.setReady(true); document.body.classList.toggle('look-night', !orig && !!S.night); document.body.classList.toggle('look-day', !orig && !S.night); } // v70: tap-beam layer global in every mode; homepage ambient show only while 歡樂派對 is on
 
 /* ---------- loop ---------- */
@@ -1169,7 +1328,7 @@ audio.addEventListener('play', syncGlyph); addEventListener('resize', () => setT
 $('#adv').addEventListener('click', e => { e.stopPropagation(); const on = document.body.classList.toggle('adv-open'); $('#adv').setAttribute('aria-expanded', String(on)); });
 document.querySelectorAll('.ts').forEach(b => b.classList.toggle('on', b.dataset.s === TAPSND.mode));
 document.querySelectorAll('.lw').forEach(b => b.onclick = e => { e.stopPropagation(); setLw(b.dataset.w); }); setLw(S.lw, true);
-window.__premium = { BPM90, bpm90, PB89, PC89, clock89: () => { const now = performance.now(), c = audio.currentTime; let t = prodTrackTime89(now) + Math.min(0.032, Math.max(0.012, PC89.present / 1000)); if (isFinite(c)) t = Math.min(t, c + 0.04); if (LAT.override != null) t -= LAT.override; return Math.max(0, t - SYNC.off / 1000); }, ARTS, TRACKS, setArt: (...a) => setArt(...a), setTrack: (...a) => setTrack(...a), art: () => ART, track: () => TR, liveBeat: () => (TR.beats !== 'timeline' && S.playing ? A.lb : null), USER, MUSICVOL, KV, PERF, DUCK, KICKS, V75, setLw, TAPSND, kick, setTapSound, hideUI, L, S, PT, partyBurst, laserShow, LSW, FX, GLOW, setGlow, saveGlowCard, drawCoin, ting, TONE, OM, GAME, SYNC, beatErr, beatTap, sheen, SH, LAT, latency, artTap, spotsN: () => spots.length, tapStarsN: () => tapStars.length, boltsN: () => bolts.length, Z, zoomAt, resetZoom, A, IMP, LK, LZ, audio, CUE, RG, beatTimeline: !!RH, S, setOriginal, syncButtons, engine: () => S.engine, applyPreset, PRESETS, CK, stats: () => ({ sparks: sparks.length, bolts: bolts.length, blooms: blooms.length, rings: rings.length, lamp: RG.cur, rgbReady: !!RG.masks.red, playing: S.playing, t: audio.currentTime, looksOk: LK.ready, lookDraws: LK.draws, impacts: IMP.n }) };
+window.__premium = { setProMode: (...a) => window.__aePro7 && window.__aePro7.setProMode(...a), triggerPulse: (...a) => window.__aePro7 && window.__aePro7.triggerPulse(...a), clearPulseWaves: () => window.__aePro7 && window.__aePro7.clearPulseWaves(),  BPM90, bpm90, PB89, PC89, clock89: () => { const now = performance.now(), c = audio.currentTime; let t = prodTrackTime89(now) + Math.min(0.032, Math.max(0.012, PC89.present / 1000)); if (isFinite(c)) t = Math.min(t, c + 0.04); if (LAT.override != null) t -= LAT.override; return Math.max(0, t - SYNC.off / 1000); }, ARTS, TRACKS, setArt: (...a) => setArt(...a), setTrack: (...a) => setTrack(...a), art: () => ART, track: () => TR, liveBeat: () => (TR.beats !== 'timeline' && S.playing ? A.lb : null), USER, MUSICVOL, KV, PERF, DUCK, KICKS, V75, setLw, TAPSND, kick, setTapSound, hideUI, L, S, PT, partyBurst, laserShow, LSW, FX, GLOW, setGlow, saveGlowCard, drawCoin, ting, TONE, OM, GAME, SYNC, beatErr, beatTap, sheen, SH, LAT, latency, artTap, spotsN: () => spots.length, tapStarsN: () => tapStars.length, boltsN: () => bolts.length, Z, zoomAt, resetZoom, A, IMP, LK, LZ, audio, CUE, RG, beatTimeline: !!RH, S, setOriginal, syncButtons, engine: () => S.engine, applyPreset, PRESETS, CK, stats: () => ({ sparks: sparks.length, bolts: bolts.length, blooms: blooms.length, rings: rings.length, lamp: RG.cur, rgbReady: !!RG.masks.red, playing: S.playing, t: audio.currentTime, looksOk: LK.ready, lookDraws: LK.draws, impacts: IMP.n }) };
   document.body.dataset.ready = '1';
   requestAnimationFrame(loop);
 }
@@ -1563,7 +1722,52 @@ async function goArt83(i, dir, tr) {
   document.body.classList.add('tabs83');
   const pick = k => { panel.dataset.tab = k; bar.querySelectorAll('button').forEach(b => { const on = b.dataset.tab === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); ls83('ae-premium-tab83', k); panel.scrollTop = 0; };
   bar.addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { e.stopPropagation(); pick(b.dataset.tab); } });
-  pick(['mode', 'music', 'art', 'fx'].includes(ls83('ae-premium-tab83')) ? ls83('ae-premium-tab83') : 'mode');
+  // v7: single-version internal settings gate (?pro=1 or 5 taps on bottom-left version label)
+  const fxTabBtn = bar.querySelector('button[data-tab="fx"]');
+  if (fxTabBtn) fxTabBtn.classList.add('pro-only');
+  for (const sel of ['#panel #lamps', '#panel #styles', '#panel .row.sync', '#panel #improw', '#panel #trimrow', '#panel #tempo83', '#panel #iimg']) {
+    document.querySelectorAll(sel).forEach(el => el.classList.add('pro-only'));
+  }
+  function setProMode(on, showMsg) {
+    const en = !!on;
+    document.body.classList.toggle('ae-pro', en);
+    try { sessionStorage.setItem('ae-pro-mode', en ? '1' : '0'); } catch (e) {}
+    if (!en && panel.dataset.tab === 'fx') pick('mode');
+    if (showMsg) toast81(en ? '內部設定已開啟' : '已切回顧客精簡模式', en ? 'Internal settings enabled' : 'Customer mode restored');
+  }
+  let initPro = false;
+  if (Q.get('pro') === '1') initPro = true;
+  else if (Q.get('pro') === '0') initPro = false;
+  else { try { initPro = sessionStorage.getItem('ae-pro-mode') === '1'; } catch (e) {} }
+  setProMode(initPro, false);
+  const savedTab = ls83('ae-premium-tab83');
+  const allowedTabs = initPro ? ['mode', 'music', 'art', 'fx'] : ['mode', 'music', 'art'];
+  pick(allowedTabs.includes(savedTab) ? savedTab : 'mode');
+
+  // 5 rapid taps (within 2.5s) on .ae-site-version-footer toggles internal mode on the exact same page
+  let vTaps = [];
+  document.addEventListener('pointerdown', e => {
+    if (e.target && e.target.closest && e.target.closest('.ae-site-version-footer')) e.stopPropagation();
+  }, true);
+  document.addEventListener('click', e => {
+    const vf = e.target && e.target.closest && e.target.closest('.ae-site-version-footer');
+    if (!vf) return;
+    e.stopPropagation(); e.preventDefault();
+    const t = performance.now();
+    vTaps = vTaps.filter(x => t - x < 2500);
+    vTaps.push(t);
+    if (vTaps.length >= 5) {
+      vTaps = [];
+      setProMode(!document.body.classList.contains('ae-pro'), true);
+    }
+  }, true);
+  const api7 = {
+    setProMode,
+    triggerPulse: (u, v, str) => { const [cx, cy] = pulseCore7(); pulseSpawn7(u != null ? u : cx, v != null ? v : cy, performance.now(), { strength: str || 1.15, isTap: u != null }); },
+    clearPulseWaves: () => { PULSE7.waves.length = 0; PULSE7.lastBeatAt = performance.now(); PULSE7.lastAutoAt = performance.now(); }
+  };
+  if (window.__premium) Object.assign(window.__premium, api7);
+  else window.__aePro7 = api7;
   V83.pickTab = pick;
   // outside tap / click closes the panel (capture: runs before the painting gets the tap; that tap is then swallowed)
   document.addEventListener('pointerdown', e => { if (!document.body.classList.contains('ui')) return; const t = e.target; if (t && t.closest && t.closest('#panel,#open,#hint83,#aeIntro,#grid83,#sug83,#toast81,#gift82,#ringbar,#cardview')) return; window.__closedAt83 = performance.now(); hideUI(true); }, true);

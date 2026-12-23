@@ -514,7 +514,7 @@ body.ui.ae-phone-big #artsw,body.ui.ae-phone-big #dock,body.ui.ae-phone-big #aeM
 html.ae-help-on body.ae-phone-big #artsw,html.ae-help-on body.ae-phone-big #dock,html.ae-help-on body.ae-phone-big #aeModes,html.ae-help-on body.ae-phone-big #open,html.ae-help-on body.ae-phone-big #hp89 .ae-fx-dock{opacity:0!important;pointer-events:none!important}
 /* 2026-12-23 landscape phones: the settings sheet uses the height the hidden player row reserved, so every tab shows its rows with 12px screen margins and roomy inner padding */
 @media (orientation: landscape) and (max-height: 520px) {
-  body.ae-phone-big #panel{top:12px!important;bottom:12px!important;max-height:none!important;padding:14px 18px 12px!important}
+  body.ae-phone-big #panel{top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;max-height:calc(100dvh - 24px)!important;padding:14px 18px 14px!important}
 }
 /* 2026-12-23 portrait phones: the English tab row keeps clear of the round close button */
 @media (max-width: 480px) {
@@ -542,3 +542,48 @@ body.ae-fs #aeFsExit{opacity:.0}
 body.ae-fs .side83,body.ae-fs #zreset,body.ae-fs #glowbar{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
 /* 2026-12-23 v6: the full-screen button steps aside while settings, About, overview or the fx tray are open, so it never sits on a sheet */
 body.ui #aeFsBtn,html.ae-help-on #aeFsBtn,body.grid83-open #aeFsBtn,body[data-fx-tray="open"] #aeFsBtn,body.ae-tools-hidden #aeFsBtn{opacity:0!important;pointer-events:none!important}
+
+/* 2026-12-23 v7: single-version internal settings gate (?pro=1 or 5 taps on version footer) */
+body:not(.ae-pro) .pro-only,
+body.tabs83:not(.ae-pro) #panel .row.pro-only,
+body:not(.ae-pro) #panel .pro-only{display:none!important}
+.ae-site-version-footer{pointer-events:auto!important;padding:6px 10px 4px 2px!important;z-index:30!important;cursor:default;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+/* 2026-12-23 v7: compact #aeModes for 7 pills (incl. Pulse) on narrow portrait phones (ZH & EN single clean row) */
+@media(max-width:420px){
+  #aeModes{gap:2px;padding:3px}
+  #aeModes button{padding:0 7px;font-size:12px;min-height:34px;letter-spacing:.02em}
+}
+@media(max-width:370px){
+  #aeModes button{padding:0 5.5px;font-size:11.5px;letter-spacing:0}
+}
+/* 2026-12-23 v7: landscape phones — balanced 4+3 pill layout in #aeModes, never leaving 「說明」 alone on row 2 */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.ae-phone-big #aeModes{
+    max-width:min(212px, calc(100vw - var(--ae-art-r, 75%) - 24px))!important;
+    padding:4px 5px!important;
+    gap:3px 4px!important;
+    border-radius:20px!important;
+  }
+  body.ae-phone-big #aeModes button{
+    padding:0 8px!important;
+    font-size:12px!important;
+    min-height:32px!important;
+    letter-spacing:.02em!important;
+  }
+}
+/* 2026-12-23 v7: desktop left/right painting arrows — visibly inviting resting contrast, smooth brighten on hover */
+.side83{
+  color:#f7e9c4;
+  background:rgba(22,17,10,.76);
+  border:1px solid rgba(232,198,118,.68);
+  box-shadow:0 4px 18px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,236,184,.12);
+  opacity:.92;
+  transition:opacity .25s ease,background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.side83:hover{
+  background:rgba(48,36,16,.92);
+  border-color:rgba(246,216,140,.96);
+  color:#fff7df;
+  opacity:1;
+  transform:scale(1.06);
+}
