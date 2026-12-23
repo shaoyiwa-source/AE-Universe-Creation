@@ -521,3 +521,21 @@ html.ae-help-on body.ae-phone-big #artsw,html.ae-help-on body.ae-phone-big #dock
   body.ae-phone-big #panel{padding-top:46px!important}
   body.ae-phone-big #panel .tabs83{margin-left:0;margin-right:0}
 }
+
+/* 2026-12-23 v6: selected song pill — dark ink on gold, like the selected tab, so the song name reads effortlessly */
+#panel .song83.on{color:#16110a!important;font-weight:500}
+/* 2026-12-23 v6: the EN / 中文 toggle is a compact pill sized to its label instead of stretching across the row */
+#panel .row.keeprow #lang{flex:0 0 auto!important;width:auto!important;min-width:76px;padding-left:18px;padding-right:18px;margin-left:auto;justify-content:center}
+/* 2026-12-23 v6: About sheet backdrop is deep enough that the heading on the painting no longer shows through around the card */
+#aeHelpSheet{background:rgba(4,3,2,.86)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.ae-help-on body.home-mode #hp89 .hp89-copy,html.ae-help-on body.home-mode #hp89 .hp89-logo{opacity:0!important}
+/* 2026-12-23 v6: before the visitor starts the painting, the controls rest out of sight and cannot be tapped; the first tap on the painting starts it and shows them */
+body.ae-prestart #artsw,body.ae-prestart #aeModes,body.ae-prestart #dock,body.ae-prestart #open,body.ae-prestart #openhint,body.ae-prestart #hp89 .ae-fx-dock,body.ae-prestart #aeFsBtn,body.ae-prestart .ae-site-version-footer{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+/* 2026-12-23 v6: full-screen playback — only the painting and its light remain */
+#aeFsBtn{position:fixed;z-index:25;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(8,7,5,.6);color:#e8d9b0;border:1px solid rgba(201,168,92,.45);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease}
+#aeFsBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.ae-fs #artsw,body.ae-fs #aeModes,body.ae-fs #dock,body.ae-fs #open,body.ae-fs #openhint,body.ae-fs #hp89,body.ae-fs #hint,body.ae-fs #aeToast,body.ae-fs #panel,body.ae-fs #aeFsBtn,body.ae-fs .ae-site-version-footer,body.ae-fs #brand,body.ae-fs #artplay{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+body.ae-fs #aeFsExit{opacity:.0}
+body.ae-fs .side83,body.ae-fs #zreset,body.ae-fs #glowbar{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+/* 2026-12-23 v6: the full-screen button steps aside while settings, About, overview or the fx tray are open, so it never sits on a sheet */
+body.ui #aeFsBtn,html.ae-help-on #aeFsBtn,body.grid83-open #aeFsBtn,body[data-fx-tray="open"] #aeFsBtn,body.ae-tools-hidden #aeFsBtn{opacity:0!important;pointer-events:none!important}

@@ -88,6 +88,11 @@ function layout() {
   const phoneBig = PHONE1222();
   document.body.classList.toggle('ae-phone-big', phoneBig);
   if (phoneBig) L.p = phoneRect1222(AR);
+  if (document.body.classList.contains('ae-fs')) { /* 2026-12-23 v6 full-screen playback on every screen size: whole painting, uncropped, centred */
+    const m = 4; let fw = L.W - 2 * m, fh = fw / AR; if (fh > L.H - 2 * m) { fh = L.H - 2 * m; fw = fh * AR; }
+    fw = Math.round(fw); fh = Math.round(fh); L.p = { x: Math.round((L.W - fw) / 2), y: Math.round((L.H - fh) / 2), w: fw, h: fh };
+    L.F = phoneBig ? PHONE_FRAME_1222 : Math.max(6, Math.round(fw * 0.012));
+  }
   L.F = phoneBig ? PHONE_FRAME_1222 : Math.max(9, Math.round(w * 0.03));
   { const r = document.documentElement.style; r.setProperty('--hp-x', L.p.x + 'px'); r.setProperty('--hp-y', L.p.y + 'px'); r.setProperty('--hp-w', L.p.w + 'px'); r.setProperty('--hp-h', L.p.h + 'px'); document.body.classList.toggle('hp-short', w < 300); } // v91: the 經典首頁 logo / text / ✦ sit INSIDE the painting like the Production hero
   const a = $('#art').style;
@@ -1730,20 +1735,22 @@ function gridRadius84(r, save) { GR84.r = Math.max(0, Math.min(24, Math.round(+r
 
 /* ---- IG-style sheet swipe: the exhibit follows the finger, the neighbour slides in, spring settle ---- */
 var SH84 = { g: null, drag: false, sheet: null, dir: 0, busy: false, frames: 0 };
-function phoneMinH1223(HS) { /* shortest viewport this phone can reach when the browser bars are fully shown (screen px); the painting is sized for it so the bars never push the controls onto the painting */
-  const w = L.W; let m;
-  if (w <= 340) m = 450; else if (w <= 370) m = 550; else if (w <= 385) m = 540; else if (w <= 405) m = 625; else if (w <= 420) m = 640; else m = 720;
-  return Math.min(HS, m); }
 function phoneRect1222(ar) { const sa = safeInsets(), HS = L.HS || L.H, land = L.W > HS, F = PHONE_FRAME_1222; let bw, bh;
-  /* 2026-12-23 Owner: leave breathing room around the painting and keep every control off the frame.
-     Portrait: ~16px from the screen sides to the gold frame; vertically the painting stays inside the band between the switcher and the
-     bottom controls as they stand at the shortest bar height. Landscape: ~12px above / below the frame, side bands wide enough for the tools. */
+  /* 2026-12-23 v6 Owner: v5 sized the painting for a fake short height (625px at 390 wide) and shrank it to 293px.
+     Now the painting uses the real steady stage height: ~16px from the screen sides to the gold frame, and vertically it stays between the switcher
+     and the bottom controls (mode row, song name, player row) with >= 16px to the mode row, so there is no black void under the painting. */
+  if (document.body.classList.contains('ae-fs')) { /* full-screen playback: the whole painting, uncropped, fills the screen */
+    const m = 4; bw = L.W - 2 * m; bh = bw / ar; if (bh > L.H - 2 * m) { bh = L.H - 2 * m; bw = bh * ar; }
+    bw = Math.round(bw); bh = Math.round(bh);
+    return { x: Math.round((L.W - bw) / 2), y: Math.round((L.H - bh) / 2), w: bw, h: bh }; }
   if (!land) {
-    const side = 16 + F, top = sa.t + 84 + F, Hmin = phoneMinH1223(HS), bottom = Hmin - Math.max(14, sa.b) - 112 - F;
+    const side = 16 + F, top = sa.t + 84 + F, short = HS <= 700;
+    const stack = Math.max(short ? 10 : 14, sa.b) + (short ? 52 : 66 + 23) + 10 + 42 + 16;
+    const bottom = HS - stack - F;
     bw = L.W - 2 * side; bh = bw / ar; const availH = Math.max(80, bottom - top);
     if (bh > availH) { bh = availH; bw = bh * ar; }
     bw = Math.round(bw); bh = Math.round(bh);
-    return { x: Math.round((L.W - bw) / 2), y: Math.round(top + (availH - bh) / 2), w: bw, h: bh };
+    return { x: Math.round((L.W - bw) / 2), y: Math.round(top + Math.min(availH - bh, 12)), w: bw, h: bh }; /* v6: sit just under the switcher, like the Production page */
   }
   const vm = 12 + F, left = 246, right = 240;
   bh = HS - sa.t - sa.b - 2 * vm; bw = bh * ar; const maxW = L.W - left - right;

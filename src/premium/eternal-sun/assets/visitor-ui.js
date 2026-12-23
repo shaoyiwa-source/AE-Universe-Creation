@@ -120,11 +120,30 @@
     const dockTop = innerHeight - base - dockH;
     const tn = document.getElementById('trackname');
     const rh = row.offsetHeight;
+    /* 2026-12-23 v6: address bar shown on a tall phone (e.g. 390x740): if the rising player row would reach the mode row resting under the painting,
+       tuck the small song name away first, then shrink the play circle just enough (never below 44px). The painting itself never moves. */
+    if (!short) {
+      const frameB0 = top0 + p.y + p.h + F;
+      const need = frameB0 + 18 + rh + 10;
+      if (dockTop < need) {
+        document.body.classList.add('ae-short-noname');
+        let dt = innerHeight - base - play;
+        if (dt < need) {
+          const pl = Math.max(44, Math.min(play, Math.floor(play - (need - dt))));
+          root.style.setProperty('--ae-play2', pl + 'px'); document.body.classList.add('ae-short-play');
+        }
+      }
+    }
+    const dockTop2 = document.getElementById('dock').getBoundingClientRect().top;
+    const belowTop = Math.min(dockTop, dockTop2) - 10 - rh;
     const frameB = top0 + p.y + p.h + F, frameT = top0 + p.y - F;
     const sr = sw.getBoundingClientRect();
     row.classList.remove('ae-row-lifted');
-    const belowTop = dockTop - 10 - rh;
-    if (belowTop >= frameB + GAP) {
+    /* 2026-12-23 v6: the mode row rests ~18px under the painting's gold frame (as on the Production page) instead of dropping to the song name */
+    const nearTop = Math.round(frameB + 18);
+    if (nearTop <= belowTop && nearTop >= frameB + GAP) {
+      row.style.top = nearTop + 'px';
+    } else if (belowTop >= frameB + GAP) {
       row.style.top = Math.round(belowTop) + 'px';
     } else {
       const top = Math.round(sr.bottom + Math.max(6, (frameT - GAP - rh - sr.bottom) / 2));
@@ -204,7 +223,8 @@
           if (copy.style.width !== want[1] || copy.style.left !== want[0]) { copy.style.left = want[0]; copy.style.width = want[1]; if (h1) h1.style.fontSize = want[2]; if (kk) kk.style.display = land ? 'none' : ''; }
           if (dock && land) { /* 2026-12-23: the fx button rests in the left band under the settings button, clear of the player row on the right */ const op = document.getElementById('open').getBoundingClientRect(), l = Math.round(op.left + op.width / 2 - 22) + 'px', t2 = Math.round(op.bottom + 12) + 'px'; if (dock.style.left !== l || dock.style.top !== t2) { dock.style.left = l; dock.style.top = t2; dock.style.right = 'auto'; dock.style.bottom = 'auto'; } }
           else if (dock && dock.style.left) { dock.style.left = ''; dock.style.top = ''; dock.style.right = ''; dock.style.bottom = ''; }
-          const edge = Math.min(top0 + p.y + p.h, top) - (land ? 8 : 6), cr = copy.getBoundingClientRect();
+          /* 2026-12-23 v6: on landscape phones `top` is the side mode pill's vertical centre band, which pulled the heading up across the core; anchor to the painting bottom there */
+          const edge = (land ? top0 + p.y + p.h : Math.min(top0 + p.y + p.h, top)) - (land ? 8 : 6), cr = copy.getBoundingClientRect();
           if (cr.height && Math.abs(cr.bottom - edge) > 1) {
             const b = Math.max(12, Math.round(parseFloat(getComputedStyle(copy).bottom) + (cr.bottom - edge))) + 'px';
             copy.style.bottom = b; if (dock && innerWidth <= 520 && !land) { dock.style.bottom = b; dock.style.top = 'auto'; }
@@ -273,5 +293,68 @@
     window.addEventListener('resize', () => { if (!phone()) document.body.classList.remove('ae-tools-hidden'); });
     setInterval(() => { if (hidden() && (!phone() || busy())) document.body.classList.remove('ae-tools-hidden'); }, 300);
     window.__aeTools1222 = { reveal, hidden, get revealedAt() { return lastReveal; }, swallowTap: false };
+  })();
+
+  /* 2026-12-23 v6: before the first start the controls rest hidden and untappable (they used to be tappable over the opening painting). */
+  (function prestart1223() {
+    const audio = document.getElementById('music');
+    document.body.classList.add('ae-prestart');
+    const done = () => { document.body.classList.remove('ae-prestart'); };
+    if (audio) audio.addEventListener('play', done);
+    document.addEventListener('ae-premium-tap', done);
+    setInterval(() => { if (document.body.classList.contains('ae-prestart') && ((audio && !audio.paused) || document.body.classList.contains('ui'))) done(); }, 400);
+  })();
+
+  /* 2026-12-23 v6 Owner: one-tap full-screen playback. The button hides every control and shows only the painting with its sound and light.
+     Desktop / Android / iPad also enter real full screen; iPhone Safari (no element full screen) uses the same in-page full-bleed view.
+     A short tap (or Esc / leaving real full screen) brings the controls back; a drag only plays the light. */
+  (function fullscreen1223() {
+    const btn = document.createElement('button');
+    btn.id = 'aeFsBtn'; btn.type = 'button';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    document.body.appendChild(btn);
+    const label = () => { const en = isEn(); btn.setAttribute('aria-label', en ? 'Fullscreen' : '全螢幕'); btn.title = en ? 'Fullscreen' : '全螢幕'; };
+    label(); setInterval(label, 500);
+    const on = () => document.body.classList.contains('ae-fs');
+    const relayout = () => { try { dispatchEvent(new Event('resize')); } catch (e) {} };
+    function place() {
+      if (on()) return;
+      const open = document.getElementById('open'); if (!open) return;
+      const land = innerWidth > innerHeight && document.body.classList.contains('ae-phone-big');
+      let l, t;
+      if (land) { /* landscape phones: centred in the left band above the painting switcher, clear of the mode pill on the right */
+        const sw = document.getElementById('artsw').getBoundingClientRect(); l = sw.left + sw.width / 2 - 20; t = Math.max(12, Math.round((sw.top - 40) / 2)); }
+      else { const o = open.getBoundingClientRect(); l = o.left + o.width / 2 - 20; t = o.top - 12 - 40; }
+      btn.style.left = Math.round(l) + 'px'; btn.style.top = Math.round(t) + 'px'; btn.style.right = 'auto'; btn.style.bottom = 'auto';
+    }
+    setInterval(place, 250);
+    function enter() {
+      document.body.classList.add('ae-fs');
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req && !/iPhone|iPod/.test(navigator.userAgent)) { try { const r = req.call(el, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+      relayout();
+    }
+    function exit() {
+      if (!on()) return;
+      document.body.classList.remove('ae-fs');
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+      relayout();
+      if (window.__aeTools1222) window.__aeTools1222.reveal();
+    }
+    btn.addEventListener('click', e => { e.stopPropagation(); if (!on()) enter(); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && on()) exit(); });
+    document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement && on()) exit(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && on()) exit(); });
+    let g = null;
+    document.addEventListener('pointerdown', e => { if (on()) g = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false }; }, true);
+    document.addEventListener('pointermove', e => { if (g && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 10) g.moved = true; }, true);
+    document.addEventListener('pointerup', e => {
+      const k = g; g = null; if (!k || !on()) return;
+      const tap = !k.moved && Math.hypot(e.clientX - k.x, e.clientY - k.y) <= 10 && performance.now() - k.t < 450;
+      if (tap) { exit(); if (window.__aeTools1222) window.__aeTools1222.swallowTap = true; setTimeout(() => { if (window.__aeTools1222) window.__aeTools1222.swallowTap = false; }, 50); }
+    }, true);
+    document.addEventListener('pointercancel', () => { g = null; }, true);
   })();
 })();
