@@ -192,6 +192,22 @@
     {
       "source": "/ex/:slug",
       "destination": "/api/ex?slug=:slug"
+    },
+    {
+      "source": "/journal",
+      "destination": "/journal/index.html"
+    },
+    {
+      "source": "/journal/",
+      "destination": "/journal/index.html"
+    },
+    {
+      "source": "/journal/nature-heart",
+      "destination": "/journal/nature-heart/index.html"
+    },
+    {
+      "source": "/journal/nature-heart/",
+      "destination": "/journal/nature-heart/index.html"
     }
   ],
   "redirects": [
