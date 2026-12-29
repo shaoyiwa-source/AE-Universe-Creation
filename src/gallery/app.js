@@ -62,6 +62,8 @@ if (ED && ED.settings && lsGet(SKEY, null) === null) {
   S.selected = [];
 }
 let lang = lsGet('ae-language', 'zh') === 'en' ? 'en' : 'zh';
+if (/^\/zh(?:\/|$)/.test(location.pathname)) lang = 'zh'; // /zh/ pages are the crawlable Chinese version
+try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'zh' || q === 'en') lang = q; } catch {}
 const T = (k, ...a) => { const v = STR[lang][k]; return typeof v === 'function' ? v(...a) : v; };
 const L = (o) => o[lang];
 const modeOf = (id) => OPTIONS.modes.find(m => m.id === id) || OPTIONS.modes.find(m => m.id === 'online');

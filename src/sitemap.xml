@@ -1,22 +1,219 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aeuniversecreation.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/shop</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/collections</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/works</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/about</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/gallery</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/showcase</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/eternal-sun.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/collection-sheng-ming</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/collection-holy-name</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/collection-infinite-eye</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/free-heart-layers.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/color-moment.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/dream-giver.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/together.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/experience.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/wallpaper/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/13th-light/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://aeuniversecreation.com/game/</loc><lastmod>2026-12-10</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aeuniversecreation.com/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/shop</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/shop"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/shop"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/shop</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/shop"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/shop"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/collections</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collections"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collections"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collections"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/collections</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collections"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collections"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collections"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/works</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/works"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/works"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/works</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/works"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/works"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/works"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/about</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/about"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/about</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/about"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/gallery</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/gallery"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/gallery"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/gallery</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/gallery"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/gallery"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/showcase</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/showcase"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/showcase"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/showcase"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/showcase</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/showcase"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/showcase"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/showcase"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/eternal-sun.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/eternal-sun.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/eternal-sun.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/eternal-sun.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/eternal-sun.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/eternal-sun.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/eternal-sun.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/eternal-sun.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/collection-sheng-ming</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collection-sheng-ming"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collection-sheng-ming"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collection-sheng-ming"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/collection-sheng-ming</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collection-sheng-ming"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collection-sheng-ming"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collection-sheng-ming"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/collection-holy-name</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collection-holy-name"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collection-holy-name"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collection-holy-name"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/collection-holy-name</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collection-holy-name"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collection-holy-name"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collection-holy-name"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/collection-infinite-eye</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collection-infinite-eye"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collection-infinite-eye"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collection-infinite-eye"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/collection-infinite-eye</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/collection-infinite-eye"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/collection-infinite-eye"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/collection-infinite-eye"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/free-heart-layers.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/free-heart-layers.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/free-heart-layers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/free-heart-layers.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/free-heart-layers.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/free-heart-layers.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/free-heart-layers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/free-heart-layers.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/color-moment.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/color-moment.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/color-moment.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/color-moment.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/color-moment.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/color-moment.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/color-moment.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/color-moment.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/experience.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/experience.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/experience.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/experience.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/zh/experience.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/experience.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/experience.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/experience.html"/>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/dream-giver.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/together.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/wallpaper/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/13th-light/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://aeuniversecreation.com/game/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 </urlset>

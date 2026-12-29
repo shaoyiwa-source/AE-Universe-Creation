@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title data-en="Shop · AE Universe Creation" data-zh="商店 · 朝軒宇宙創造">Shop · AE Universe Creation</title>
+<title data-en="Shop · AE Universe Creation" data-zh="商店 · AE Universe Creation">Shop · AE Universe Creation</title>
 <meta name="description" content="Digital editions for personal use: Eternal Sun, AE Heart Universe, AE Color Universe, COLOR ORBITS, and eight more five-wallpaper packs. AE Universe Creation."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -88,6 +88,34 @@ html:not([data-shop-view="wallpapers"]) #shop-wallpapers{display:none}
 button,a,[role="button"],summary,select,label[for],input[type="button"],input[type="submit"],input[type="range"],input[type="checkbox"],input[type="radio"]{-webkit-user-select:none;user-select:none}
 input[type="text"],input[type="search"],input[type="email"],input[type="url"],input[type="password"],input[type="number"],textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
 </style>
+<style id="ae-seo-h1">
+/* SEO: the wallpapers view heading is an h2 so /shop has exactly one h1; these rules repeat the h1 styling so it looks identical. */
+.page-heading h2.shop-h1-look{font-family:"Cormorant Garamond",Georgia,"Noto Serif TC",serif;font-weight:400;line-height:1.12;margin:0 0 24px;letter-spacing:-.035em;font-size:clamp(52px,6.4vw,88px);text-wrap:balance;font-weight:600}
+html[lang=zh-Hant] .page-heading h2.shop-h1-look{font-size:clamp(40px,5vw,64px);line-height:1.35;font-family:"PingFang TC","Noto Sans TC",sans-serif;font-weight:500;letter-spacing:.035em}
+html[lang=zh-Hant] body.ae-polish #shop-wallpapers .page-heading h2.shop-h1-look{font-family:"Noto Serif TC","Source Han Serif TC","Songti TC",serif;font-weight:500;font-synthesis:none;letter-spacing:.1em;line-height:1.3}
+@media (max-width:700px){.page-heading h2.shop-h1-look{font-size:clamp(44px,13vw,56px)}}
+</style>
+<!-- ae-seo:start -->
+<link rel="canonical" href="https://aeuniversecreation.com/shop">
+<link rel="alternate" hreflang="en" href="https://aeuniversecreation.com/shop">
+<link rel="alternate" hreflang="zh-Hant" href="https://aeuniversecreation.com/zh/shop">
+<link rel="alternate" hreflang="x-default" href="https://aeuniversecreation.com/shop">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AE Universe Creation">
+<meta property="og:title" content="Shop · AE Universe Creation">
+<meta property="og:description" content="Digital editions for personal use: Eternal Sun, AE Heart Universe, AE Color Universe, COLOR ORBITS, and eight more five-wallpaper packs. AE Universe Creation.">
+<meta property="og:url" content="https://aeuniversecreation.com/shop">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://aeuniversecreation.com/assets/seo/ae-share-eternal-sun-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eternal Sun (盛明), original hand-painted artwork by AE Universe Creation, with the gold three-ring logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shop · AE Universe Creation">
+<meta name="twitter:description" content="Digital editions for personal use: Eternal Sun, AE Heart Universe, AE Color Universe, COLOR ORBITS, and eight more five-wallpaper packs. AE Universe Creation.">
+<meta name="twitter:image" content="https://aeuniversecreation.com/assets/seo/ae-share-eternal-sun-1200x630.jpg">
+<!-- ae-seo:end -->
 </head>
 <body class="ae-polish">
 <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至內容">Skip to content</a>
@@ -116,7 +144,7 @@ input[type="text"],input[type="search"],input[type="email"],input[type="url"],in
     </div>
     <div class="wrap page-heading page-heading-wash">
       <p class="eyebrow" data-en="Shop" data-zh="商店">Shop</p>
-      <h1 data-en="Wallpapers" data-zh="桌布">Wallpapers</h1>
+      <h2 class="shop-h1-look" data-en="Wallpapers" data-zh="桌布">Wallpapers</h2>
       <p data-en="Phone wallpaper packs and digital editions. Payment options and final price are shown at checkout." data-zh="手機桌布組合與數位版本。付款方式及最終價格會在結帳時顯示。">Phone wallpaper packs and digital editions. Payment options and final price are shown at checkout.</p>
     </div>
     <div class="wrap">

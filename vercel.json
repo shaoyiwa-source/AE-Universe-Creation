@@ -2,6 +2,90 @@
   "outputDirectory": "src",
   "rewrites": [
     {
+      "source": "/zh/assets/:path*",
+      "destination": "/assets/:path*"
+    },
+    {
+      "source": "/zh/gallery/:path*",
+      "destination": "/gallery/:path*"
+    },
+    {
+      "source": "/zh/shop/:path*",
+      "destination": "/shop/:path*"
+    },
+    {
+      "source": "/zh",
+      "destination": "/zh/index.html"
+    },
+    {
+      "source": "/zh/",
+      "destination": "/zh/index.html"
+    },
+    {
+      "source": "/zh/about",
+      "destination": "/zh/about.html"
+    },
+    {
+      "source": "/zh/works",
+      "destination": "/zh/works.html"
+    },
+    {
+      "source": "/zh/shop",
+      "destination": "/zh/shop.html"
+    },
+    {
+      "source": "/zh/shop/:category([^./]+)",
+      "destination": "/zh/shop.html"
+    },
+    {
+      "source": "/zh/shop/:category([^./]+)/",
+      "destination": "/zh/shop.html"
+    },
+    {
+      "source": "/zh/gallery",
+      "destination": "/zh/gallery.html"
+    },
+    {
+      "source": "/zh/showcase",
+      "destination": "/zh/gallery.html?showcase=eternal"
+    },
+    {
+      "source": "/zh/eternal-sun",
+      "destination": "/zh/eternal-sun.html"
+    },
+    {
+      "source": "/zh/collections",
+      "destination": "/zh/collections.html"
+    },
+    {
+      "source": "/zh/collection-sheng-ming",
+      "destination": "/zh/collection-sheng-ming.html"
+    },
+    {
+      "source": "/zh/collection-holy-name",
+      "destination": "/zh/collection-holy-name.html"
+    },
+    {
+      "source": "/zh/collection-infinite-eye",
+      "destination": "/zh/collection-infinite-eye.html"
+    },
+    {
+      "source": "/zh/free-heart-layers",
+      "destination": "/zh/free-heart-layers.html"
+    },
+    {
+      "source": "/zh/color-moment",
+      "destination": "/zh/color-moment.html"
+    },
+    {
+      "source": "/zh/experience",
+      "destination": "/zh/experience.html"
+    },
+    {
+      "source": "/zh/touch-moment",
+      "destination": "/zh/experience.html"
+    },
+    {
       "source": "/free",
       "destination": "/free.html"
     },
