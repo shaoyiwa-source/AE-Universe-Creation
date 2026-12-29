@@ -10,10 +10,6 @@
       "destination": "/gallery/:path*"
     },
     {
-      "source": "/zh/shop/:path*",
-      "destination": "/shop/:path*"
-    },
-    {
       "source": "/zh",
       "destination": "/zh/index.html"
     },
