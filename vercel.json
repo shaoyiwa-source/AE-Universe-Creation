@@ -6,10 +6,6 @@
       "destination": "/assets/:path*"
     },
     {
-      "source": "/zh/gallery/:path*",
-      "destination": "/gallery/:path*"
-    },
-    {
       "source": "/zh",
       "destination": "/zh/index.html"
     },
