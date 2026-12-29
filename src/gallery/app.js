@@ -62,8 +62,11 @@ if (ED && ED.settings && lsGet(SKEY, null) === null) {
   S.selected = [];
 }
 let lang = lsGet('ae-language', 'zh') === 'en' ? 'en' : 'zh';
+let manual = null;
+try { const m = localStorage.getItem('ae-language-manual'); if (m === 'zh' || m === 'en') manual = m; } catch {}
+if (manual) lang = manual; // an explicit choice wins over the last displayed language
 if (/^\/zh(?:\/|$)/.test(location.pathname)) lang = 'zh'; // /zh/ pages are the crawlable Chinese version
-try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'zh' || q === 'en') lang = q; } catch {}
+try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'zh' || q === 'en') { lang = q; manual = q; localStorage.setItem('ae-language-manual', q); } } catch {}
 const T = (k, ...a) => { const v = STR[lang][k]; return typeof v === 'function' ? v(...a) : v; };
 const L = (o) => o[lang];
 const modeOf = (id) => OPTIONS.modes.find(m => m.id === id) || OPTIONS.modes.find(m => m.id === 'online');
@@ -189,7 +192,7 @@ function renderMottos() {
       : `<${tag} class="tg"><span>OUTER CALM</span><span>INNER BLOOM</span></${tag}><i class="gr" aria-hidden="true"></i><div class="sub-zh">外在沉靜 · 內在綻放</div>`);
   });
 }
-$('#langToggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; lsSet('ae-language', lang); applyLang(); });
+$('#langToggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; manual = lang; lsSet('ae-language', lang); try { localStorage.setItem('ae-language-manual', lang); } catch {} applyLang(); });
 
 // ---------- views: all works / exhibitions ----------
 const currentShow = () => exhibitions.find(e => e.id === view) || null;
